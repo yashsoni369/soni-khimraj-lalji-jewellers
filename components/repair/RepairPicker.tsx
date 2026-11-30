@@ -1,6 +1,6 @@
 // "Repairs": tap what broke; the panel says what we do, how long it usually takes, and opens WhatsApp
 // with the problem already written in.
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import type { PageSection, RepairProblem, RepairProblemId } from '@/content/pages';
 import { whatsappUrl } from '@/services/whatsappService';
 import { TrackedLink } from '../TrackedCTA';
@@ -81,7 +81,19 @@ const ICONS: Record<RepairProblemId, ReactNode> = {
 
 export const RepairPicker = ({ section, problems, hi }: { section: PageSection; problems: RepairProblem[]; hi: string }) => {
   const [active, setActive] = useState(0);
+  const fix = useRef<HTMLDivElement>(null);
   const p = problems[active];
+  // phones: the answer sits below the tiles, so bring it into view if it is off screen
+  const pick = (i: number) => {
+    setActive(i);
+    const el = fix.current;
+    if (!el || window.innerWidth >= 900) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight - 90) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }
+  };
   return (
     <section aria-labelledby="rep-pick-h" data-bg="#17392d" className="velvet-ground py-[clamp(56px,7vw,104px)]">
       <div className="wrap">
@@ -97,18 +109,20 @@ export const RepairPicker = ({ section, problems, hi }: { section: PageSection; 
         <Hi className="mt-1 text-[#c6aa78]">{hi}</Hi>
         <div className="rep-tiles" role="group" aria-label="What is broken">
           {problems.map((x, i) => (
-            <button key={x.id} type="button" className="rep-tile" aria-pressed={i === active} onClick={() => setActive(i)}>
+            <button key={x.id} type="button" className="rep-tile" aria-pressed={i === active} onClick={() => pick(i)}>
               <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                 {ICONS[x.id]}
               </svg>
-              <span className="rep-tile-t">{x.title}</span>
-              <Hi inline className="rep-tile-hi">
-                {x.hi}
-              </Hi>
+              <span className="rep-tile-txt">
+                <span className="rep-tile-t">{x.title}</span>
+                <Hi inline className="rep-tile-hi">
+                  {x.hi}
+                </Hi>
+              </span>
             </button>
           ))}
         </div>
-        <div className="rep-fix" aria-live="polite">
+        <div ref={fix} className="rep-fix" aria-live="polite">
           <div>
             <h3>{p.title}</h3>
             <p>{p.fix}</p>

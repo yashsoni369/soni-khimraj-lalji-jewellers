@@ -1,6 +1,6 @@
 // "Ring resizing and ring size": drag a tape to a size (Indian sizes 1–30, inside ≈ 11.5 + 0.4 × size mm).
-// Right: an enlarged 3D gold ring at one scale for every size, and a ring at true size to lay a real
-// ring on. Screens differ, so a bank card (85.6 mm) can set the true size.
+// Right: an enlarged 3D gold ring at one scale for every size, and a ring at about true size to lay
+// a real ring on.
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { PageSection } from '@/content/pages';
 import { Hi } from '../site/Hi';
@@ -9,7 +9,6 @@ const MIN = 1;
 const MAX = 30;
 const CELL = 64;
 const PX_MM = 96 / 25.4;
-const CARD_MM = 85.6;
 const dia = (n: number) => 11.5 + 0.4 * n;
 const f1 = (n: number) => n.toFixed(1);
 const SIZES = Array.from({ length: MAX }, (_, i) => i + 1);
@@ -21,7 +20,7 @@ const BigRing = ({ n }: { n: number }) => {
   const r = (dia(n) / 2) * K;
   const R = r + 2.4 * K;
   return (
-    <svg className="rep-big" viewBox="0 0 420 330" aria-hidden="true" focusable="false">
+    <svg className="rep-big" viewBox="0 40 420 245" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="rep-side" x1="0" x2="1">
           <stop offset="0" stopColor="#6b4709" />
@@ -47,7 +46,7 @@ const BigRing = ({ n }: { n: number }) => {
           <feGaussianBlur stdDeviation="10" />
         </filter>
       </defs>
-      <text x="16" y="30" fontFamily="Karla, sans-serif" fontSize="13" fill="#9fb8ad">
+      <text x="16" y="62" fontFamily="Karla, sans-serif" fontSize="13" fill="#9fb8ad">
         Enlarged view
       </text>
       <ellipse cx={cx} cy={cy + h + 26} rx={f1(R * 1.02)} ry={f1(R * tilt * 0.9)} fill="#000" opacity=".45" filter="url(#rep-sh)" />
@@ -78,8 +77,8 @@ const BigRing = ({ n }: { n: number }) => {
 };
 
 // the ring at (about) actual size: band 2.4 mm, a dashed line across the inside
-const TrueRing = ({ n, scale }: { n: number; scale: number }) => {
-  const k = PX_MM * scale;
+const TrueRing = ({ n }: { n: number }) => {
+  const k = PX_MM;
   const r = (dia(n) / 2) * k;
   const band = 2.4 * k;
   const R = r + band;
@@ -106,10 +105,6 @@ export const RingSizer = ({ section, hi }: { section: PageSection; hi: string })
   const [size, setSize] = useState(13);
   const [pos, setPos] = useState(13); // fractional while dragging
   const [snapping, setSnapping] = useState(true);
-  const [scale, setScale] = useState(1);
-  const [calibrated, setCalibrated] = useState(false);
-  const [calOpen, setCalOpen] = useState(false);
-  const [calVal, setCalVal] = useState(100);
   const tape = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; p: number; moved: boolean } | null>(null);
   const [tapeW, setTapeW] = useState(640);
@@ -163,12 +158,12 @@ export const RingSizer = ({ section, hi }: { section: PageSection; hi: string })
 
   const d = dia(size);
   const half = tapeW / 2;
-  const cardW = CARD_MM * PX_MM * (calVal / 100);
 
   return (
     <section aria-labelledby="rep-size-h" data-bg="#0c0f0e" className="bg-counter-3 py-[clamp(56px,7vw,104px)]">
-      <div className="wrap grid items-center gap-[clamp(24px,4vw,64px)] min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div>
+      {/* phones: heading, then the ring, then the tape, so the ring changes in view while you drag */}
+      <div className="wrap rep-size-grid">
+        <div className="rep-size-head">
           <div className="flex flex-col-reverse">
             <h2 id="rep-size-h" className="kicker mt-3 text-[#c6aa78]">
               {section.heading}
@@ -178,6 +173,8 @@ export const RingSizer = ({ section, hi }: { section: PageSection; hi: string })
           <p className="mt-4 max-w-[56ch] text-[clamp(1rem,1.2vw,1.12rem)] font-light leading-relaxed text-glass-soft">
             Drag the tape to a size. Lay a ring that fits you on the gold ring; when the inside matches, that’s your size.
           </p>
+        </div>
+        <div className="rep-size-ctrl">
           <p className="rep-read tabular" aria-live="polite">
             <b>Size {size}</b>
             <span>
@@ -237,35 +234,13 @@ export const RingSizer = ({ section, hi }: { section: PageSection; hi: string })
 
         <div className="rep-tray">
           <BigRing n={size} />
-          <div className="rep-actual">
-            <TrueRing n={size} scale={scale} />
-            <p>
-              <b>{calibrated ? 'Actual size' : 'About actual size.'}</b> {calibrated ? 'on this screen. ' : ''}Lay your ring on it.
-            </p>
-          </div>
-          <button type="button" className="rep-cal-btn" onClick={() => setCalOpen(true)}>
-            Set true size with a card
-          </button>
-          {calOpen ? (
-            <div className="rep-cal" role="dialog" aria-label="Set true size">
-              <p>Hold any bank or ID card against the screen. Slide until the box is exactly as wide as the card.</p>
-              <div className="rep-card" style={{ width: cardW, height: (cardW * 53.98) / CARD_MM }}>
-                85.6 mm card
-              </div>
-              <input type="range" min={60} max={160} value={calVal} onChange={(e) => setCalVal(Number(e.target.value))} aria-label="Card width" />
-              <button
-                type="button"
-                className="btn btn-glass min-h-[48px] px-6"
-                onClick={() => {
-                  setScale(calVal / 100);
-                  setCalibrated(true);
-                  setCalOpen(false);
-                }}
-              >
-                <span className="btn-in">It matches</span>
-              </button>
-            </div>
-          ) : null}
+        </div>
+
+        <div className="rep-actual">
+          <TrueRing n={size} />
+          <p>
+            <b>About actual size.</b> Lay a ring that fits you on it.
+          </p>
         </div>
       </div>
     </section>
