@@ -24,7 +24,7 @@ function parse(text: string): Parsed {
   const d = digits(text);
   if (!d) return { ok: false, note: 'Please type an amount, for example 1,500.' };
   const n = Number(d);
-  if (n <= 0) return { ok: false, note: 'Please type an amount above ₹0.' };
+  if (n <= 0) return { ok: false, note: `Please type an amount. The lowest is ${formatInr(SCHEME_MIN)} a month.` };
   if (n < SCHEME_MIN) return { ok: false, note: `The lowest amount is ${formatInr(SCHEME_MIN)} a month.` };
   if (n > SCHEME_MAX) return { ok: false, note: `The highest amount here is ${formatInr(SCHEME_MAX)} a month. For more, please talk to Mr. Soni.` };
   return { ok: true, n, note: CARD_AMOUNTS.includes(n) ? '' : 'Your own amount. Mr. Soni will confirm it when you join.' };

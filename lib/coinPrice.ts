@@ -20,7 +20,8 @@ export function coinPrice(rate: GoldRate | null, metal: CoinMetal, grams: number
   const g = perGram(rate, metal);
   if (g === null) return null;
   const totalGrams = grams * qty;
-  const value = g * totalGrams;
-  const gst = value * COIN_GST;
+  // round each line to the rupee first, so the lines on the slip add up to the total shown
+  const value = Math.round(g * totalGrams);
+  const gst = Math.round(value * COIN_GST);
   return { perGram: g, totalGrams, value, gst, total: value + gst };
 }

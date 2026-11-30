@@ -1,6 +1,7 @@
 // "What to check before you buy": a sample diamond report. Tapping a line explains it.
 // Desktop shows the meaning beside the report; phones open it right under the tapped line.
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { DiamondReportLine, PageSection } from '@/content/pages';
 import { Hi } from '../site/Hi';
 
@@ -29,7 +30,17 @@ const Meaning = ({ lines, row, onRow, note, className }: { lines: DiamondReportL
 
 export const DiamondCertificate = ({ section, lines, note }: { section: PageSection; lines: DiamondReportLine[]; note: string }) => {
   const [row, setRow] = useState(0);
-  const go = (i: number) => setRow((i + lines.length) % lines.length);
+  // phones: the meaning opens under the tapped line, which moves the lines below it; keep the tapped
+  // line where the finger is instead of letting the page jump
+  const choose = (i: number, anchor?: HTMLElement | null) => {
+    const next = (i + lines.length) % lines.length;
+    const before = anchor?.getBoundingClientRect().top;
+    flushSync(() => setRow(next));
+    if (window.innerWidth >= 900) return;
+    if (anchor && before !== undefined) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+    else document.querySelector('.dia-row[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
+  };
+  const go = (i: number) => choose(i);
   // the first bullet is the certificate itself (the report below); the rest stay as a short checklist
   const alsoCheck = section.bullets?.slice(1) ?? [];
 
@@ -60,7 +71,7 @@ export const DiamondCertificate = ({ section, lines, note }: { section: PageSect
               <div role="group" aria-label="Report lines">
                 {lines.map((l, i) => (
                   <div key={l.label}>
-                    <button type="button" className="dia-row" aria-pressed={i === row} onClick={() => setRow(i)}>
+                    <button type="button" className="dia-row" aria-pressed={i === row} onClick={(e) => choose(i, e.currentTarget)}>
                       <span className="dia-dot" aria-hidden="true">
                         {i + 1}
                       </span>

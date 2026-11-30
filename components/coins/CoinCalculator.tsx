@@ -11,7 +11,7 @@ import { Hi } from '../site/Hi';
 
 export const COIN_QTY_MAX = 50;
 
-type Parsed = { ok: true; n: number; note: string } | { ok: false; note: string };
+type Parsed = { ok: true; n: number; note: string } | { ok: false; note: string; ask?: number };
 
 export function parseWeight(text: string, metal: CoinMetal, limits: [number, number], usual: number[]): Parsed {
   const v = text.replace(/[^\d.]/g, '');
@@ -19,7 +19,7 @@ export function parseWeight(text: string, metal: CoinMetal, limits: [number, num
   const [lo, hi] = limits;
   if (!v || !Number.isFinite(n) || n <= 0) return { ok: false, note: 'Please type a weight, for example 5.' };
   if (n < lo) return { ok: false, note: `The smallest ${metal} coin here is ${lo} g.` };
-  if (n > hi) return { ok: false, note: `For coins over ${hi.toLocaleString('en-IN')} g, please ask Mr. Soni.` };
+  if (n > hi) return { ok: false, note: `For coins over ${hi.toLocaleString('en-IN')} g, please ask Mr. Soni.`, ask: n };
   return { ok: true, n, note: usual.includes(n) ? '' : 'Ask us if this weight is in stock.' };
 }
 
@@ -60,6 +60,7 @@ export const CoinCalculator = ({
   const price = parsed.ok ? coinPrice(rate, metal, parsed.n, qty) : null;
   const gold = metal === 'gold';
   const [lo, hi] = limits[metal];
+  const ask = 'ask' in parsed ? parsed.ask : undefined;
   const label = parsed.ok ? `${qty} × ${grams(parsed.n)} g ${metal} coin${qty > 1 ? 's' : ''}` : '';
 
   return (
@@ -113,7 +114,6 @@ export const CoinCalculator = ({
                   autoComplete="off"
                   value={weightText}
                   onChange={(e) => onWeightText(cleanWeight(e.target.value))}
-                  onBlur={() => (parsed.ok ? undefined : onWeightText(String(weights[metal][gold ? 2 : 0])))}
                   aria-describedby="coin-wlim coin-wnote"
                 />
                 <span>g</span>
@@ -195,12 +195,29 @@ export const CoinCalculator = ({
                   <WhatsAppIcon className="size-5" /> Ask today’s price for {label}
                 </span>
               </TrackedLink>
+            ) : ask ? (
+              <TrackedLink
+                href={whatsappUrl(`Namaste Mr. Soni, I'd like a ${grams(ask)} g ${metal} coin. What is today's price?`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                track={{ cta: 'whatsapp', location: 'coin_calculator', intent: 'coin_enquiry', category: metal }}
+                className="btn btn-glass coin-join px-7"
+              >
+                <span className="btn-in">
+                  <WhatsAppIcon className="size-5" /> Ask Mr. Soni about {grams(ask)} g
+                </span>
+              </TrackedLink>
             ) : (
               <span className="btn btn-glass coin-join px-7 opacity-40" aria-disabled="true">
                 <span className="btn-in">Ask today’s price on WhatsApp</span>
               </span>
             )}
           </div>
+          {/* phones: the total stays in sight while you change the controls above the slip */}
+          <p className="coin-mini tabular" aria-hidden="true">
+            <span>{parsed.ok ? label : 'Choose a weight'}</span>
+            <b>{price && parsed.ok ? `≈ ${formatInr(price.total)}` : ''}</b>
+          </p>
         </div>
       </div>
     </section>

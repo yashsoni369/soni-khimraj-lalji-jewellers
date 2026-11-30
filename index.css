@@ -382,7 +382,9 @@
   .sch-chip:hover { border-color: #d9bd84; }
   .sch-chip[aria-pressed='true'] { background: #ba995c; color: #16130b; border-color: #ba995c; }
   .sch-chip[aria-pressed='true']::after { content: ' ✓'; }
-  .sch-chip:focus-visible, .sch-step:focus-visible, .sch-field input:focus-visible { outline: 3px solid #d9bd84; outline-offset: 2px; }
+  .sch-chip:focus-visible, .sch-step:focus-visible { outline: 3px solid #d9bd84; outline-offset: 2px; }
+  .sch-field:focus-within { outline: 3px solid #d9bd84; outline-offset: 2px; }
+  .sch-field input:focus-visible { outline: none; }
   .sch-other { display: block; margin-top: 24px; font-size: 1.1rem; color: #c3c9c5; }
   .sch-stepper { margin-top: 10px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 10px; }
   .sch-step { min-height: 64px; border-radius: 14px; border: 1.5px solid rgba(186, 153, 92, 0.5); background: #0c0f0e; color: #d9bd84; font-size: 2rem; line-height: 1; }
@@ -400,8 +402,16 @@
   .sch-recap ul { display: grid; gap: 6px; font-size: 1.02rem; color: #f7f7f5; }
   .sch-recap li::before { content: '!'; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 10px; border-radius: 50%; background: #f0c27a; color: #16130b; font-weight: 700; font-size: 0.8rem; vertical-align: 1px; }
   .sch-recap a { display: inline-flex; min-height: 44px; align-items: center; color: #d9bd84; font-size: 0.98rem; text-decoration: underline; text-underline-offset: 4px; }
-  .sch-join { display: flex; justify-content: center; width: 100%; min-height: 60px; font-size: 1.05rem; }
-  @media (max-width: 899px) { .sch-recap { margin-top: 22px; } }
+  .sch-join { display: flex; justify-content: center; width: 100%; min-height: 60px; padding-inline: 22px; font-size: 1.05rem; text-align: center; }
+  @media (max-width: 899px) {
+    .sch-recap { margin-top: 22px; }
+    /* phones: amount, then the result, then 'Before you join' and the button, so what you type and the total sit together */
+    .sch-calc { display: flex; flex-direction: column; gap: 0; }
+    .sch-calc > .sch-col:first-child { display: contents; }
+    .sch-calc > .sch-col:last-child { order: 1; margin-top: 24px; }
+    .sch-recap { order: 2; }
+    .sch-join { order: 3; }
+  }
   .sch-sum { margin-top: 18px; flex: 1; display: flex; flex-direction: column; border-radius: 14px; background: #0c0f0e; border: 1px solid rgba(186, 153, 92, 0.25); padding: clamp(16px, 2.4vw, 26px); }
   .sch-ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 1.15rem; color: #c3c9c5; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); }
   .sch-ln b { font-family: 'Inria Serif', Georgia, serif; font-size: clamp(1.4rem, 2.2vw, 1.8rem); color: #f7f7f5; white-space: nowrap; }
@@ -478,6 +488,13 @@
   .coin-opt:focus-visible, .coin-chip:focus-visible, .coin-step:focus-visible, .coin-field input:focus-visible, .coin-occ-card:focus-visible, .coin-panel-btn:focus-visible { outline: 3px solid #d9bd84; outline-offset: 2px; }
   .coin-other { display: block; margin-top: 12px; font-size: 1.02rem; color: #c3c9c5; }
   .coin-field { display: flex; align-items: center; gap: 6px; margin-top: 8px; border: 1.5px solid rgba(186, 153, 92, 0.5); border-radius: 14px; padding: 0 14px; background: #0c0f0e; }
+  .coin-field:focus-within { outline: 3px solid #d9bd84; outline-offset: 2px; }
+  .coin-field input:focus-visible { outline: none; }
+  .coin-mini { display: none; }
+  @media (max-width: 899px) {
+    .coin-mini { position: sticky; bottom: 96px; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 -6px; padding: 12px 16px; border-radius: 14px; background: #f6efdf; color: #16130b; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5); font-weight: 600; }
+    .coin-mini b { font-size: 1.2rem; }
+  }
   .coin-field input { width: 100%; min-width: 0; background: transparent; border: 0; outline: 0; color: #f7f7f5; font-weight: 600; font-size: 1.6rem; padding: 10px 0; text-align: center; font-variant-numeric: tabular-nums; }
   .coin-field span { color: #8d9690; font-size: 1.05rem; }
   .coin-limits { margin-top: 6px; font-size: 0.95rem; color: #8d9690; }
@@ -501,7 +518,7 @@
   .coin-join { display: flex; justify-content: center; width: 100%; min-height: 58px; margin-top: 18px; font-size: 1.05rem; }
 
   /* gifts: the corner dresses up for each occasion */
-  .coin-gift { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(56px, 7vw, 104px); background: radial-gradient(120% 90% at 70% 20%, var(--g1) 0, var(--g2) 70%); transition: background-color 0.6s; }
+  .coin-gift { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(96px, 9vw, 120px) clamp(56px, 7vw, 104px); background: radial-gradient(120% 90% at 70% 20%, var(--g1) 0, var(--g2) 70%); transition: background-color 0.6s; }
   .coin-gift-h2 { color: var(--acc); }
   .coin-gift-display { color: var(--acc2); }
   .coin-deco { position: absolute; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
@@ -517,7 +534,7 @@
   .coin-occ { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 640px) { .coin-occ { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1000px) { .coin-occ { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  .coin-occ-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px 16px; border-radius: 18px; border: 1.5px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: #f7f7f5; font-weight: 600; font-size: 1rem; text-align: center; transition: transform 0.25s, border-color 0.3s, background-color 0.3s, box-shadow 0.3s; }
+  .coin-occ-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px 16px; border-radius: 18px; border: 1.5px solid rgba(255, 255, 255, 0.14); background: rgba(8, 10, 9, 0.55); color: #f7f7f5; font-weight: 600; font-size: 1rem; text-align: center; transition: transform 0.25s, border-color 0.3s, background-color 0.3s, box-shadow 0.3s; }
   .coin-occ-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.35); }
   .coin-occ-card svg { width: 52px; height: 52px; }
   .coin-occ-hi { font-weight: 400; font-size: 0.95rem; color: #8d9690; }
@@ -605,7 +622,7 @@
   /* natural or laboratory-grown */
   .dia-tell { background: radial-gradient(90% 80% at 50% 30%, #1c2d36 0, #0c0f0e 70%); }
   .dia-vs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); max-width: 1080px; margin: clamp(28px, 4vw, 48px) auto 0; }
-  .dia-side { border-radius: 26px; padding: clamp(20px, 3vw, 36px) clamp(14px, 2.6vw, 32px) 28px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .dia-side { display: flex; flex-direction: column; border-radius: 26px; padding: clamp(20px, 3vw, 36px) clamp(14px, 2.6vw, 32px) 28px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); }
   .dia-side.is-n { background: linear-gradient(180deg, #2a2117, #15120d); }
   .dia-side.is-l { background: linear-gradient(180deg, #14242e, #0d151a); }
   .dia-art { display: block; width: min(220px, 80%); margin: 0 auto; }
@@ -616,7 +633,8 @@
   .dia-side-hi { margin-top: 4px; font-size: 1rem; }
   .dia-side.is-n .dia-side-hi { color: #c6aa78; }
   .dia-side.is-l .dia-side-hi { color: #9fc6e6; }
-  .dia-price { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .dia-price { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .dia-side-hi { margin-bottom: 20px; }
   .dia-price small { display: block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8d9690; }
   .dia-rs { display: flex; justify-content: center; gap: 6px; margin-top: 10px; font-family: 'Inria Serif', Georgia, serif; font-weight: 700; font-size: clamp(1.1rem, 2vw, 1.6rem); }
   .dia-rs i { font-style: normal; width: clamp(30px, 3.4vw, 40px); height: clamp(30px, 3.4vw, 40px); border-radius: 50%; display: grid; place-items: center; background: #e3b54a; color: #3a2a08; }
@@ -626,7 +644,8 @@
   .dia-same li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); font-weight: 600; font-size: 1.02rem; color: #f7f7f5; }
   .dia-same li::before { content: '='; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(159, 198, 230, 0.2); color: #cfe6f7; font-weight: 700; }
   .dia-proof { margin: clamp(18px, 2.4vw, 26px) auto 0; max-width: 760px; text-align: left; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.65; color: #c3c9c5; }
-  .dia-proof a { color: #d9bd84; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .dia-proof a { display: inline-flex; align-items: center; min-height: 44px; color: #d9bd84; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  @media (max-width: 599px) { .dia-side h3 { font-size: 1.15rem; } .dia-side { border-radius: 20px; } }
   .dia-proof-hi { margin: 4px auto 0; max-width: 760px; color: #c6aa78; }
   @media (min-width: 900px) { .dia-proof, .dia-proof-hi { text-align: center; } }
 

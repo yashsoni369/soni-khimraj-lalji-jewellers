@@ -11,9 +11,12 @@ import { CoinGifts } from './CoinGifts';
 import { CoinVsJewellery } from './CoinVsJewellery';
 import { COINS_PICK_EVENT, type CoinsPick } from './CoinPriceBox';
 
+// phones: bring the price slip itself into view (the controls sit above it); desktop shows both columns
 const scrollToCalc = () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('calc')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const phone = window.innerWidth < 900;
+  const el = phone ? document.querySelector('.coin-slip') : document.getElementById('calc');
+  el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: phone ? 'center' : 'start' });
 };
 
 export const CoinsBody = ({ content }: { content: ServicePageContent }) => {
