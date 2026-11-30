@@ -6,7 +6,9 @@
       "@id": "https://www.sonikhimrajlaljijewellers.com/#store",
       "name": "Soni Khimraj Lalji Jewellers",
       "alternateName": "सोनी खिमराज लालजी ज्वेलर्स",
-      "description": "Family jewellers in Ghatkopar West, Mumbai for over 25 years, opposite Savla Hospital. BIS hallmarked 22K (916) gold jewellery, natural and laboratory-grown diamond jewellery, MMTC-PAMP gold and silver coins, silver jewellery and articles, bridal Kundan, Polki & temple sets, mangalsutras, rashi gemstones, jewellery repair and custom jewellery, and old gold bought or exchanged by a Govt. approved gold valuer.",
+      "description": "Family jewellers in Ghatkopar West, Mumbai since 1990, opposite Savla Hospital. BIS hallmarked 22K (916) gold jewellery, natural and laboratory-grown diamond jewellery, MMTC-PAMP gold and silver coins, silver jewellery and articles, bridal Kundan, Polki & temple sets, mangalsutras, rashi gemstones, jewellery repair and custom jewellery, and old gold bought for cash or exchanged by a Govt. approved gold valuer.",
+      "foundingDate": "1990",
+      "founder": { "@type": "Person", "name": "Khimraj Lalji" },
       "url": "https://www.sonikhimrajlaljijewellers.com/",
       "logo": "https://www.sonikhimrajlaljijewellers.com/images/soni-khimraj-lalji-jewellers-logo.png",
       "image": [
