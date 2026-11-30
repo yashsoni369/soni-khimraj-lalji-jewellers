@@ -43,6 +43,8 @@ export interface ServicePageContent {
   coins?: CoinsContent;
   /** Diamond page only: the comparison, the sample report, carat sizes and the counter cards */
   diamond?: DiamondContent;
+  /** Repair page only: the problem picker, the repair slip, the ring sizer and the redesign steps */
+  repair?: RepairContent;
   /** Gold Dream Scheme only: the steps beside the scheme card and the rules panel */
   scheme?: {
     steps: { title: string; text: string }[];
@@ -120,6 +122,30 @@ export interface DiamondContent {
   caratHi: string;
   counter: DiamondCounterCard[];
   counterNote: string;
+}
+
+export type RepairProblemId = 'chain' | 'clasp' | 'ring' | 'stone' | 'dull' | 'ear' | 'payal' | 'bangle';
+export interface RepairProblem {
+  id: RepairProblemId;
+  title: string;
+  hi: string;
+  fix: string;
+  fixHi: string;
+  /** typical time, shown with "usually" */
+  time: string;
+  /** the WhatsApp message after the greeting */
+  ask: string;
+}
+export interface RepairContent {
+  heroHi: string;
+  pickerHi: string;
+  problems: RepairProblem[];
+  /** step titles for "How it works"; the step text is the section's bullets */
+  steps: string[];
+  slipHi: string;
+  slip: { piece: string; work: string; ready: string; weightIn: number; added: number; customer: string; shop: string };
+  sizeHi: string;
+  redesign: { title: string; text: string }[];
 }
 
 /** The three non-service pages (our story, collections, gemstones): head and schema data only; their body lives in components/pages. */
@@ -811,6 +837,21 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         bullets: ['Broken chains, clasps, hooks and links', 'Soldering', 'Ring resizing', 'Polishing and cleaning'],
       },
       {
+        heading: 'How it works',
+        bullets: [
+          'Show us the piece at the counter, or send a photo on WhatsApp.',
+          'We tell you the cost and when it will be ready before we start.',
+          'For custom pieces, we agree the design, gold weight and price with you first.',
+          'When you collect it, we weigh it again in front of you; anything added is written on your slip.',
+        ],
+      },
+      {
+        heading: 'Ring resizing and ring size',
+        paragraphs: [
+          'Indian ring sizes go from 1 to 30, and each size is about 0.4 mm wider inside: size 12 is about 16.3 mm across and size 13 about 16.7 mm. A ring can usually be made about 2 sizes bigger or smaller; we check the design first.',
+        ],
+      },
+      {
         heading: 'Custom and redesign',
         bullets: [
           'Made to your design, sketch or photo',
@@ -818,15 +859,31 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
           'You can see the design and the approximate weight before we start',
         ],
       },
-      {
-        heading: 'How it works',
-        bullets: [
-          'Show us the piece at the counter, or send a photo on WhatsApp.',
-          'We tell you the cost and when it will be ready before we start.',
-          'For custom pieces, we agree the design, gold weight and price with you first.',
-        ],
-      },
     ],
+    repair: {
+      heroHi: 'टूटा गहना? हम ठीक करते हैं, आपके सामने तौलकर।',
+      pickerHi: 'क्या टूटा है? किसी भी दुकान का गहना, हम ठीक करते हैं।',
+      problems: [
+        { id: 'chain', title: 'Broken chain', hi: 'टूटी चेन', fix: 'We solder the broken link with gold of the same purity, then file and polish it so the join doesn’t show.', fixHi: 'टूटी कड़ी को उसी कैरेट के सोने से जोड़ते हैं।', time: 'Same day', ask: 'my chain is broken.' },
+        { id: 'clasp', title: 'Loose clasp or hook', hi: 'ढीला हुक', fix: 'We tighten or replace the clasp, hook or lock, so the chain stays shut.', fixHi: 'हुक या लॉक कसते या बदलते हैं।', time: 'Same day', ask: 'the clasp or hook of my jewellery is loose.' },
+        { id: 'ring', title: 'Ring doesn’t fit', hi: 'अंगूठी छोटी या बड़ी', fix: 'We make the ring bigger or smaller. We check the design first; most rings can move about 2 sizes.', fixHi: 'अंगूठी बड़ी या छोटी करते हैं।', time: '1 to 2 days', ask: 'my ring needs resizing.' },
+        { id: 'stone', title: 'Loose or missing stone', hi: 'ढीला या गिरा नग', fix: 'We tighten the setting, or set a matching stone if one is missing.', fixHi: 'नग कसते हैं, या नया नग लगाते हैं।', time: '2 to 3 days', ask: 'a stone in my jewellery is loose or missing.' },
+        { id: 'dull', title: 'Dull or blackened', hi: 'काला या फीका पड़ गया', fix: 'We clean and polish it back to a bright finish. Polishing removes a tiny amount of metal; we weigh it before and after.', fixHi: 'साफ़ और पॉलिश करके फिर से चमकाते हैं।', time: '1 to 2 days', ask: 'my jewellery needs cleaning and polishing.' },
+        { id: 'ear', title: 'Earring screw or post', hi: 'झुमके की चूड़ी', fix: 'We replace a lost screw back, fix a bent post or a broken jhumka hook.', fixHi: 'झुमके की चूड़ी या कांटा ठीक करते हैं।', time: 'Same day', ask: 'my earring screw or post needs fixing.' },
+        { id: 'payal', title: 'Payal or anklet hook', hi: 'पायल का हुक', fix: 'We fix the hook and loose ghungroo on silver payals and anklets.', fixHi: 'पायल का हुक और घुंघरू ठीक करते हैं।', time: 'Same day', ask: 'my payal needs repair.' },
+        { id: 'bangle', title: 'Dented or cracked bangle', hi: 'पिचकी या टूटी चूड़ी', fix: 'We reshape dents and solder small cracks, then polish.', fixHi: 'चूड़ी का गड्ढा या दरार ठीक करते हैं।', time: '2 to 3 days', ask: 'my bangle is dented or cracked.' },
+      ],
+      steps: ['We weigh it in front of you', 'Cost and time, before we start', 'Design agreed first', 'Weighed again at pickup'],
+      slipHi: 'देते समय और लेते समय, दोनों बार आपके सामने वज़न।',
+      slip: { piece: '22K gold chain', work: 'Solder 1 link', ready: 'Today, 6 pm', weightIn: 12.34, added: 0.02, customer: 'R. Shah', shop: 'K. Soni' },
+      sizeHi: 'अंगूठी आमतौर पर 2 साइज़ तक बड़ी या छोटी हो सकती है।',
+      redesign: [
+        { title: 'Tested', text: 'Your old gold is tested and weighed in front of you.' },
+        { title: 'Agreed', text: 'Design, gold weight and price agreed before we start.' },
+        { title: 'Made', text: 'Our karigar makes it from your gold.' },
+        { title: 'Hallmarked', text: 'The new piece gets its own BIS hallmark and HUID.' },
+      ],
+    },
     faqs: [
       {
         q: 'Can you repair a broken gold chain?',
