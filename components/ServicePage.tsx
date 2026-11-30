@@ -10,11 +10,11 @@ import { BookVisitButton } from './BookVisit';
 import { GoldRateCard } from './GoldRateCard';
 import { StoreAddress } from './Layout';
 import { PAGE_HEROES } from './site/pageHeroes';
-import { PLATES, type Plate } from './site/media';
+import { PLATES, wide, type Plate } from './site/media';
 import { WhatsAppIcon } from './site/icons';
 import { TrackedLink } from './TrackedCTA';
 
-// Item pages (gold rate, bridal, old gold, silver, scheme) in the Velvet Counter world.
+// Item pages (gold rate, bridal, old gold, silver, scheme, coins, diamond, repair) in the Velvet Counter world.
 // SEO: every <h1>/<h2>/<h3> and every word of body copy comes straight from content/pages.ts;
 // display lines and tray tags are never headings.
 
@@ -48,14 +48,24 @@ const Cta = ({ cta, location, primary }: { cta: PageCta; location: CtaLocation; 
 type Tray = { plate: Plate; tag?: string; focus?: string };
 const TRAYS: Record<string, Tray[]> = {
   'bridal:What you will find': [
-    { plate: PLATES.kundanNecklace, tag: 'Kundan & Polki' },
+    { plate: PLATES.kundanNecklace, tag: 'Kundan, Polki, temple' },
     { plate: PLATES.goldBangles, tag: '22K gold' },
     { plate: PLATES.mangalsutra, tag: 'Mangalsutras' },
-    { plate: PLATES.diamondStuds, tag: 'Diamond, 18K' },
+    { plate: PLATES.diamondStuds, tag: 'Diamond & laboratory-grown' },
     { plate: PLATES.polkiChoker, tag: 'Made to order' },
   ],
   'silver:What we have in silver': [
     { plate: PLATES.silverPayal },
+    {
+      // Real photo of the shop's own silver shelf (no people)
+      plate: {
+        src: '/images/silver-glasses-plates-shelf.webp',
+        srcSet: '/images/silver-glasses-plates-shelf.webp 500w',
+        width: 500,
+        height: 520,
+        alt: 'Silver glasses and bowls on glass shelves inside Soni Khimraj Lalji Jewellers, Ghatkopar West',
+      },
+    },
     {
       plate: {
         src: '/images/redesign/hero-silver-1280.webp',
@@ -67,6 +77,10 @@ const TRAYS: Record<string, Tray[]> = {
       focus: '68% 40%',
     },
     { plate: PLATES.silverPooja },
+    {
+      plate: wide('hero-coins', 'Gold coins in sealed cards and silver coins in round capsules on a green velvet tray – gold and silver coins in Ghatkopar'),
+      focus: '70% 50%',
+    },
   ],
 };
 
@@ -158,6 +172,22 @@ const TrayRail = ({ trays, items }: { trays: Tray[]; items: string[] }) => (
   </ul>
 );
 
+const SectionLinks = ({ links }: { links?: PageSection['links'] }) =>
+  links?.length ? (
+    <p className="mt-6 flex flex-wrap gap-x-6">
+      {links.map((l) => (
+        <Link
+          key={l.to}
+          to={l.to}
+          className="inline-flex min-h-[44px] items-center text-[1rem] text-brass-hi underline-offset-[5px] hover:underline"
+        >
+          {l.label}
+          <span aria-hidden="true">&nbsp;→</span>
+        </Link>
+      ))}
+    </p>
+  ) : null;
+
 const BodySection = ({ sec: raw, contentKey, index }: { sec: PageSection; contentKey: string; index: number }) => {
   // Owner placeholders ("TODO(owner): …") stay in content/pages.ts but are never shown to visitors.
   const shown = raw.bullets?.filter((b) => !b.startsWith('TODO('));
@@ -183,6 +213,11 @@ const BodySection = ({ sec: raw, contentKey, index }: { sec: PageSection; conten
       <section aria-labelledby={id} data-bg={bg} className={`${ground} relative overflow-clip py-[clamp(56px,7vw,104px)]`}>
         <div className="wrap">{head}</div>
         <TrayRail trays={trays} items={sec.bullets} />
+        {sec.links && (
+          <div className="wrap">
+            <SectionLinks links={sec.links} />
+          </div>
+        )}
       </section>
     );
   }
@@ -207,13 +242,17 @@ const BodySection = ({ sec: raw, contentKey, index }: { sec: PageSection; conten
               {isSteps ? <Steps items={sec.bullets} /> : isSpecs ? <Specs items={sec.bullets} /> : <Checks items={sec.bullets} />}
             </div>
           )}
-          {contentKey === 'silver' && /silver rate/i.test(sec.heading) && (
-            <Link
-              to="/gold-rate-today-ghatkopar#rate-silver"
-              className="mt-6 inline-flex min-h-[44px] items-center text-[1rem] text-brass-hi underline-offset-[5px] hover:underline"
-            >
-              Silver rate today in Ghatkopar<span aria-hidden="true">&nbsp;→</span>
-            </Link>
+          <SectionLinks links={sec.links} />
+          {sec.photo && (
+            <img
+              src={sec.photo.src}
+              width={sec.photo.width}
+              height={sec.photo.height}
+              alt={sec.photo.alt}
+              loading="lazy"
+              decoding="async"
+              className="mt-8 h-auto w-full rounded-sm border border-brass/25"
+            />
           )}
         </div>
       </div>
@@ -223,8 +262,24 @@ const BodySection = ({ sec: raw, contentKey, index }: { sec: PageSection; conten
 
 // ---------- page ----------
 
-/** `afterHero`: page-specific block between the hero and the body (the gold-rate tables). */
-export const ServicePage = ({ content, afterHero }: { content: ServicePageContent; afterHero?: ReactNode }) => {
+/**
+ * `afterHero`: page-specific block between the hero and the body (the gold-rate tables).
+ * `heroExtra`: block in the hero under the intro (the coins page's price box).
+ * `body`: replaces the default body sections (the Gold Dream Scheme's card and calculator);
+ * the hero, FAQ, closing call-to-action, related links and visit block stay the same.
+ */
+export const ServicePage = ({
+  content,
+  afterHero,
+  body,
+  heroExtra,
+}: {
+  content: ServicePageContent;
+  afterHero?: ReactNode;
+  body?: ReactNode;
+  /** extra block in the hero, under the intro (the coins page's price box) */
+  heroExtra?: ReactNode;
+}) => {
   const route = routeByKey(content.key);
   const isGoldRate = content.key === 'gold_rate';
   const heroImg = PAGE_HEROES[content.key];
@@ -306,6 +361,7 @@ export const ServicePage = ({ content, afterHero }: { content: ServicePageConten
                 </p>
               )}
               <p className="mt-6 font-light leading-relaxed text-glass-soft text-[clamp(1.05rem,1.3vw,1.25rem)]">{content.intro}</p>
+              {heroExtra}
               {!isGoldRate && (
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Cta cta={content.primaryCta} location="page_hero" primary />
@@ -326,11 +382,12 @@ export const ServicePage = ({ content, afterHero }: { content: ServicePageConten
       {afterHero}
 
       {/* Body */}
-      {content.sections.map((sec, i) => (
-        <Fragment key={sec.heading}>
-          <BodySection sec={sec} contentKey={content.key} index={i + 1} />
-        </Fragment>
-      ))}
+      {body ??
+        content.sections.map((sec, i) => (
+          <Fragment key={sec.heading}>
+            <BodySection sec={sec} contentKey={content.key} index={i + 1} />
+          </Fragment>
+        ))}
 
       {/* FAQ */}
       {content.faqs.length > 0 && (

@@ -6,7 +6,7 @@
       "@id": "https://www.sonikhimrajlaljijewellers.com/#store",
       "name": "Soni Khimraj Lalji Jewellers",
       "alternateName": "सोनी खिमराज लालजी ज्वेलर्स",
-      "description": "Family jewellers in Ghatkopar West, Mumbai for over 25 years, offering BIS hallmarked 22K (916) gold jewellery, diamond jewellery, silver, bridal Kundan & Polki sets, mangalsutras, custom jewellery and old gold exchange.",
+      "description": "Family jewellers in Ghatkopar West, Mumbai for over 25 years, opposite Savla Hospital. BIS hallmarked 22K (916) gold jewellery, natural and laboratory-grown diamond jewellery, MMTC-PAMP gold and silver coins, silver jewellery and articles, bridal Kundan, Polki & temple sets, mangalsutras, rashi gemstones, jewellery repair and custom jewellery, and old gold bought or exchanged by a Govt. approved gold valuer.",
       "url": "https://www.sonikhimrajlaljijewellers.com/",
       "logo": "https://www.sonikhimrajlaljijewellers.com/images/soni-khimraj-lalji-jewellers-logo.png",
       "image": [
@@ -90,7 +90,15 @@
         "Kundan jewellery",
         "Polki jewellery",
         "Bridal jewellery",
-        "Mangalsutra"
+        "Mangalsutra",
+        "Laboratory-grown diamonds",
+        "Gold coins",
+        "Silver coins",
+        "Temple jewellery",
+        "Jewellery repair",
+        "Rashi gemstones",
+        "Navratna",
+        "Old gold valuation"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -107,21 +115,32 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Diamond jewellery"
+              "name": "Diamond & laboratory-grown diamond jewellery",
+              "url": "https://www.sonikhimrajlaljijewellers.com/diamond-jewellery-ghatkopar"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Silver jewellery & articles"
+              "name": "Gold & silver coins",
+              "url": "https://www.sonikhimrajlaljijewellers.com/gold-silver-coins-ghatkopar"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Bridal Kundan & Polki jewellery"
+              "name": "Silver jewellery & articles",
+              "url": "https://www.sonikhimrajlaljijewellers.com/silver-jewellery"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Bridal Kundan, Polki & temple jewellery",
+              "url": "https://www.sonikhimrajlaljijewellers.com/bridal-jewellery"
             }
           },
           {
@@ -135,14 +154,32 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Custom & made-to-order jewellery"
+              "name": "Jewellery repair & custom jewellery",
+              "url": "https://www.sonikhimrajlaljijewellers.com/jewellery-repair-ghatkopar"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Old gold exchange"
+              "name": "Old gold exchange & purchase",
+              "url": "https://www.sonikhimrajlaljijewellers.com/old-gold-exchange"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Rashi gemstones & navratna",
+              "url": "https://www.sonikhimrajlaljijewellers.com/gemstones"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Gold Dream Scheme (monthly jewellery savings)",
+              "url": "https://www.sonikhimrajlaljijewellers.com/gold-dream-scheme"
             }
           }
         ]

@@ -63,6 +63,17 @@ export function pageJsonLd(route: SiteRoute, opts: { dateModified?: string } = {
       url,
       provider: { '@id': STORE_ID },
       areaServed: NEARBY_AREAS.map((name) => ({ '@type': 'Place', name: `${name}, Mumbai` })),
+      // Items only, never prices. `Thing`, not `Product`: a Product without offers/price fails
+      // Google's product snippet checks (see PR #9).
+      ...(content.offers?.length
+        ? {
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: content.h1,
+              itemListElement: content.offers.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Thing', name } })),
+            },
+          }
+        : {}),
     });
   }
   if (content && content.faqs.length) graph.push(faqPage(`${url}#faq`, content.faqs));

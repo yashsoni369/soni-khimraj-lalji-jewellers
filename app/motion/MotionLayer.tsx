@@ -257,8 +257,9 @@ export function MotionLayer() {
         }
 
         // display headings rise line by line (never the H1)
-        gsap.utils.toArray<HTMLElement>('[data-reveal="heading"]').forEach((el) => {
-          if (!below(el)) return;
+        // (new pages write display lines as plain p.display, so they are picked up here too)
+        gsap.utils.toArray<HTMLElement>('[data-reveal="heading"], main p.display').forEach((el) => {
+          if (!below(el) || el.closest('#top')) return;
           SplitText.create(el, {
             type: 'lines',
             mask: 'lines',
@@ -268,6 +269,27 @@ export function MotionLayer() {
             onSplit: (s) => gsap.from(s.lines, { yPercent: 105, duration: 0.9, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: TA } }),
           });
         });
+
+        // body content rises in as it arrives (every page, every width); reverses on the way back up
+        const RISE = 'main section :is(p, li, figure, h3, table, a.btn, [data-rise])';
+        const SKIP = '#top, [data-reveal], [data-timeline], [data-rail], [data-scheme-card], [data-stack-card], [data-fill], [aria-live], [data-rise="off"], .display';
+        const risers = gsap.utils.toArray<HTMLElement>(RISE).filter((el) => {
+          if (el.closest(SKIP) || !below(el)) return false;
+          if (el.parentElement?.closest(RISE)) return false; // the outermost match moves as one piece
+          return parseFloat(getComputedStyle(el).opacity) >= 1; // leave CSS-dimmed states alone
+        });
+        if (risers.length) {
+          // opacity, not autoAlpha: visibility:hidden would hide the text from screen readers until it arrives
+          gsap.set(risers, { y: 20, opacity: 0 });
+          ScrollTrigger.batch(risers, {
+            start: 'top 85%',
+            onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'expo.out', overwrite: true }),
+            // a jump (anchor link, fast fling) can skip straight past an item: show it anyway
+            onLeave: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.3, overwrite: true }),
+            onEnterBack: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.3, overwrite: true }),
+            onLeaveBack: (b) => gsap.to(b, { y: 20, opacity: 0, duration: 0.3, overwrite: true }),
+          });
+        }
 
         // trust band moves only while the page scrolls
         gsap.utils.toArray<HTMLElement>('[data-band]').forEach((band) => {
@@ -332,6 +354,32 @@ export function MotionLayer() {
             .to(nudge, { rotate: 14, duration: 0.08 }).to(nudge, { rotate: -12, duration: 0.08 })
             .to(nudge, { rotate: 10, duration: 0.08 }).to(nudge, { rotate: -6, duration: 0.08 }).to(nudge, { rotate: 0, duration: 0.12 });
         }
+
+        // timelines: the line draws down with the scroll and each year lights as the line reaches it
+        const lit: HTMLElement[] = [];
+        gsap.utils.toArray<HTMLElement>('[data-timeline]').forEach((tl) => {
+          const fill = tl.querySelector('[data-tl-fill]');
+          const tip = tl.querySelector('[data-tl-tip]');
+          if (!fill || !tip) return;
+          tl.classList.add('is-anim');
+          lit.push(tl);
+          const range = { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: 0.3 };
+          gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: range });
+          gsap.fromTo(tip, { y: 0 }, {
+            y: () => tl.offsetHeight - 16,
+            ease: 'none',
+            scrollTrigger: { ...range, invalidateOnRefresh: true, onToggle: (s) => gsap.to(tip, { opacity: s.isActive ? 1 : 0, duration: 0.3 }) },
+          });
+          tl.querySelectorAll<HTMLElement>('[data-tl-item]').forEach((li) =>
+            ScrollTrigger.create({
+              trigger: li.querySelector('.st-yr') ?? li,
+              start: 'center 62%',
+              onEnter: () => li.classList.add('is-lit'),
+              onLeaveBack: () => li.classList.remove('is-lit'),
+            })
+          );
+        });
+        return () => lit.forEach((tl) => { tl.classList.remove('is-anim'); tl.querySelectorAll('.is-lit').forEach((li) => li.classList.remove('is-lit')); });
       });
 
       // tray rail: pinned sideways scroll on desktop; phones swipe natively
@@ -418,10 +466,73 @@ export function MotionLayer() {
           const trays = track.querySelectorAll(':scope > li');
           gsap.from(trays, { y: 28, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: track, start: 'top 85%', toggleActions: TA } });
         });
-        gsap.utils.toArray<HTMLElement>('[data-oldgold] [data-og-step]').forEach((l) =>
-          gsap.from(l, { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: l, start: 'top 86%', toggleActions: TA } })
-        );
+        // old-gold steps: the photo opens like a tray lid, as on desktop
+        gsap.utils.toArray<HTMLElement>('[data-oldgold] [data-og-step] figure > div').forEach((frame) => {
+          if (!below(frame)) return;
+          gsap.fromTo(frame, { clipPath: 'inset(46% 0% 46% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', scrollTrigger: { trigger: frame, start: 'top 85%', toggleActions: TA } });
+        });
+        // occasions: each tray grows into place with the finger (no pin)
+        gsap.utils.toArray<HTMLElement>('[data-stack-card]').forEach((c) => {
+          if (!below(c)) return;
+          gsap.fromTo(c, { scale: 0.94, y: 40 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'top 60%', scrub: 0.4 } });
+        });
       });
+
+      // Gold Dream Scheme card: the server HTML has every row filled in; here the rows are written in
+      // month by month (pen strokes, signature, bonus stamp). Progress goes to React as an event, so
+      // React owns the text and GSAP only touches clip-path, the signature stroke and the stamp.
+      const schemeCard = document.querySelector<HTMLElement>('[data-scheme-card]');
+      if (schemeCard) {
+        const ROW = 1.15;
+        const rows = gsap.utils.toArray<HTMLElement>('[data-sch-row]', schemeCard);
+        const startAt = (k: number) => 0.3 + k * ROW + (k >= 12 ? 0.6 : 0);
+        let last = '';
+        const report = (months: number, bonus: number) => {
+          const key = `${months}:${bonus}`;
+          if (key === last) return;
+          last = key;
+          window.dispatchEvent(new CustomEvent('scheme:progress', { detail: { months, bonus } }));
+        };
+        const build = () => {
+          const tl = gsap.timeline({
+            onUpdate: () => {
+              const t = tl.time();
+              let months = 0;
+              let bonus = 0;
+              rows.forEach((_, k) => {
+                if (k < 12) months += t >= startAt(k) + 0.95 ? 1 : 0;
+                else bonus += t >= startAt(k) + 0.8 ? 1 : 0;
+              });
+              report(months, bonus);
+            },
+          });
+          rows.forEach((tr, k) => {
+            const at = startAt(k);
+            tr.querySelectorAll('[data-w]').forEach((w, i) =>
+              tl.fromTo(w, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.35, ease: 'none' }, at + i * 0.25)
+            );
+            const sig = tr.querySelector('.sch-sig path');
+            if (sig) tl.fromTo(sig, { strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' }, at + 0.55);
+            const seal = tr.querySelector('[data-seal]');
+            if (seal) tl.fromTo(seal, { autoAlpha: 0, scale: 1.8, rotate: 14 }, { autoAlpha: 1, scale: 1, rotate: -8, duration: 0.3, ease: 'back.out(2.6)' }, at + 0.5);
+          });
+          report(0, 0);
+          return tl;
+        };
+        // desktop: the section holds still while scrolling writes the card
+        mm.add(DESKTOP, () => {
+          const tl = build();
+          const hdr = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 64;
+          ScrollTrigger.create({ animation: tl, trigger: '[data-scheme-how]', start: `top ${hdr}px`, end: '+=2400', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true });
+          return () => report(12, 2);
+        });
+        // phones and touch screens: no pin; the rows are written as you scroll through the card
+        mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference), (hover: none) and (prefers-reduced-motion: no-preference)', () => {
+          const tl = build();
+          ScrollTrigger.create({ animation: tl, trigger: schemeCard, start: 'top 80%', end: 'bottom 60%', scrub: 0.5, invalidateOnRefresh: true });
+          return () => report(12, 2);
+        });
+      }
 
       // fonts and images change layout after first paint
       const refresh = () => ScrollTrigger.refresh();

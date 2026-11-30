@@ -214,6 +214,10 @@ export const CollectionsPage = () => {
             <Link to="/bridal-jewellery" className="text-brass-hi underline underline-offset-4">
               bridal jewellery
             </Link>
+            ; for diamonds, see our{' '}
+            <Link to="/diamond-jewellery-ghatkopar" className="text-brass-hi underline underline-offset-4">
+              diamond jewellery
+            </Link>
             ; for today's rate, see the{' '}
             <Link to="/gold-rate-today-ghatkopar" className="text-brass-hi underline underline-offset-4">
               gold rate in Ghatkopar

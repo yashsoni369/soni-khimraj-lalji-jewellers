@@ -14,6 +14,9 @@ export type PageType =
   | 'our_story'
   | 'collections'
   | 'gemstones'
+  | 'gold_silver_coins'
+  | 'diamond_jewellery'
+  | 'jewellery_repair'
   | 'not_found';
 
 export interface SiteRoute {
@@ -47,7 +50,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/gold-rate-today-ghatkopar',
     title: 'Gold Rate Today in Ghatkopar, Mumbai: 22K 916, 24K, 18K',
     description:
-      "Today's IBJA gold rate for 24K (999), 22K (916) and 18K (750) per 10 grams, plus silver per kg. Get our Ghatkopar West shop rate on WhatsApp.",
+      "Today's market gold rate for 24K (999), 22K (916) and 18K (750) per 10 grams, plus silver per kg. Get our Ghatkopar West shop rate on WhatsApp.",
     name: 'Gold Rate Today',
     indexable: true,
     updated: '2026-11-30',
@@ -57,20 +60,20 @@ export const ROUTES: SiteRoute[] = [
     path: '/bridal-jewellery',
     title: 'Bridal Jewellery in Ghatkopar West, Mumbai | Soni Khimraj Lalji',
     description:
-      'Bridal Kundan & Polki sets, BIS hallmarked gold necklaces, mangalsutras and custom bridal jewellery in Ghatkopar West. Book a relaxed visit with your family.',
+      'Bridal Kundan, Polki & temple jewellery sets, BIS hallmarked gold necklaces, mangalsutras and custom bridal jewellery in Ghatkopar West. Book a relaxed visit with your family.',
     name: 'Bridal Jewellery',
     indexable: true,
-    updated: '2026-11-08',
+    updated: '2026-11-30',
   },
   {
     key: 'old_gold_exchange',
     path: '/old-gold-exchange',
-    title: 'Old Gold Exchange in Ghatkopar West, Mumbai | Soni Khimraj Lalji',
+    title: 'Old Gold Exchange & Cash for Gold in Ghatkopar West',
     description:
-      'Exchange your old gold for new jewellery in Ghatkopar West. Purity tested in front of you and its value given against new BIS hallmarked designs.',
+      'Sell old gold or exchange it for new jewellery in Ghatkopar West. Purity tested in front of you by a Govt. approved gold valuer. Photo ID needed.',
     name: 'Old Gold Exchange',
     indexable: true,
-    updated: '2026-11-08',
+    updated: '2026-11-30',
   },
   {
     key: 'silver',
@@ -80,18 +83,17 @@ export const ROUTES: SiteRoute[] = [
       'Silver jewellery shop in Ghatkopar West: jewellery, gift articles & pooja items on Jivdaya Lane. Open daily 10 AM–9:30 PM. Get our silver catalogue on WhatsApp.',
     name: 'Silver Jewellery',
     indexable: true,
-    updated: '2026-11-27',
+    updated: '2026-11-30',
   },
   {
-    // TODO(owner): set indexable: true once the scheme terms are on the page.
     key: 'gold_dream_scheme',
     path: '/gold-dream-scheme',
     title: 'Gold Dream Scheme – Monthly Gold Savings | Soni Khimraj Lalji',
     description:
-      'Save every month towards your gold jewellery with the Gold Dream Scheme at Soni Khimraj Lalji Jewellers, Ghatkopar West.',
+      'Pay a fixed amount for 12 months and we add 2 months as a bonus, for gold or diamond jewellery. From ₹500 a month at Jivdaya Lane, Ghatkopar West.',
     name: 'Gold Dream Scheme',
-    indexable: false,
-    updated: '2026-11-08',
+    indexable: true,
+    updated: '2026-11-30',
   },
   {
     key: 'our_story',
@@ -101,7 +103,7 @@ export const ROUTES: SiteRoute[] = [
       'Meet Mr. Soni, the family jeweller on Jivdaya Lane, Ghatkopar West for 25+ years. BIS hallmarked gold, tested and weighed in front of you. WhatsApp us.',
     name: 'Our Story',
     indexable: true,
-    updated: '2026-11-27',
+    updated: '2026-11-30',
   },
   {
     key: 'collections',
@@ -114,15 +116,44 @@ export const ROUTES: SiteRoute[] = [
     updated: '2026-11-08',
   },
   {
-    // TODO(owner): set indexable: true once the owner confirms the shop sells rashi gemstones.
     key: 'gemstones',
     path: '/gemstones',
     title: 'Rashi Gemstones in Ghatkopar | Soni Khimraj Lalji',
     description:
-      'Gemstone pendants and the traditional stone for each rashi at Jivdaya Lane, Ghatkopar West. Gold settings are BIS hallmarked. Ask Mr. Soni on WhatsApp.',
+      'Natural, lab-certified rashi gemstones and navratna at Jivdaya Lane, Ghatkopar West, set in rings and pendants in BIS hallmarked gold or silver.',
     name: 'Gemstones',
-    indexable: false,
-    updated: '2026-11-08',
+    indexable: true,
+    updated: '2026-11-30',
+  },
+  {
+    key: 'gold_silver_coins',
+    path: '/gold-silver-coins-ghatkopar',
+    title: 'Gold & Silver Coins in Ghatkopar | MMTC-PAMP',
+    description:
+      "MMTC-PAMP gold and silver coins and our own coins at Jivdaya Lane, Ghatkopar West. Ask today's price on WhatsApp. Open every day, Thursday too.",
+    name: 'Gold & Silver Coins',
+    indexable: true,
+    updated: '2026-11-30',
+  },
+  {
+    key: 'diamond_jewellery',
+    path: '/diamond-jewellery-ghatkopar',
+    title: 'Diamond & Laboratory-Grown Diamond Jewellery in Ghatkopar',
+    description:
+      'Certified natural and laboratory-grown diamond rings, earrings and mangalsutras in BIS hallmarked gold, plus Kisna diamond jewellery. Jivdaya Lane, Ghatkopar West.',
+    name: 'Diamond Jewellery',
+    indexable: true,
+    updated: '2026-11-30',
+  },
+  {
+    key: 'jewellery_repair',
+    path: '/jewellery-repair-ghatkopar',
+    title: 'Jewellery Repair & Custom Jewellery in Ghatkopar',
+    description:
+      'Gold and silver jewellery repair, soldering, ring resizing, polishing, custom designs and old jewellery redesign at Jivdaya Lane, Ghatkopar West.',
+    name: 'Repair & Custom',
+    indexable: true,
+    updated: '2026-11-30',
   },
 ];
 

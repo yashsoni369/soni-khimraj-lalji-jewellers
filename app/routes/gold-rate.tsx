@@ -28,7 +28,7 @@ function withRate(rate: GoldRate | null | undefined): SiteRoute {
     title: `Gold Rate Today in Ghatkopar, Mumbai (${day}): 22K 916, 24K, 18K`,
     description:
       `22K (916) gold in Ghatkopar today: ${formatInr(k22.price)} per 10 g · 24K (999) ${formatInr(k24.price)} · ` +
-      `18K (750) ${formatInr(k18.price)} (IBJA, ${day}).${rate.silver ? ' Silver per kg too.' : ''} Get our shop rate on WhatsApp.`,
+      `18K (750) ${formatInr(k18.price)} (market rate, ${day}).${rate.silver ? ' Silver per kg too.' : ''} Get our shop rate on WhatsApp.`,
   };
 }
 

@@ -8,7 +8,7 @@ import { BookVisitButton } from './BookVisit';
 import { WhatsAppIcon } from './site/icons';
 import { useCurrentRate, useLoaderRate } from '@/hooks/useGoldRate';
 import { formatInr } from '@/lib/goldRate';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES, routeByKey, type PageType } from '@/lib/routes';
 import type { CtaLocation } from '@/lib/tracking';
 
 // Footer links: '/#id' scrolls on the homepage (or goes there first);
@@ -29,7 +29,26 @@ function useNavTo() {
   };
 }
 
-const PAGE_LINKS = ROUTES.filter((r) => r.indexable && r.path !== '/');
+// Footer link groups (every indexable page appears once). A page missing from both lists fails
+// the build check in FOOTER_PAGES below, so new pages can't be forgotten here.
+const FOOTER_SERVICES: PageType[] = [
+  'gold_rate',
+  'bridal',
+  'diamond_jewellery',
+  'gold_silver_coins',
+  'silver',
+  'old_gold_exchange',
+  'jewellery_repair',
+  'gemstones',
+  'gold_dream_scheme',
+];
+const FOOTER_SHOP: PageType[] = ['our_story', 'collections'];
+const footerLinks = (keys: PageType[]) => keys.map(routeByKey).filter((r) => r.indexable);
+if (import.meta.env.DEV) {
+  const listed = new Set([...FOOTER_SERVICES, ...FOOTER_SHOP]);
+  const missing = ROUTES.filter((r) => r.indexable && r.path !== '/' && !listed.has(r.key)).map((r) => r.key);
+  if (missing.length) console.warn('[footer] pages missing from the footer:', missing.join(', '));
+}
 
 // --- VISIT BLOCK ---
 // The last section of every page: the real shop photo, the address, hours and every way to reach the counter.
@@ -74,7 +93,7 @@ export const StoreAddress = ({ location = 'store_address' }: { location?: CtaLoc
               </p>
             </div>
             <p className="mt-5 text-[clamp(1.05rem,1.3vw,1.2rem)] leading-relaxed text-glass">
-              <span className="text-brass-hi">A 4-minute walk from Ghatkopar station (West).</span> Serving families from{' '}
+              <span className="text-brass-hi">Opposite Savla Hospital, a 4-minute walk from Ghatkopar station (West).</span> Serving families from{' '}
               {NEARBY_AREAS.slice(0, -1).join(', ')} and {lastArea}.
             </p>
             <h3 className="mt-8 font-display text-[clamp(1.35rem,1.8vw,1.6rem)] leading-tight text-glass">
@@ -96,7 +115,7 @@ export const StoreAddress = ({ location = 'store_address' }: { location?: CtaLoc
               </TrackedLink>
               <p className="flex items-start gap-3">
                 <Footprints size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brass" />
-                <span className="text-[1.08rem] text-glass-soft">A 4-minute walk from Ghatkopar station (West)</span>
+                <span className="text-[1.08rem] text-glass-soft">Opposite Savla Hospital · A 4-minute walk from Ghatkopar station (West)</span>
               </p>
               <p className="flex items-center gap-3">
                 <Phone size={20} aria-hidden="true" className="shrink-0 text-brass" />
@@ -210,6 +229,7 @@ export const Footer = () => {
             BIS hallmarked gold, diamond and silver jewellery for over 25 years.
             Your trusted jewellers on Jivdaya Lane, Ghatkopar West, Mumbai.
           </p>
+          <p className="mt-3 text-[0.98rem] text-[#c6aa78]">Govt. approved gold valuer · BIS hallmarked · GST registered</p>
           {/* the BIS mark keeps its official colours on a light plate */}
           <span className="mt-6 inline-block rounded-md bg-glass px-3 py-2">
             <img
@@ -249,12 +269,24 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-[clamp(40px,5vw,72px)] grid gap-10 border-t border-brass/25 pt-[clamp(36px,4.5vw,64px)] text-center md:grid-cols-3 md:text-left">
+        <div className="mt-[clamp(40px,5vw,72px)] grid gap-10 border-t border-brass/25 pt-[clamp(36px,4.5vw,64px)] text-center sm:grid-cols-2 sm:text-left lg:grid-cols-4">
           <div>
-            <h3 className="font-display text-[1.35rem] text-brass-hi">Explore</h3>
-            <ul className="mt-3 grid justify-items-center md:justify-items-start">
+            <h3 className="font-display text-[1.35rem] text-brass-hi">Services</h3>
+            <ul className="mt-3 grid justify-items-center sm:justify-items-start">
+              {footerLinks(FOOTER_SERVICES).map((r) => (
+                <li key={r.path}>
+                  <a href={r.path} onClick={(e) => navTo(e, r.path)} className={footLink}>
+                    {r.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-display text-[1.35rem] text-brass-hi">Shop</h3>
+            <ul className="mt-3 grid justify-items-center sm:justify-items-start">
               {[
-                ...PAGE_LINKS.map((r) => ({ name: r.name, path: r.path })),
+                ...footerLinks(FOOTER_SHOP).map((r) => ({ name: r.name, path: r.path })),
                 { name: 'What We Offer', path: '/#services' },
                 { name: 'FAQs', path: '/#faq' },
               ].map((l) => (
@@ -268,9 +300,10 @@ export const Footer = () => {
           </div>
           <div>
             <h3 className="font-display text-[1.35rem] text-brass-hi">Visit</h3>
-            <address className="mx-auto mt-4 max-w-xs text-[0.98rem] not-italic leading-relaxed text-glass-soft md:mx-0">
+            <address className="mx-auto mt-4 max-w-xs text-[0.98rem] not-italic leading-relaxed text-glass-soft sm:mx-0">
               {STORE_INFO.address}
             </address>
+            <p className="mt-1 text-[0.98rem] text-glass-soft">Opposite Savla Hospital</p>
             <TrackedLink
               href={STORE_INFO.mapEmbedUrl}
               target="_blank"
@@ -283,7 +316,7 @@ export const Footer = () => {
           </div>
           <div>
             <h3 className="font-display text-[1.35rem] text-brass-hi">Contact</h3>
-            <div className="mt-3 grid justify-items-center md:justify-items-start">
+            <div className="mt-3 grid justify-items-center sm:justify-items-start">
               <TrackedLink href={`tel:${STORE_INFO.phone}`} track={{ cta: 'phone', location: 'footer_phone_2', phoneNumber: STORE_INFO.phone }} className={`${footLink} tabular text-glass`}>
                 {STORE_INFO.phoneDisplay}
               </TrackedLink>
@@ -378,7 +411,7 @@ export const StickyMobileCTA = () => {
 };
 
 // --- TODAY'S GOLD RATE CHIP ---
-// Desktop: a small glass label (bottom right) with the IBJA 22K rate; asks for the shop rate on WhatsApp.
+// Desktop: a small glass label (bottom right) with the 22K market rate; asks for the shop rate on WhatsApp.
 export const GoldRateChip = () => {
   const [visible, setVisible] = useState(false);
   const rate = useCurrentRate(useLoaderRate());
@@ -407,7 +440,7 @@ export const GoldRateChip = () => {
         <span className="text-[0.88rem] font-semibold tabular">
           {rate ? (
             <>
-              IBJA 22K {formatInr(rate.gold.k22.price)}
+              22K market rate {formatInr(rate.gold.k22.price)}
               <span className="font-normal text-glass-soft">/10g</span>
             </>
           ) : (

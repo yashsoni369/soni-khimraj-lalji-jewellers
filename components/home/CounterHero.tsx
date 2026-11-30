@@ -48,7 +48,7 @@ export const CounterHero = () => {
       </div>
 
       <div className="hero-copy flex h-full flex-col justify-end px-[max(20px,6.45vw)] pb-6 pt-8 md:justify-start md:pb-0 md:pt-[13.9vw]">
-        <p lang="hi" className="order-1 font-devaleading-[1.2] text-[#988050] text-[clamp(1.1rem,1.72vw,44px)]">
+        <p lang="hi" className="order-1 font-deva leading-[1.2] text-[#988050] text-[clamp(1.1rem,1.72vw,44px)]">
           सोनी खिमराज लालजी ज्वेलर्स
         </p>
         {/* H1 first in the HTML (SEO, word for word); shown as the first line of the sub row,
@@ -88,7 +88,7 @@ export const CounterHero = () => {
       <p className="absolute bottom-[3.6%] right-[1.86%] hidden rounded-[0.55vw] border border-white/40 bg-white/[0.14] px-[1.05vw] py-[0.42vw] font-sans font-normal text-[#efece6] backdrop-blur-md tabular md:block text-[clamp(0.8rem,1.1vw,28px)]">
         {rate ? (
           <>
-            Today&rsquo;s 22K rate · IBJA {shortDate(rate.date)} · {formatInr(rate.gold.k22.price)} / 10g
+            Today&rsquo;s 22K market rate · {shortDate(rate.date)} · {formatInr(rate.gold.k22.price)} / 10g
           </>
         ) : (
           <>Today&rsquo;s 22K rate on WhatsApp</>

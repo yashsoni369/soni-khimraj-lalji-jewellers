@@ -30,6 +30,11 @@ export type CtaLocation =
   | "page_hero"
   | "page_cta"
   | "page_faq"
+  | "scheme_calculator"
+  | "coin_hero"
+  | "coin_calculator"
+  | "diamond_counter"
+  | "repair_picker"
   // Velvet Counter redesign (2026-11)
   | "hero"
   | "counter_rail"
@@ -56,7 +61,9 @@ export type LeadIntent =
   | "old_gold_valuation"
   | "book_visit"
   | "silver_catalogue"
-  | "scheme_enquiry";
+  | "scheme_enquiry"
+  | "coin_enquiry"
+  | "repair_enquiry";
 
 export type CollectionCategory =
   | "necklaces"

@@ -8,7 +8,7 @@ For **www.sonikhimrajlaljijewellers.com** · GA4 property "Soni Khimraj Lalji Je
 - **There is no Google Tag Manager.** Container `GTM-KJGS93VK` was removed from the site on 2026-11-08: nobody could open it, so it couldn't be updated or audited. Don't add it back. If a non-Google tag is ever needed (e.g. a Meta Pixel), create a **new** container owned by the client's Google account, with Apex36 as a second admin, and move the events into it.
 
 ## Events
-Every event also carries `page_type`: `home`, `gold_rate`, `bridal`, `old_gold_exchange`, `silver`, `gold_dream_scheme` or `not_found`.
+Every event also carries `page_type`: `home`, `gold_rate`, `bridal`, `old_gold_exchange`, `silver`, `gold_dream_scheme`, `our_story`, `collections`, `gemstones`, `gold_silver_coins`, `diamond_jewellery`, `jewellery_repair` or `not_found`. New lead intents (30 Nov 2026): `coin_enquiry` (coins page) and `repair_enquiry` (repair page).
 
 | Event | When | Parameters | Key event |
 |---|---|---|---|
