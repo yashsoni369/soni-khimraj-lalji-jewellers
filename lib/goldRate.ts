@@ -22,6 +22,10 @@ export interface GoldRate {
   gold: { k24: MetalPrice; k22: MetalPrice; k18: MetalPrice };
   /** per kilogram */
   silver: MetalPrice | null;
+  /** up to 5 published days including this rate's, newest first (the today + last 4 days table) */
+  recent: GoldHistoryDay[];
+  /** the date IBJA's page marked as a holiday, if it did when checked; it only counts on that date */
+  holiday: string | null;
   source: 'IBJA';
   via: string;
 }
@@ -37,19 +41,42 @@ export interface GoldHistoryDay {
 /** Sorts rates by when IBJA published them ("2026-11-27PM" > "2026-11-27AM"). */
 export const rateKey = (r: Pick<GoldRate, 'date' | 'session'>) => r.date + r.session;
 
-/** The later-published rate; for the same one, the copy our server checked last. */
+const withoutCheckTime = (r: GoldRate) => JSON.stringify({ ...r, checkedAt: 0 });
+
+/**
+ * The later-published rate; for the same one, the copy our server checked last. If only the
+ * check time differs, `a` itself is returned, so React has nothing to re-render.
+ */
 export function newerRate(a: GoldRate | null, b: GoldRate | null): GoldRate | null {
   if (!a || !b) return a ?? b;
+  if (a === b || withoutCheckTime(a) === withoutCheckTime(b)) return a;
   if (rateKey(a) !== rateKey(b)) return rateKey(a) > rateKey(b) ? a : b;
   return b.checkedAt > a.checkedAt ? b : a;
 }
 
-/** History with the current rate as its newest row, so the table always agrees with the card. */
-export function historyWithRate(history: GoldHistoryDay[], rate: GoldRate | null): GoldHistoryDay[] {
-  if (!rate || (history.length > 0 && rate.date < history[0].date)) return history;
-  const { k24, k22, k18 } = rate.gold;
-  const row = { date: rate.date, k24: k24.price, k22: k22.price, k18: k18.price };
-  return [row, ...history.filter((d) => d.date !== rate.date)];
+export const PAST_DAYS = 4;
+
+export interface RecentDays {
+  today: string;
+  /** today's published rate, or null when there is none (never an older day's prices) */
+  todayRate: GoldHistoryDay | null;
+  /** no rate is due today: a weekend, or a holiday marked by IBJA */
+  closed: boolean;
+  /** published days before today, newest first (may hold one more than PAST_DAYS, for its change) */
+  past: GoldHistoryDay[];
+}
+
+/** Splits the rate's recent days into today and the days before it. */
+export function todayAndPast(rate: GoldRate, indiaToday: string): RecentDays {
+  // A visitor's clock can be behind; a published rate's date is never in the future.
+  const today = rate.date > indiaToday ? rate.date : indiaToday;
+  const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();
+  return {
+    today,
+    todayRate: rate.recent.find((d) => d.date === today) ?? null,
+    closed: weekday === 0 || weekday === 6 || rate.holiday === today,
+    past: rate.recent.filter((d) => d.date < today),
+  };
 }
 
 /** Today's date in India (YYYY-MM-DD), the calendar IBJA publishes on. */

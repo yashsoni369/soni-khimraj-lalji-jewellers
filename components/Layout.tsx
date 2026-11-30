@@ -6,7 +6,7 @@ import { whatsappUrl, createEnquiryMessage, createGoldRateMessage } from '../ser
 import { TrackedLink } from './TrackedCTA';
 import { BookVisitButton } from './BookVisit';
 import { WhatsAppIcon } from './site/icons';
-import { useGoldRate, useLoaderRate } from '@/hooks/useGoldRate';
+import { useCurrentRate, useLoaderRate } from '@/hooks/useGoldRate';
 import { formatInr } from '@/lib/goldRate';
 import { ROUTES } from '@/lib/routes';
 import type { CtaLocation } from '@/lib/tracking';
@@ -381,8 +381,7 @@ export const StickyMobileCTA = () => {
 // Desktop: a small glass label (bottom right) with the IBJA 22K rate; asks for the shop rate on WhatsApp.
 export const GoldRateChip = () => {
   const [visible, setVisible] = useState(false);
-  const goldRate = useGoldRate(useLoaderRate());
-  const rate = goldRate.status === 'loading' ? null : goldRate.rate;
+  const rate = useCurrentRate(useLoaderRate());
 
   useEffect(() => {
     const show = () => setVisible(window.scrollY > 600);

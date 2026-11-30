@@ -1,15 +1,17 @@
 // Server only: reads IBJA's published AM/PM rates.
 //   1. ibjarates.com (the public page): today's table plus the 4 previous trading days
-//   2. api.dharun.dev: backup for the latest rate, and the longer history. It republishes the
-//      same IBJA rates as JSON, checked about every 2 hours.
+//   2. api.dharun.dev: backup if IBJA fails, or to fill in missing past days. It republishes
+//      the same IBJA rates as JSON, checked about every 2 hours.
 // Both return the same RateDay rows, which must pass checkDay() and latestRate().
 // `.js` extension: imported by server code that runs as native ESM.
-import { todayInIndia, type GoldRate, type MetalPrice, type RateSession } from './goldRate.js';
+import { PAST_DAYS, todayInIndia, type GoldRate, type MetalPrice, type RateSession } from './goldRate.js';
 
 const IBJA_URL = 'https://www.ibjarates.com/';
 const BACKUP_URL = 'https://api.dharun.dev/v1/bullion/history';
-const UPSTREAM_TIMEOUT_MS = 3000;
-const BACKUP_DAYS = 25; // calendar days: enough for 11 trading days around holidays
+const UPSTREAM_TIMEOUT_MS = 2000; // each source, so about 4 s at most when both are needed
+const BACKUP_DAYS = 25; // calendar days: plenty for 5 trading days around long holidays
+/** Published days kept with the rate: today's (or the latest) plus the days before it. */
+export const RECENT_DAYS = PAST_DAYS + 1;
 
 /** One published rate. Gold per 10 g, silver per kg (INR). */
 export interface RateDay {
@@ -52,6 +54,10 @@ export function mergeDays(...lists: RateDay[][]): RateDay[] {
 }
 
 // --- ibjarates.com -----------------------------------------------------------
+// A row of the "Previous Dates Rate" tables: it starts with a cell labelled AM or PM that holds
+// the date. Safe to share: matchAll works on a copy of the regex.
+const PREVIOUS_ROW = /<tr[^>]*>\s*<td[^>]*data-label="(AM|PM)"[^>]*>\s*<strong>([^<]*)<\/strong>([\s\S]*?)<\/tr>/g;
+
 const num = (s: string | undefined) => {
   const digits = (s ?? '').replace(/[,\s]/g, '');
   return /^\d+(\.\d+)?$/.test(digits) ? Number(digits) : NaN;
@@ -79,9 +85,7 @@ export function parseIbja(html: string, now = new Date()): RateDay[] {
   const today = todayInIndia(now);
   const rows: RateDay[] = [];
 
-  // "Previous Dates Rate" tables: each row starts with a cell labelled AM or PM that holds the date.
-  const rowPattern = /<tr[^>]*>\s*<td[^>]*data-label="(AM|PM)"[^>]*>\s*<strong>([^<]*)<\/strong>([\s\S]*?)<\/tr>/g;
-  for (const [, session, date, cells] of html.matchAll(rowPattern)) {
+  for (const [, session, date, cells] of html.matchAll(PREVIOUS_ROW)) {
     const cell = (label: string) => cells.match(new RegExp(`data-label="${label}"[^>]*>([^<]*)<`))?.[1];
     rows.push({
       date: isoDate(date),
@@ -119,8 +123,12 @@ export function parseIbja(html: string, now = new Date()): RateDay[] {
     if (isWeekday && pollingStarted && today > lastListed) rows.push(todayRow('AM', today));
   }
 
-  return mergeDays(rows.map((r) => checkDay(r, today)).filter((r) => r !== null));
+  return mergeDays(rows.flatMap((r) => checkDay(r, today) ?? []));
 }
+
+/** Today's date if the page says today is a holiday, so the label can't carry over to another day. */
+export const parseHoliday = (html: string, now = new Date()): string | null =>
+  /holiday/i.test(spanText(html, 'lbl_Message') ?? '') ? todayInIndia(now) : null;
 
 async function get(url: string): Promise<Response> {
   const res = await fetch(url, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
@@ -144,20 +152,20 @@ export function parseBackup(
   const [k22, k18, silver] = [index(series.k22), index(series.k18), index(series.silver)];
   const today = todayInIndia(now);
   const rows = series.k24
-    .filter((r) => r.session === 'AM' || r.session === 'PM')
-    .map((r) => {
+    .flatMap((r) => {
+      if (r.session !== 'AM' && r.session !== 'PM') return [];
       const key = r.date + r.session;
       const day: RateDay = {
         date: r.date,
-        session: r.session as RateSession,
+        session: r.session,
         k24: r.rupees,
         k22: k22.get(key) ?? NaN,
         k18: k18.get(key) ?? NaN,
         silver: silver.get(key) ?? null,
       };
-      return checkDay(day, today);
+      return checkDay(day, today) ?? [];
     });
-  return mergeDays(rows.filter((r) => r !== null));
+  return mergeDays(rows);
 }
 
 export async function fetchBackupDays(): Promise<RateDay[]> {
@@ -179,12 +187,18 @@ export async function fetchBackupDays(): Promise<RateDay[]> {
 // --- Latest rate -------------------------------------------------------------
 export interface RateData {
   rate: GoldRate;
-  /** the source's recent trading days, newest first */
+  /** the same days as rate.recent, with what mergeDays() needs (session, silver) */
   days: RateDay[];
 }
 
+export const toRecent = (days: RateDay[]) => days.map(({ date, k24, k22, k18 }) => ({ date, k24, k22, k18 }));
+
 /** The newest day as a GoldRate, with the change from the previous trading day. */
-export function latestRate(days: RateDay[], via: string, now = new Date()): GoldRate {
+export function latestRate(
+  days: RateDay[],
+  via: string,
+  { holiday = null, now = new Date() }: { holiday?: string | null; now?: Date } = {},
+): GoldRate {
   const [day, prev] = days;
   if (!day) throw new Error(`${via}: no usable rates`);
   if (prev && move(day.k24, prev.k24) > MAX_GOLD_MOVE) {
@@ -201,19 +215,48 @@ export function latestRate(days: RateDay[], via: string, now = new Date()): Gold
     checkedAt: now.getTime(),
     gold: { k24: price(day.k24, prev?.k24), k22: price(day.k22, prev?.k22), k18: price(day.k18, prev?.k18) },
     silver: day.silver && !silverMovedTooFar ? price(day.silver, prev?.silver) : null,
+    recent: toRecent(days.slice(0, RECENT_DAYS)),
+    holiday,
     source: 'IBJA',
     via,
   };
 }
 
-/** IBJA's own page first; the backup only if that fails or its data doesn't pass the checks. */
+const errorText = (err: unknown) => (err instanceof Error ? err.message : err);
+
+function rateData(days: RateDay[], via: string, holiday: string | null = null): RateData {
+  return { rate: latestRate(days, via, { holiday }), days: days.slice(0, RECENT_DAYS) };
+}
+
+async function fetchIbja(): Promise<{ data: RateData; days: RateDay[]; holiday: string | null }> {
+  const html = await (await get(IBJA_URL)).text();
+  const days = parseIbja(html);
+  const holiday = parseHoliday(html);
+  return { data: rateData(days, 'ibjarates.com', holiday), days, holiday };
+}
+
+/**
+ * IBJA's own page first, normally the only request. The backup is used if that fails or its
+ * data doesn't pass the checks, and to fill in missing past days. Either way it's called once.
+ */
 export async function fetchRateData(): Promise<RateData> {
+  let ibja: Awaited<ReturnType<typeof fetchIbja>>;
   try {
-    const days = parseIbja(await (await get(IBJA_URL)).text());
-    return { days, rate: latestRate(days, 'ibjarates.com') };
+    ibja = await fetchIbja();
   } catch (err) {
-    console.warn('[gold-rate] ibjarates.com failed, using the backup:', err instanceof Error ? err.message : err);
-    const days = await fetchBackupDays();
-    return { days, rate: latestRate(days, 'api.dharun.dev') };
+    console.warn('[gold-rate] ibjarates.com failed, using the backup:', errorText(err));
+    return rateData(await fetchBackupDays(), 'api.dharun.dev');
+  }
+
+  const { data, days, holiday } = ibja;
+  const today = todayInIndia();
+  if (days.filter((d) => d.date < today).length >= PAST_DAYS) return data;
+  try {
+    // Only fill in days before IBJA's newest: the latest rate always comes from IBJA here.
+    const older = (await fetchBackupDays()).filter((d) => d.date < days[0].date);
+    return rateData(mergeDays(days, older), 'ibjarates.com', holiday);
+  } catch (err) {
+    console.warn('[gold-rate] could not fill in missing days:', errorText(err));
+    return data;
   }
 }

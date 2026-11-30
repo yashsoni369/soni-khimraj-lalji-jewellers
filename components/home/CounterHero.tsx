@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { whatsappUrl, createEnquiryMessage } from '../../services/whatsappService';
 import { TrackedLink } from '../TrackedCTA';
-import { useGoldRate, useLoaderRate } from '@/hooks/useGoldRate';
+import { useCurrentRate, useLoaderRate } from '@/hooks/useGoldRate';
 import { formatInr } from '@/lib/goldRate';
 
 // Homepage hero, built to the approved mockup A (.impeccable/mocks/home-a.png, spec .impeccable/build/spec.json).
@@ -19,8 +19,7 @@ export const HERO_IMAGE = {
 };
 
 export const CounterHero = () => {
-  const goldRate = useGoldRate(useLoaderRate());
-  const rate = goldRate.status === 'loading' ? null : goldRate.rate;
+  const rate = useCurrentRate(useLoaderRate());
 
   return (
     <section

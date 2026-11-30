@@ -16,21 +16,24 @@ interface Shared {
   refreshing: boolean;
 }
 
-const EMPTY: Shared = { rate: null, failed: false, refreshing: false };
-let shared = EMPTY;
+let shared: Shared = { rate: null, failed: false, refreshing: false };
 const listeners = new Set<() => void>();
 
 function update(patch: Partial<Shared>) {
-  shared = { ...shared, ...patch };
+  const next = { ...shared, ...patch };
+  if (next.rate === shared.rate && next.failed === shared.failed && next.refreshing === shared.refreshing) return;
+  shared = next;
   listeners.forEach((listener) => listener());
 }
 
-const getSnapshot = () => shared;
-// Also used while hydrating, so the first client render matches the server HTML.
-const getServerSnapshot = () => EMPTY;
+// Each value is read on its own, so a component only re-renders when one it uses changes.
+const getFailed = () => shared.failed;
+const getRefreshing = () => shared.refreshing;
+const getServerFalse = () => false;
 
 // --- Checking for a newer rate -----------------------------------------------
 const CHECK_GAP_MS = 60 * 1000; // at most one automatic check a minute, however many components ask
+const CHECK_TIMEOUT_MS = 8000; // longer than our server's own limit; a stuck check must not block later ones
 let lastCheck = 0;
 let pending: Promise<void> | null = null;
 
@@ -38,7 +41,7 @@ function check(force = false): Promise<void> {
   if (pending) return pending;
   if (!force && Date.now() - lastCheck < CHECK_GAP_MS) return Promise.resolve();
   lastCheck = Date.now();
-  pending = fetch('/api/gold-rate', { cache: 'no-store' })
+  pending = fetch('/api/gold-rate', { cache: 'no-store', signal: AbortSignal.timeout(CHECK_TIMEOUT_MS) })
     .then((r) => {
       if (!r.ok) throw new Error(`gold rate ${r.status}`); // 429/503 → keep what we have / WhatsApp CTA
       return r.json() as Promise<GoldRate>;
@@ -87,17 +90,33 @@ export function useLoaderRate(): GoldRate | null {
 }
 
 /**
+ * The current rate only, so the component doesn't re-render for refresh or error changes.
+ *
  * Server-rendered pages show the loader's rate at once (it is in the HTML, readable without
  * JavaScript). Every page then checks for a newer rate when it opens and when the visitor
- * comes back to it; an older one never replaces it. `refresh()` checks straight away.
+ * comes back to it; an older one never replaces it.
  */
-export function useGoldRate(initial: GoldRate | null = null) {
-  const { rate: checked, failed, refreshing } = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const rate = newerRate(initial, checked);
+export function useCurrentRate(initial: GoldRate | null = null): GoldRate | null {
+  // newerRate() returns `initial` itself when a check finds nothing new, so that doesn't re-render.
+  // The last argument is also used while hydrating, so the first render matches the server HTML.
+  const rate = useSyncExternalStore(
+    subscribe,
+    () => newerRate(initial, shared.rate),
+    () => initial,
+  );
 
   useEffect(() => {
     void check();
   }, []);
+
+  return rate;
+}
+
+/** Like useCurrentRate, plus the status and `refresh()`, which checks straight away. */
+export function useGoldRate(initial: GoldRate | null = null) {
+  const rate = useCurrentRate(initial);
+  const failed = useSyncExternalStore(subscribe, getFailed, getServerFalse);
+  const refreshing = useSyncExternalStore(subscribe, getRefreshing, getServerFalse);
 
   const refresh = useCallback(() => {
     update({ refreshing: true });
