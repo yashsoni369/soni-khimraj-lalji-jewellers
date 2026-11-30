@@ -65,7 +65,7 @@ export const SERVICES = [
   {
     key: 'diamond',
     title: 'Diamond Jewellery',
-    text: 'Diamond rings, earrings, pendants and bracelets for engagements and everyday sparkle.',
+    text: 'Natural and lab-grown diamond rings, earrings and pendants, each with its certificate.',
   },
   {
     key: 'silver',
@@ -85,19 +85,19 @@ export const SERVICES = [
   {
     key: 'custom',
     title: 'Custom & Made-to-Order',
-    text: 'Bring your idea or photo and our karigars will make it for you.',
+    text: 'Bring your idea or photo and our karigars will make it for you. We repair and resize too.',
   },
   {
     key: 'exchange',
     title: 'Old Gold Exchange',
-    text: 'Exchange your old gold for new jewellery, with purity tested in front of you.',
+    text: 'Sell your old gold or exchange it for new jewellery, with purity tested in front of you.',
   },
 ] as const;
 
 export const FAQS = [
   {
     q: 'Where is Soni Khimraj Lalji Jewellers located?',
-    a: 'We are at Shop No 9, Dr. Lakhani Estate, Jivdaya Lane, Ghatkopar West, Mumbai 400086 – a 4-minute walk from Ghatkopar railway station (West).',
+    a: 'We are at Shop No 9, Dr. Lakhani Estate, Jivdaya Lane, Ghatkopar West, Mumbai 400086, opposite Savla Hospital – a 4-minute walk from Ghatkopar railway station (West).',
   },
   {
     q: 'What are your shop timings?',
@@ -126,6 +126,18 @@ export const FAQS = [
   {
     q: 'Can I exchange my old gold?',
     a: 'Yes. We test the purity of your old gold in front of you and tell you its value. You can take the payment or put it towards new jewellery.',
+  },
+  {
+    q: 'Do you sell gold and silver coins?',
+    a: 'Yes. MMTC-PAMP 24K gold coins in 1 g, 2 g, 5 g and 10 g, MMTC-PAMP silver coins and our own coins. See our Gold & Silver Coins page, or ask today’s price on WhatsApp.',
+  },
+  {
+    q: 'Do you sell lab-grown diamonds?',
+    a: 'Yes. Natural and lab-grown diamond jewellery, each with its certificate, set in BIS hallmarked gold. Kisna diamond jewellery is also available. See our Diamond Jewellery page.',
+  },
+  {
+    q: 'Do you repair jewellery?',
+    a: 'Yes. Chain and clasp repair, soldering, ring resizing and polishing for gold and silver jewellery, including pieces bought from other shops. See our Repair & Custom page.',
   },
   {
     q: 'Do you make custom jewellery?',

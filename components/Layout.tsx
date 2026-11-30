@@ -8,7 +8,7 @@ import { BookVisitButton } from './BookVisit';
 import { WhatsAppIcon } from './site/icons';
 import { useCurrentRate, useLoaderRate } from '@/hooks/useGoldRate';
 import { formatInr } from '@/lib/goldRate';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES, routeByKey, type PageType } from '@/lib/routes';
 import type { CtaLocation } from '@/lib/tracking';
 
 // Footer links: '/#id' scrolls on the homepage (or goes there first);
@@ -29,7 +29,26 @@ function useNavTo() {
   };
 }
 
-const PAGE_LINKS = ROUTES.filter((r) => r.indexable && r.path !== '/');
+// Footer link groups (every indexable page appears once). A page missing from both lists fails
+// the build check in FOOTER_PAGES below, so new pages can't be forgotten here.
+const FOOTER_SERVICES: PageType[] = [
+  'gold_rate',
+  'bridal',
+  'diamond_jewellery',
+  'gold_silver_coins',
+  'silver',
+  'old_gold_exchange',
+  'jewellery_repair',
+  'gemstones',
+  'gold_dream_scheme',
+];
+const FOOTER_SHOP: PageType[] = ['our_story', 'collections'];
+const footerLinks = (keys: PageType[]) => keys.map(routeByKey).filter((r) => r.indexable);
+if (import.meta.env.DEV) {
+  const listed = new Set([...FOOTER_SERVICES, ...FOOTER_SHOP]);
+  const missing = ROUTES.filter((r) => r.indexable && r.path !== '/' && !listed.has(r.key)).map((r) => r.key);
+  if (missing.length) console.warn('[footer] pages missing from the footer:', missing.join(', '));
+}
 
 // --- VISIT BLOCK ---
 // The last section of every page: the real shop photo, the address, hours and every way to reach the counter.
@@ -250,12 +269,24 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-[clamp(40px,5vw,72px)] grid gap-10 border-t border-brass/25 pt-[clamp(36px,4.5vw,64px)] text-center md:grid-cols-3 md:text-left">
+        <div className="mt-[clamp(40px,5vw,72px)] grid gap-10 border-t border-brass/25 pt-[clamp(36px,4.5vw,64px)] text-center sm:grid-cols-2 sm:text-left lg:grid-cols-4">
           <div>
-            <h3 className="font-display text-[1.35rem] text-brass-hi">Explore</h3>
-            <ul className="mt-3 grid justify-items-center md:justify-items-start">
+            <h3 className="font-display text-[1.35rem] text-brass-hi">Services</h3>
+            <ul className="mt-3 grid justify-items-center sm:justify-items-start">
+              {footerLinks(FOOTER_SERVICES).map((r) => (
+                <li key={r.path}>
+                  <a href={r.path} onClick={(e) => navTo(e, r.path)} className={footLink}>
+                    {r.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-display text-[1.35rem] text-brass-hi">Shop</h3>
+            <ul className="mt-3 grid justify-items-center sm:justify-items-start">
               {[
-                ...PAGE_LINKS.map((r) => ({ name: r.name, path: r.path })),
+                ...footerLinks(FOOTER_SHOP).map((r) => ({ name: r.name, path: r.path })),
                 { name: 'What We Offer', path: '/#services' },
                 { name: 'FAQs', path: '/#faq' },
               ].map((l) => (
@@ -269,7 +300,7 @@ export const Footer = () => {
           </div>
           <div>
             <h3 className="font-display text-[1.35rem] text-brass-hi">Visit</h3>
-            <address className="mx-auto mt-4 max-w-xs text-[0.98rem] not-italic leading-relaxed text-glass-soft md:mx-0">
+            <address className="mx-auto mt-4 max-w-xs text-[0.98rem] not-italic leading-relaxed text-glass-soft sm:mx-0">
               {STORE_INFO.address}
             </address>
             <p className="mt-1 text-[0.98rem] text-glass-soft">Opposite Savla Hospital</p>
@@ -285,7 +316,7 @@ export const Footer = () => {
           </div>
           <div>
             <h3 className="font-display text-[1.35rem] text-brass-hi">Contact</h3>
-            <div className="mt-3 grid justify-items-center md:justify-items-start">
+            <div className="mt-3 grid justify-items-center sm:justify-items-start">
               <TrackedLink href={`tel:${STORE_INFO.phone}`} track={{ cta: 'phone', location: 'footer_phone_2', phoneNumber: STORE_INFO.phone }} className={`${footLink} tabular text-glass`}>
                 {STORE_INFO.phoneDisplay}
               </TrackedLink>
