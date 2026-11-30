@@ -25,7 +25,7 @@ A family jeweller on Jivdaya Lane, Ghatkopar West for over 25 years, where the o
   - a BIS 916 hallmark sign;
   - a festive flower garland around the door;
   - window boards for the Gold Dream Scheme and for zodiac (rashi) gemstones.
-- **Gold rate:** IBJA benchmark, published on weekdays except holidays. Read from ibjarates.com (backup: api.dharun.dev) when someone visits, at most every 10 minutes per server instance; no cron job or database. Pages are server-rendered and cached for 1 minute. The table always starts with today, then the last 4 trading days. With no rate yet, today's row gives the reason, never an older price.
+- **Gold rate:** IBJA benchmark, published on weekdays except holidays. Read from ibjarates.com (backup: api.dharun.dev) when someone visits, at most every 10 minutes per server instance; no cron job or database. Pages are server-rendered and cached for 1 minute. The table always starts with today, then the last 4 trading days. With no rate yet, today's row gives the reason, never an older price. A private Vercel schedule checks the live site against the source at 13:00 and 19:00 India time on weekdays; problems fail the run in Vercel's Schedules history and logs (`[rate-check]`).
 - **Rituals the site serves:** checking the rate before buying, bringing old gold for testing, booking a family visit for bridal shopping, monthly scheme payments.
 
 ## Capabilities and Constraints

@@ -228,10 +228,14 @@ function rateData(days: RateDay[], via: string, holiday: string | null = null): 
   return { rate: latestRate(days, via, { holiday }), days: days.slice(0, RECENT_DAYS) };
 }
 
-async function fetchIbja(): Promise<{ data: RateData; days: RateDay[]; holiday: string | null }> {
+/** IBJA's page read and checked: its published days (newest first) and today's holiday label. */
+export async function fetchIbjaPage(): Promise<{ days: RateDay[]; holiday: string | null }> {
   const html = await (await get(IBJA_URL)).text();
-  const days = parseIbja(html);
-  const holiday = parseHoliday(html);
+  return { days: parseIbja(html), holiday: parseHoliday(html) };
+}
+
+async function fetchIbja(): Promise<{ data: RateData; days: RateDay[]; holiday: string | null }> {
+  const { days, holiday } = await fetchIbjaPage();
   return { data: rateData(days, 'ibjarates.com', holiday), days, holiday };
 }
 
