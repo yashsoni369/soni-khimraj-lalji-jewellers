@@ -113,11 +113,12 @@ export const GoldRateTables = ({
             <time dateTime={rate.date}>{formatRateDate(rate.date)}</time> · {copy.perGramNote}
           </p>
 
-          {/* Marathi rate line: searchers also type "आज सोन्याचा दर घाटकोपर" */}
+          {/* Marathi rate line: searchers also type "आज सोन्याचा दर घाटकोपर". Without a rate for today it
+              says so (keeping those words), then gives the most recently announced one. */}
           <div lang="mr" className="mt-10">
             <h3 className="text-[1.05rem] font-semibold text-brass-hi">{copy.marathiHeading}</h3>
             <p className="mt-2 text-[0.98rem] leading-relaxed text-glass">
-              {rate.date === today ? 'आज' : 'शेवटचा प्रकाशित'} २२ कॅरेट (916) सोन्याचा दर {formatInr(rate.gold.k22.price)} प्रति १० ग्रॅम, २४ कॅरेट (999){' '}
+              {rate.date === today ? 'आज' : 'IBJA ने आज सोन्याचा दर जाहीर केलेला नाही. सर्वात अलीकडे जाहीर झालेला'} २२ कॅरेट (916) सोन्याचा दर {formatInr(rate.gold.k22.price)} प्रति १० ग्रॅम, २४ कॅरेट (999){' '}
               {formatInr(rate.gold.k24.price)} आणि १८ कॅरेट (750) {formatInr(rate.gold.k18.price)} आहे (IBJA,{' '}
               {formatDayMonth(rate.date)}). GST आणि मजुरी वेगळी.
             </p>
