@@ -272,7 +272,7 @@ export function MotionLayer() {
 
         // body content rises in as it arrives (every page, every width); reverses on the way back up
         const RISE = 'main section :is(p, li, figure, h3, table, a.btn, [data-rise])';
-        const SKIP = '#top, [data-reveal], [data-rail], [data-scheme-card], [data-stack-card], [data-fill], [aria-live], [data-rise="off"], .display';
+        const SKIP = '#top, [data-reveal], [data-timeline], [data-rail], [data-scheme-card], [data-stack-card], [data-fill], [aria-live], [data-rise="off"], .display';
         const risers = gsap.utils.toArray<HTMLElement>(RISE).filter((el) => {
           if (el.closest(SKIP) || !below(el)) return false;
           if (el.parentElement?.closest(RISE)) return false; // the outermost match moves as one piece
@@ -284,6 +284,9 @@ export function MotionLayer() {
           ScrollTrigger.batch(risers, {
             start: 'top 85%',
             onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: 'expo.out', overwrite: true }),
+            // a jump (anchor link, fast fling) can skip straight past an item: show it anyway
+            onLeave: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.3, overwrite: true }),
+            onEnterBack: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 0.3, overwrite: true }),
             onLeaveBack: (b) => gsap.to(b, { y: 20, opacity: 0, duration: 0.3, overwrite: true }),
           });
         }
@@ -351,6 +354,32 @@ export function MotionLayer() {
             .to(nudge, { rotate: 14, duration: 0.08 }).to(nudge, { rotate: -12, duration: 0.08 })
             .to(nudge, { rotate: 10, duration: 0.08 }).to(nudge, { rotate: -6, duration: 0.08 }).to(nudge, { rotate: 0, duration: 0.12 });
         }
+
+        // timelines: the line draws down with the scroll and each year lights as the line reaches it
+        const lit: HTMLElement[] = [];
+        gsap.utils.toArray<HTMLElement>('[data-timeline]').forEach((tl) => {
+          const fill = tl.querySelector('[data-tl-fill]');
+          const tip = tl.querySelector('[data-tl-tip]');
+          if (!fill || !tip) return;
+          tl.classList.add('is-anim');
+          lit.push(tl);
+          const range = { trigger: tl, start: 'top 62%', end: 'bottom 62%', scrub: 0.3 };
+          gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: range });
+          gsap.fromTo(tip, { y: 0 }, {
+            y: () => tl.offsetHeight - 16,
+            ease: 'none',
+            scrollTrigger: { ...range, invalidateOnRefresh: true, onToggle: (s) => gsap.to(tip, { opacity: s.isActive ? 1 : 0, duration: 0.3 }) },
+          });
+          tl.querySelectorAll<HTMLElement>('[data-tl-item]').forEach((li) =>
+            ScrollTrigger.create({
+              trigger: li.querySelector('.st-yr') ?? li,
+              start: 'center 62%',
+              onEnter: () => li.classList.add('is-lit'),
+              onLeaveBack: () => li.classList.remove('is-lit'),
+            })
+          );
+        });
+        return () => lit.forEach((tl) => { tl.classList.remove('is-anim'); tl.querySelectorAll('.is-lit').forEach((li) => li.classList.remove('is-lit')); });
       });
 
       // tray rail: pinned sideways scroll on desktop; phones swipe natively
