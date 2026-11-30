@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { todayInIndia, useGoldRate, useLoaderRate } from '@/hooks/useGoldRate';
-import { formatDayMonth as cardDate, formatInr, type MetalPrice } from '@/lib/goldRate';
+import { useGoldRate, useLoaderRate } from '@/hooks/useGoldRate';
+import { formatDayMonth as cardDate, formatInr, todayInIndia, type MetalPrice } from '@/lib/goldRate';
 import type { CtaLocation } from '@/lib/tracking';
 import { createGoldRateMessage, whatsappUrl } from '@/services/whatsappService';
 import { TrackedLink } from './TrackedCTA';
@@ -41,9 +41,9 @@ const Row = ({ label, price, unit }: { label: string; price?: MetalPrice | null;
 
 /**
  * IBJA benchmark rate in a brass-framed glass card, with a WhatsApp CTA for the shop's own
- * rate. On server-rendered pages the rate comes from the route loader (in the HTML); elsewhere
- * it is fetched in the browser. "Refresh rate" shows when the rate is over 3 days old or the
- * fetch failed. With no rate at all, only the WhatsApp ask is shown.
+ * rate. On server-rendered pages the rate starts from the route loader (in the HTML); every
+ * page then checks for a newer one in the browser. "Refresh rate" shows when the rate is over
+ * 3 days old or the fetch failed. With no rate at all, only the WhatsApp ask is shown.
  */
 export const GoldRateCard = ({ location }: { location: CtaLocation }) => {
   const state = useGoldRate(useLoaderRate());
@@ -72,15 +72,18 @@ export const GoldRateCard = ({ location }: { location: CtaLocation }) => {
           <>
             <p className="font-display text-[clamp(1.35rem,2.4vw,2rem)] leading-tight text-brass-hi" aria-live="polite">
               Today&rsquo;s gold rate{' '}
-              {/* source and date on their own line, so the title never wraps on a stray "·" */}
-              <span className="mt-1.5 block whitespace-nowrap font-sans text-[0.8rem] font-medium uppercase tracking-[0.14em] text-[#c6aa78]">
+              {/* on its own line; on phones it wraps after the "·", and the date part stays together */}
+              <span className="mt-1.5 block font-sans text-[0.8rem] font-medium uppercase tracking-[0.14em] text-[#c6aa78]">
                 <abbr title="India Bullion &amp; Jewellers Association" className="no-underline">
                   IBJA
                 </abbr>{' '}
                 benchmark
                 {rate ? (
                   <>
-                    {' '}· <time dateTime={rate.date}>{cardDate(rate.date)}</time>
+                    {' '}·{' '}
+                    <span className="whitespace-nowrap">
+                      Last published <time dateTime={rate.date}>{cardDate(rate.date)}</time> ({rate.session})
+                    </span>
                   </>
                 ) : (
                   <span className="sr-only"> (loading)</span>

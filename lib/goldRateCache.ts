@@ -1,77 +1,47 @@
-// Server-side IBJA rate cache, shared by the /api/gold-rate handler and the page
-// loaders (home, gold-rate page). Per server instance:
-//   - 10-min memory cache, so the upstream is called at most every 10 minutes
-//   - concurrent misses share one in-flight upstream fetch
-//   - upstream down or bad data → the last good rate is served
+// Server-side IBJA rate cache, shared by the /api/gold-rate handler, the page loaders
+// (home, gold-rate page) and the sitemap. Per server instance, with no scheduled job:
+//   - the first request more than 10 minutes after the last check triggers the next one
+//   - concurrent requests share one check
+//   - upstream down or bad data -> the last good data is served, and retried after a short wait
+//   - an older rate never replaces a newer one (e.g. when the backup is behind IBJA)
+// Memory only saves requests; it isn't storage. A new instance starts empty and checks again.
 // `.js` extension: imported by server code that runs as native ESM.
-import { fetchGoldHistory, fetchGoldRate, type GoldHistoryDay, type GoldRate } from './goldRate.js';
+import { rateKey, type GoldRate } from './goldRate.js';
+import { fetchRateData, mergeDays, RECENT_DAYS, toRecent, type RateData } from './goldRateSource.js';
 
-const CACHE_TTL_MS = 10 * 60 * 1000;
+const CHECK_MS = 10 * 60 * 1000;
+const RETRY_MS = 60 * 1000;
+const RETRY_EMPTY_MS = 15 * 1000; // nothing to serve yet, so try again sooner
 
-let cached: { rate: GoldRate; fetchedAt: number } | null = null;
-let inflight: Promise<GoldRate> | null = null;
+let current: RateData | null = null;
+let nextCheck = 0;
+let inflight: Promise<void> | null = null;
 
-export async function getGoldRate(now = Date.now()): Promise<GoldRate> {
-  if (cached && now - cached.fetchedAt < CACHE_TTL_MS) return cached.rate;
-  if (!inflight) {
-    inflight = fetchGoldRate()
-      .then((rate) => {
-        cached = { rate, fetchedAt: Date.now() };
-        return rate;
-      })
-      .finally(() => {
-        inflight = null;
-      });
-  }
+/** Keeps the newer rate, and the newest days from both (the new check wins for the same rate). */
+export function mergeRateData(next: RateData, saved: RateData | null): RateData {
+  if (!saved) return next;
+  const days = mergeDays(next.days, saved.days).slice(0, RECENT_DAYS);
+  const { rate } = rateKey(next.rate) < rateKey(saved.rate) ? saved : next;
+  return { days, rate: { ...rate, recent: toRecent(days) } };
+}
+
+async function refresh() {
   try {
-    return await inflight;
+    current = mergeRateData(await fetchRateData(), current);
+    nextCheck = Date.now() + CHECK_MS;
   } catch (err) {
-    if (cached) return cached.rate;
-    throw err;
+    console.error('[gold-rate] refresh failed:', err instanceof Error ? err.message : err);
+    nextCheck = Date.now() + (current ? RETRY_MS : RETRY_EMPTY_MS);
+  } finally {
+    inflight = null;
   }
+}
+
+export async function getGoldRate(): Promise<GoldRate> {
+  if (Date.now() >= nextCheck) await (inflight ??= refresh());
+  if (!current) throw new Error('gold rate unavailable');
+  return current.rate;
 }
 
 /** For page loaders: never throws, so a rate failure never breaks the page. */
 export const getGoldRateOrNull = () => getGoldRate().catch(() => null);
-
-// --- Last trading days (gold-rate page table) ---------------------------------
-// Past days never change, so a 6-hour cache is plenty; same failure rules as above.
-const HISTORY_TTL_MS = 6 * 60 * 60 * 1000;
-const HISTORY_DAYS = 11; // 10 shown + 1 for the first row's change
-
-let cachedHistory: { days: GoldHistoryDay[]; fetchedAt: number } | null = null;
-let inflightHistory: Promise<GoldHistoryDay[]> | null = null;
-
-export async function getGoldHistory(now = Date.now()): Promise<GoldHistoryDay[]> {
-  if (cachedHistory && now - cachedHistory.fetchedAt < HISTORY_TTL_MS) return cachedHistory.days;
-  if (!inflightHistory) {
-    inflightHistory = fetchGoldHistory(HISTORY_DAYS)
-      .then((days) => {
-        cachedHistory = { days, fetchedAt: Date.now() };
-        return days;
-      })
-      .finally(() => {
-        inflightHistory = null;
-      });
-  }
-  try {
-    return await inflightHistory;
-  } catch (err) {
-    if (cachedHistory) return cachedHistory.days;
-    throw err;
-  }
-}
-
-/** For page loaders: never throws. */
-export const getGoldHistoryOrNull = () => getGoldHistory().catch(() => null);
-
-/** Test hooks. */
-export function __resetGoldRateCache() {
-  cached = null;
-  inflight = null;
-  cachedHistory = null;
-  inflightHistory = null;
-}
-export function __expireGoldRateCache() {
-  if (cached) cached.fetchedAt = 0;
-}

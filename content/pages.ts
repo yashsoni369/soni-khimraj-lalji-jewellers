@@ -88,8 +88,8 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
     rateTables: {
       perGramHeading: 'Gold rate per gram in Ghatkopar today',
       perGramNote: 'IBJA benchmark, before 3% GST and making charges.',
-      historyHeading: 'Gold rate in Ghatkopar: last 10 days',
-      historyNote: 'IBJA benchmark per 10 grams on each trading day. Sundays and market holidays have no rate.',
+      historyHeading: 'Gold rate in Ghatkopar: today and last 4 days',
+      historyNote: 'IBJA benchmark per 10 grams for today and the last 4 trading days. Weekends and market holidays have no rate.',
       silverHeading: 'Silver rate today in Ghatkopar',
       silverNote: 'IBJA benchmark for 999 silver, before 3% GST and making charges.',
       marathiHeading: 'आज घाटकोपरमधील सोन्याचा दर',

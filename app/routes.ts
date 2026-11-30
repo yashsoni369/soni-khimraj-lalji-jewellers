@@ -21,6 +21,8 @@ export default [
   route('review', 'routes/review.ts'),
   // Resource route (JSON API)
   route('api/gold-rate', 'routes/api.gold-rate.ts'),
+  // Scheduled rate check (Vercel Schedules, CRON_SECRET only)
+  route('api/rate-check', 'routes/api.rate-check.ts'),
   // Everything else: real 404
   route('*', 'routes/not-found.tsx'),
 ] satisfies RouteConfig;

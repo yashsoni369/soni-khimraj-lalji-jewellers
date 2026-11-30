@@ -50,7 +50,7 @@ export const ROUTES: SiteRoute[] = [
       "Today's IBJA gold rate for 24K (999), 22K (916) and 18K (750) per 10 grams, plus silver per kg. Get our Ghatkopar West shop rate on WhatsApp.",
     name: 'Gold Rate Today',
     indexable: true,
-    updated: '2026-11-27',
+    updated: '2026-11-30',
   },
   {
     key: 'bridal',

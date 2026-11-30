@@ -3,6 +3,20 @@
   "framework": "react-router",
   "regions": ["bom1"],
   "trailingSlash": false,
+  "schedules": {
+    "rate-check-am": {
+      "schedule": "0 13 * * 1-5",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/rate-check",
+      "requestMethod": "POST"
+    },
+    "rate-check-pm": {
+      "schedule": "0 19 * * 1-5",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/rate-check",
+      "requestMethod": "POST"
+    }
+  },
   "headers": [
     {
       "source": "/assets/(.*)",

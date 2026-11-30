@@ -3,8 +3,8 @@ import type { Route } from './+types/gold-rate';
 import { ServicePage } from '../../components/ServicePage';
 import { GoldRateTables } from '../../components/GoldRateTables';
 import { PAGE_CONTENT } from '../../content/pages';
-import { formatDayMonth, formatInr, type GoldRate } from '../../lib/goldRate';
-import { getGoldHistoryOrNull, getGoldRateOrNull } from '../../lib/goldRateCache';
+import { formatDayMonth, formatInr, todayInIndia, type GoldRate } from '../../lib/goldRate';
+import { getGoldRateOrNull } from '../../lib/goldRateCache';
 import { SSR_PAGE_CACHE } from '../../lib/pageCache';
 import { metaFor, routeByKey, type SiteRoute } from '../../lib/routes';
 import { heroPreload } from '../../components/site/pageHeroes';
@@ -12,10 +12,8 @@ import { pageJsonLd } from '../../lib/structuredData';
 
 const route = routeByKey('gold_rate');
 
-export const loader = async () => {
-  const [rate, history] = await Promise.all([getGoldRateOrNull(), getGoldHistoryOrNull()]);
-  return { rate, history };
-};
+// `today` is rendered on the server and used for the first browser render, so both match.
+export const loader = async () => ({ rate: await getGoldRateOrNull(), today: todayInIndia() });
 
 export const headers: Route.HeadersFunction = () => ({ 'Cache-Control': SSR_PAGE_CACHE });
 
@@ -49,7 +47,7 @@ export default function GoldRate({ loaderData }: Route.ComponentProps) {
     <ServicePage
       content={content}
       afterHero={
-        content.rateTables && <GoldRateTables copy={content.rateTables} rate={loaderData.rate} history={loaderData.history} />
+        content.rateTables && <GoldRateTables copy={content.rateTables} rate={loaderData.rate} today={loaderData.today} />
       }
     />
   );
