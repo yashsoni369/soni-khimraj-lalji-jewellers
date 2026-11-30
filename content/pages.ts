@@ -199,8 +199,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         bullets: [
           'Bridal Kundan, Polki and temple jewellery sets',
           'BIS hallmarked 22K (916) gold necklaces, haar, bangles and earrings',
-          'Mangalsutras in 22K gold, with or without diamonds',
-          'Diamond jewellery in 18K gold for engagement and reception',
+          '22K gold mangalsutras, and diamond mangalsutras in 18K gold',
           'Diamond and lab-grown diamond pieces for engagement and reception',
           'Custom and made-to-order pieces from your design or photo',
         ],
@@ -281,7 +280,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         heading: 'What to bring',
         bullets: [
           'Your gold.',
-          'A photo ID such as Aadhaar.',
+          'A photo ID such as Aadhaar, and your PAN card for larger amounts.',
           'The original bill if you have it; it helps but isn’t required.',
         ],
       },
@@ -298,7 +297,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     faqs: [
       {
         q: 'How is my old gold valued?',
-        a: 'We test its purity in front of you, then value it on the day’s gold rate for that purity and weight. You can take that value in cash or put it towards new jewellery.',
+        a: 'We test its purity in front of you, then value it on the day’s gold rate for that purity and weight. Stones and other non-gold parts are not counted. You can take that value in cash or put it towards new jewellery.',
       },
       {
         q: 'Do you buy old gold for cash in Ghatkopar?',
@@ -306,7 +305,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
       {
         q: 'What do I need to bring to sell old gold?',
-        a: 'A photo ID such as Aadhaar. Bring the original bill if you have it; it helps but isn’t required.',
+        a: 'A photo ID such as Aadhaar, and your PAN card for larger amounts. Bring the original bill if you have it; it helps but isn’t required.',
       },
       {
         q: 'Can I get an idea of the value before visiting?',
@@ -486,6 +485,10 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         q: 'Do you have silver coins for Diwali and gifts?',
         a: 'Yes, MMTC-PAMP silver coins and our own silver coins. Ask on WhatsApp for designs and weights.',
       },
+      {
+        q: 'Can I sell back or exchange my gold or silver coins?',
+        a: 'Yes. We test the coin in front of you, tell you its value, and you can take the money or put it towards new jewellery.',
+      },
     ],
     related: ['gold_rate', 'silver', 'old_gold_exchange'],
   },
@@ -532,13 +535,13 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       {
         heading: 'Natural or lab-grown?',
         paragraphs: [
-          'Both are real diamonds with the same hardness and sparkle. A natural diamond is mined; a lab-grown diamond is made in a laboratory and costs less for the same size. Every diamond we sell comes with a certificate that states which one it is, so you always know what you’re buying. Lab-grown diamonds come with an IGI or GIA certificate.',
+          'Both are real diamonds with the same hardness and sparkle. A natural diamond is mined; a lab-grown diamond is made in a laboratory and costs less for the same size. Every diamond piece we sell comes with its certificate, which states which one it is, so you always know what you’re buying. Lab-grown diamonds come with an IGI or GIA certificate.',
         ],
       },
       {
         heading: 'What to check before you buy',
         bullets: [
-          'The diamond certificate: natural or lab-grown, carat, colour and clarity',
+          'The diamond certificate: natural or lab-grown, carat, and colour and clarity where graded',
           'The BIS hallmark and HUID code on the gold',
           'A clear bill showing the gold, the diamonds and the making charges separately',
         ],
@@ -571,7 +574,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       src: '/images/redesign/hero-repair-1920.webp',
       width: 1920,
       height: 1072,
-      alt: 'Jewellery repair at the counter of Soni Khimraj Lalji Jewellers, Ghatkopar West',
+      alt: 'Jewellery repair at Soni Khimraj Lalji Jewellers, Ghatkopar West',
     },
     primaryCta: {
       kind: 'whatsapp',
@@ -592,7 +595,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         bullets: [
           'Made to your design, sketch or photo',
           'Old jewellery redesigned into a new piece, using your own gold',
-          'You can see the design and the weight before we start',
+          'You can see the design and the approximate weight before we start',
         ],
       },
       {
@@ -616,6 +619,10 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       {
         q: 'Can you make new jewellery from my old gold?',
         a: 'Yes. We test your old gold in front of you and use it towards the new design.',
+      },
+      {
+        q: 'Do you repair jewellery bought from another shop?',
+        a: 'Yes. We repair gold and silver jewellery bought from any shop. Bring it in or send a photo on WhatsApp.',
       },
     ],
     related: ['old_gold_exchange', 'bridal', 'collections'],

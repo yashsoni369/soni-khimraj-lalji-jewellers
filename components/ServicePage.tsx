@@ -51,15 +51,7 @@ const TRAYS: Record<string, Tray[]> = {
     { plate: PLATES.kundanNecklace, tag: 'Kundan, Polki, temple' },
     { plate: PLATES.goldBangles, tag: '22K gold' },
     { plate: PLATES.mangalsutra, tag: 'Mangalsutras' },
-    { plate: PLATES.diamondStuds, tag: 'Diamond, 18K' },
-    {
-      plate: wide(
-        'hero-diamond',
-        'A diamond solitaire ring in an open box, diamond stud earrings and a diamond pendant on a green velvet tray – diamond and lab-grown diamond jewellery in Ghatkopar',
-      ),
-      tag: 'Lab-grown diamond',
-      focus: '72% 50%',
-    },
+    { plate: PLATES.diamondStuds, tag: 'Diamond & lab-grown' },
     { plate: PLATES.polkiChoker, tag: 'Made to order' },
   ],
   'silver:What we have in silver': [
@@ -68,12 +60,11 @@ const TRAYS: Record<string, Tray[]> = {
       // Real photo of the shop's own silver shelf (no people)
       plate: {
         src: '/images/silver-glasses-plates-shelf.webp',
-        srcSet: '/images/silver-glasses-plates-shelf.webp 600w',
-        width: 600,
-        height: 750,
-        alt: 'Silver glasses, bowls and plates on a glass shelf inside Soni Khimraj Lalji Jewellers, Ghatkopar West',
+        srcSet: '/images/silver-glasses-plates-shelf.webp 500w',
+        width: 500,
+        height: 520,
+        alt: 'Silver glasses and bowls on glass shelves inside Soni Khimraj Lalji Jewellers, Ghatkopar West',
       },
-      focus: '50% 70%',
     },
     {
       plate: {
@@ -87,7 +78,7 @@ const TRAYS: Record<string, Tray[]> = {
     },
     { plate: PLATES.silverPooja },
     {
-      plate: wide('hero-coins', 'Gold and silver coins on a green velvet tray with a brass loupe – gold and silver coins in Ghatkopar'),
+      plate: wide('hero-coins', 'Gold coins in sealed cards and silver coins in round capsules on a green velvet tray – gold and silver coins in Ghatkopar'),
       focus: '70% 50%',
     },
   ],

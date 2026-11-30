@@ -51,7 +51,7 @@ export const createGemstoneMessage = (stone: string, sign?: string) =>
     : `${GREETING}, I would like to know about ${stone}. Could you advise me on WhatsApp?`;
 
 export const createOldGoldValuationMessage = () =>
-  `${GREETING}, I'd like to get my old gold valued for exchange. Approximate weight: ___ g. I can share a photo here.`;
+  `${GREETING}, I'd like to get my old gold valued for cash or exchange. Approximate weight: ___ g. I can share a photo here.`;
 
 export const createSchemeMessage = () =>
   `${GREETING}, please share the details of the Gold Dream Scheme.`;

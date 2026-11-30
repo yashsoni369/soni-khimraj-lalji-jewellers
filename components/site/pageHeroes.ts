@@ -38,7 +38,7 @@ export const PAGE_HEROES: Partial<Record<PageType, PageHero>> = {
   ),
   gold_silver_coins: hero(
     'hero-coins',
-    'Plain gold and silver coins, some in clear cards, on a green velvet tray with a brass loupe on a glass counter – gold and silver coins in Ghatkopar',
+    'Gold coins of four sizes in sealed cards and silver coins in round capsules on a green velvet tray, with a brass loupe – gold and silver coins in Ghatkopar',
   ),
   diamond_jewellery: hero(
     'hero-diamond',
@@ -46,7 +46,7 @@ export const PAGE_HEROES: Partial<Record<PageType, PageHero>> = {
   ),
   jewellery_repair: hero(
     'hero-repair',
-    'A gold chain with an open clasp, a ring on a sizing mandrel, fine pliers and a loupe on a jeweller’s counter – jewellery repair in Ghatkopar',
+    'A goldsmith’s bench with a gold ring on a steel sizing mandrel, a gold chain on green velvet, pliers, tweezers, a loupe and a soldering block – jewellery repair in Ghatkopar',
   ),
 };
 

@@ -165,8 +165,8 @@ export const GemstonesPage = () => (
         <SectionHead id="navratna-h" title="Navratna and All Nine Stones" display="Nine stones, each certified" />
         <p className="mt-6 max-w-[60ch] text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-relaxed text-glass">
           Ruby (manik), pearl (moti), coral (moonga), emerald (panna), yellow sapphire (pukhraj), diamond (heera), blue
-          sapphire (neelam), hessonite (gomed) and cat’s eye (lehsunia), each available as a natural stone with a lab
-          certificate.
+          sapphire (neelam), hessonite (gomed) and cat’s eye (lehsunia), each with a lab certificate. The stones are
+          natural, and pearls are available both natural and cultured.
         </p>
         <ul aria-hidden="true" className="mt-8 flex flex-wrap gap-3">
           {NAVRATNA.map((s) => (
@@ -186,6 +186,11 @@ export const GemstonesPage = () => (
         <SectionHead id="setting-h" tone="velvet" title="Set in a Ring or Pendant" display="Gold or silver, your choice" />
         <p className="mt-6 max-w-[60ch] text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-relaxed text-glass">
           We set your stone in a gold or silver ring or pendant. Gold settings are BIS hallmarked.
+        </p>
+        <h3 className="mt-10 font-display text-[clamp(1.3rem,2vw,1.7rem)] leading-snug text-glass">How are gemstones priced?</h3>
+        <p className="mt-3 max-w-[60ch] text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-relaxed text-glass-soft">
+          By weight in ratti or carat, and by the quality of the stone. Ask us on WhatsApp for today’s price of the stone
+          you want.
         </p>
       </div>
     </section>

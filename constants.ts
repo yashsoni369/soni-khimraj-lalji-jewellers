@@ -125,7 +125,7 @@ export const FAQS = [
   },
   {
     q: 'Can I exchange my old gold?',
-    a: 'Yes. We test the purity of your old gold in front of you and give you its value against new jewellery.',
+    a: 'Yes. We test the purity of your old gold in front of you and tell you its value. You can take cash or put it towards new jewellery.',
   },
   {
     q: 'Do you make custom jewellery?',
