@@ -582,6 +582,22 @@
     .coin-occ-card, .coin-half img, .coin-gift, .coin-deco { transition: none; }
   }
 
+  /* Gold Dream Scheme: its own pill in the header, with a heartbeat dot and a passing shine */
+  .scheme-pill { position: relative; display: inline-flex; align-items: center; gap: 0.55em; white-space: nowrap; overflow: hidden; padding: 0.42em 1em; border-radius: 999px; border: 1px solid rgba(217, 189, 132, 0.75); background: linear-gradient(135deg, rgba(186, 153, 92, 0.22), rgba(186, 153, 92, 0.06)); color: #f3dca6; font-weight: 500; box-shadow: 0 0 18px rgba(217, 189, 132, 0.18); transition: background 0.3s, color 0.3s; }
+  .scheme-pill:hover, .scheme-pill[aria-current='page'] { background: linear-gradient(135deg, #e3c27a, #ba995c); color: #16130b; }
+  .scheme-pill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 241, 194, 0.45) 50%, transparent 70%); transform: translateX(-120%); animation: scheme-shine 4.5s ease-in-out 1.5s infinite; pointer-events: none; }
+  .scheme-beat { position: relative; width: 0.5em; height: 0.5em; flex: none; border-radius: 50%; background: #ff5a3c; animation: scheme-beat 1.6s ease-in-out infinite; }
+  .scheme-beat::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #ff5a3c; animation: scheme-ring 1.6s ease-out infinite; }
+  .scheme-pill.is-card { display: flex; padding: 14px 18px; border-radius: 14px; font-family: 'Inria Serif', Georgia, serif; font-size: 1.35rem; }
+  .scheme-pill.is-card small { display: block; margin-top: 2px; font-family: Karla, sans-serif; font-size: 0.9rem; color: #c3c9c5; }
+  .scheme-pill.is-card:hover small { color: #16130b; }
+  @keyframes scheme-beat { 0%, 40%, 100% { transform: scale(1); } 10% { transform: scale(1.45); } 20% { transform: scale(1); } 30% { transform: scale(1.3); } }
+  @keyframes scheme-ring { 0% { transform: scale(1); opacity: 0.8; } 60%, 100% { transform: scale(2.8); opacity: 0; } }
+  @keyframes scheme-shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .scheme-pill::after, .scheme-beat, .scheme-beat::after { animation: none; }
+  }
+
   /* ---- Diamond Jewellery page (dia-*) ---- */
   @keyframes dia-glint { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0); } 45%, 55% { opacity: 1; transform: scale(1) rotate(20deg); } }
   .dia-glint { transform-box: fill-box; transform-origin: center; animation: dia-glint 3.2s ease-in-out infinite; }

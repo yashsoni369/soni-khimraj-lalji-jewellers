@@ -8,7 +8,8 @@ import { WhatsAppIcon } from './icons';
 
 // Velvet Counter header: wordmark left, page links centred, phone and WhatsApp right.
 // The header itself may hide on scroll (MotionLayer); the WhatsApp pill never does.
-// Top level: 6 items, "Services" (index 1) opens SERVICE_LINKS. The service links are always in the
+// Top level: 6 items, "Services" (index 1) opens SERVICE_LINKS, then the Gold Dream Scheme pill (SCHEME_LINK).
+// The pill stands apart on purpose: the scheme is an offer, not a service. The service links are always in the
 // HTML (only hidden visually while closed), so crawlers see them on every page.
 export const NAV_LINKS = [
   { name: 'Gold Rate', path: '/gold-rate-today-ghatkopar' },
@@ -24,9 +25,10 @@ export const SERVICE_LINKS = [
   { name: 'Silver Jewellery', path: '/silver-jewellery' },
   { name: 'Repair & Custom', path: '/jewellery-repair-ghatkopar' },
   { name: 'Gemstones', path: '/gemstones' },
-  { name: 'Gold Dream Scheme', path: '/gold-dream-scheme' },
   { name: 'Collections', path: '/collections' },
 ] as const;
+
+export const SCHEME_LINK = { name: 'Gold Dream Scheme', path: '/gold-dream-scheme' } as const;
 
 /** Current path without a trailing slash (pre-rendered pages are served as /page/). */
 const usePath = () => {
@@ -142,6 +144,12 @@ export const Header = () => {
                   {i === 0 && <ServicesMenu />}
                 </Fragment>
               ))}
+              <li className="pl-[0.4vw]">
+                <Link to={SCHEME_LINK.path} aria-current={pathname === SCHEME_LINK.path ? 'page' : undefined} className="scheme-pill">
+                  <span className="scheme-beat" aria-hidden="true" />
+                  {SCHEME_LINK.name}
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -149,7 +157,7 @@ export const Header = () => {
             <TrackedLink
               href={`tel:${STORE_INFO.phone}`}
               track={{ cta: 'phone', location: 'header', phoneNumber: STORE_INFO.phone }}
-              className="link-draw hidden whitespace-nowrap text-[clamp(0.9rem,1.25vw,32px)] text-[#e4e4e4] tabular md:inline"
+              className="link-draw hidden whitespace-nowrap text-[clamp(0.9rem,1.25vw,32px)] text-[#e4e4e4] tabular md:inline lg:hidden xl:inline"
             >
               {STORE_INFO.phoneDisplay}
             </TrackedLink>
@@ -183,6 +191,13 @@ export const Header = () => {
         className="fixed inset-x-0 top-[var(--hdr)] z-40 max-h-[calc(100dvh-var(--hdr))] overflow-y-auto overscroll-contain border-b border-white/[0.06] bg-counter-2 lg:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col gap-1 px-6 py-6">
+          <Link to={SCHEME_LINK.path} className="scheme-pill is-card mb-3">
+            <span className="scheme-beat" aria-hidden="true" />
+            <span>
+              {SCHEME_LINK.name}
+              <small>Pay 12 months, get 2 months free</small>
+            </span>
+          </Link>
           {NAV_LINKS.map((l) => (
             <Link key={l.path} to={l.path} className="border-b border-white/[0.06] py-3 font-display text-2xl text-glass">
               {l.name}
