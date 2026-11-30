@@ -3,7 +3,7 @@ import { GoldRateCard } from '../GoldRateCard';
 import { SectionHead } from '../site/SectionHead';
 import { PLATES } from '../site/media';
 
-// Today's rate under glass, on velvet (approved mockup B). The card is server-rendered with the live IBJA rate.
+// Today's rate under glass, on velvet (approved mockup B). The card is server-rendered with the live market rate.
 export const RateSection = () => (
   <section
     id="gold-rate"

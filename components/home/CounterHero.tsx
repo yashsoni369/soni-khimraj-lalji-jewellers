@@ -48,7 +48,7 @@ export const CounterHero = () => {
       </div>
 
       <div className="hero-copy flex h-full flex-col justify-end px-[max(20px,6.45vw)] pb-6 pt-8 md:justify-start md:pb-0 md:pt-[13.9vw]">
-        <p lang="hi" className="order-1 font-devaleading-[1.2] text-[#988050] text-[clamp(1.1rem,1.72vw,44px)]">
+        <p lang="hi" className="order-1 font-deva leading-[1.2] text-[#988050] text-[clamp(1.1rem,1.72vw,44px)]">
           सोनी खिमराज लालजी ज्वेलर्स
         </p>
         {/* H1 first in the HTML (SEO, word for word); shown as the first line of the sub row,

@@ -40,7 +40,7 @@ const Row = ({ label, price, unit }: { label: string; price?: MetalPrice | null;
 );
 
 /**
- * IBJA benchmark rate in a brass-framed glass card, with a WhatsApp CTA for the shop's own
+ * Market rate in a brass-framed glass card, with a WhatsApp CTA for the shop's own
  * rate. On server-rendered pages the rate starts from the route loader (in the HTML); every
  * page then checks for a newer one in the browser. "Refresh rate" shows when the rate is over
  * 3 days old or the fetch failed. With no rate at all, only the WhatsApp ask is shown.
@@ -48,7 +48,7 @@ const Row = ({ label, price, unit }: { label: string; price?: MetalPrice | null;
 export const GoldRateCard = ({ location }: { location: CtaLocation }) => {
   const state = useGoldRate(useLoaderRate());
   const rate = state.status === 'loading' ? null : state.rate;
-  // IBJA skips Sundays and holidays, so only call it stale after 3 days.
+  // No rate is published on Sundays and holidays, so only call it stale after 3 days.
   const stale = !!rate && rate.date < todayInIndia(new Date(Date.now() - 3 * 24 * 60 * 60 * 1000));
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);

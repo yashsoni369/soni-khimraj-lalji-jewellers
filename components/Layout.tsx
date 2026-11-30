@@ -411,7 +411,7 @@ export const StickyMobileCTA = () => {
 };
 
 // --- TODAY'S GOLD RATE CHIP ---
-// Desktop: a small glass label (bottom right) with the IBJA 22K rate; asks for the shop rate on WhatsApp.
+// Desktop: a small glass label (bottom right) with the 22K market rate; asks for the shop rate on WhatsApp.
 export const GoldRateChip = () => {
   const [visible, setVisible] = useState(false);
   const rate = useCurrentRate(useLoaderRate());
