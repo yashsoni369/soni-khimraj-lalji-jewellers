@@ -103,19 +103,19 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     },
     rateTables: {
       perGramHeading: 'Gold rate per gram in Ghatkopar today',
-      perGramNote: 'IBJA benchmark, before 3% GST and making charges.',
+      perGramNote: 'Market rate, before 3% GST and making charges.',
       historyHeading: 'Gold rate in Ghatkopar: today and last 4 days',
-      historyNote: 'IBJA benchmark per 10 grams for today and the last 4 trading days. Weekends and market holidays have no rate.',
+      historyNote: 'Market rate per 10 grams for today and the last 4 trading days. Weekends and market holidays have no rate.',
       silverHeading: 'Silver rate today in Ghatkopar',
-      silverNote: 'IBJA benchmark for 999 silver, before 3% GST and making charges.',
+      silverNote: 'Market rate for 999 silver, before 3% GST and making charges.',
       marathiHeading: 'आज घाटकोपरमधील सोन्याचा दर',
     },
     sections: [
       {
         heading: 'Which gold rate is shown here?',
         paragraphs: [
-          'The rates above are the India Bullion and Jewellers Association (IBJA) benchmark. IBJA publishes opening and closing gold and silver rates on trading days, and these rates are recognised by the Reserve Bank of India for gold loans and Sovereign Gold Bonds.',
-          'The benchmark excludes 3% GST and making charges, so the final price of a piece of jewellery at any shop will be higher. Ask us on WhatsApp and we will share our current shop rate for the purity you want.',
+          'The rates above are the day’s market rate for gold and silver in India. An opening and a closing rate are published on trading days; weekends and market holidays have no new rate.',
+          'The market rate excludes 3% GST and making charges, so the final price of a piece of jewellery at any shop will be higher. Ask us on WhatsApp and we will share our current shop rate for the purity you want.',
         ],
       },
       {
@@ -142,15 +142,15 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     faqs: [
       {
         q: 'What is the 22K gold rate today in Ghatkopar?',
-        a: 'The live IBJA benchmark for 22K (916) gold is shown at the top of this page per 10 grams. For our shop rate including making charges, WhatsApp us on +91 91361 75991.',
+        a: 'The live market rate for 22K (916) gold is shown at the top of this page per 10 grams. For our shop rate including making charges, WhatsApp us on +91 91361 75991.',
       },
       {
         q: 'What is the gold rate per gram today in Ghatkopar?',
-        a: 'The per gram rate is the per 10 gram rate divided by 10. The table on this page shows today’s IBJA benchmark for 1 g, 8 g, 10 g and 100 g of 24K, 22K and 18K gold, before 3% GST and making charges.',
+        a: 'The per gram rate is the per 10 gram rate divided by 10. The table on this page shows today’s market rate for 1 g, 8 g, 10 g and 100 g of 24K, 22K and 18K gold, before 3% GST and making charges.',
       },
       {
         q: 'What is the 916 gold rate today in Ghatkopar?',
-        a: '916 gold is 22 carat gold (91.6% pure). Its rate is the 22K (916) price in the tables on this page, per gram and per 10 grams, from today’s IBJA benchmark.',
+        a: '916 gold is 22 carat gold (91.6% pure). Its rate is the 22K (916) price in the tables on this page, per gram and per 10 grams, from today’s market rate.',
       },
       {
         q: 'What is 22 carat 916 KDM gold?',
@@ -158,7 +158,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
       {
         q: 'What is the silver rate today in Ghatkopar?',
-        a: 'The silver table on this page shows today’s IBJA benchmark for 999 silver per gram, per 10 grams, per 100 grams and per kg. For our shop price on silver jewellery and articles, WhatsApp us on +91 91361 75991.',
+        a: 'The silver table on this page shows today’s market rate for 999 silver per gram, per 10 grams, per 100 grams and per kg. For our shop price on silver jewellery and articles, WhatsApp us on +91 91361 75991.',
       },
       {
         q: 'Why is the shop price higher than the gold rate?',
@@ -166,7 +166,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
       {
         q: 'When does the gold rate change?',
-        a: 'IBJA publishes an opening and a closing rate on trading days. On days the market is closed, the last published rate is shown with its date.',
+        a: 'The market rate is published as an opening and a closing rate on trading days. On days the market is closed, the last published rate is shown with its date.',
       },
     ],
     related: ['old_gold_exchange', 'bridal', 'silver'],
@@ -240,10 +240,10 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
 
   old_gold_exchange: {
     key: 'old_gold_exchange',
-    eyebrow: 'Cash or new designs',
+    eyebrow: 'Payment or new designs',
     h1: 'Old Gold Exchange and Cash for Gold in Ghatkopar West',
     intro:
-      'Sell your old or unused gold for cash, or turn it into new jewellery. Bring it to our shop on Jivdaya Lane, Ghatkopar West, opposite Savla Hospital. We test the purity in front of you and tell you its value, then you choose cash or exchange.',
+      'Sell your old or unused gold, or turn it into new jewellery. Bring it to our shop on Jivdaya Lane, Ghatkopar West, opposite Savla Hospital. We test the purity in front of you and tell you its value, then you choose payment or exchange.',
     image: {
       src: '/images/gold-wedding-bands-ghatkopar.webp',
       width: 1600,
@@ -253,7 +253,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     primaryCta: {
       kind: 'whatsapp',
       label: 'Get My Old Gold Valued',
-      message: `${G}, I'd like to get my old gold valued for cash or exchange. Approximate weight: ___ g. I can share a photo here.`,
+      message: `${G}, I'd like to get my old gold valued for sale or exchange. Approximate weight: ___ g. I can share a photo here.`,
       intent: 'old_gold_valuation',
       category: 'exchange',
     },
@@ -266,13 +266,13 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
           'Walk in, or send us a photo and approximate weight on WhatsApp for a first idea.',
           'At the shop, we test the purity of your old gold in front of you, free of charge.',
           'Its value is worked out after testing, piece by piece, on the day’s gold rate for that purity and weight.',
-          'You choose: take cash, or put the value towards new jewellery from our collection or a piece made to order.',
+          'You choose: take the payment, or put the value towards new jewellery from our collection or a piece made to order.',
         ],
       },
       {
-        heading: 'Cash or exchange?',
+        heading: 'Payment or exchange?',
         bullets: [
-          'Cash: money for your gold today.',
+          'Payment: the value of your gold, paid to you today.',
           'Exchange: its value goes towards new BIS hallmarked jewellery or a piece made to order.',
         ],
       },
@@ -297,11 +297,11 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     faqs: [
       {
         q: 'How is my old gold valued?',
-        a: 'We test its purity in front of you, then value it on the day’s gold rate for that purity and weight. Stones and other non-gold parts are not counted. You can take that value in cash or put it towards new jewellery.',
+        a: 'We test its purity in front of you, then value it on the day’s gold rate for that purity and weight. Stones and other non-gold parts are not counted. You can take that value as payment or put it towards new jewellery.',
       },
       {
-        q: 'Do you buy old gold for cash in Ghatkopar?',
-        a: 'Yes. We test it in front of you, tell you its value, and you can take cash or use it towards new jewellery.',
+        q: 'Do you buy old gold in Ghatkopar?',
+        a: 'Yes. We test it in front of you, tell you its value, and you can take the payment or use it towards new jewellery.',
       },
       {
         q: 'What do I need to bring to sell old gold?',
@@ -313,7 +313,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
       {
         q: 'Where can I check today’s gold rate?',
-        a: 'See our Gold Rate Today page for the daily IBJA benchmark for 24K, 22K and 18K gold.',
+        a: 'See our Gold Rate Today page for the daily market rate for 24K, 22K and 18K gold.',
       },
     ],
     related: ['gold_rate', 'jewellery_repair', 'gold_silver_coins'],
@@ -364,7 +364,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       {
         heading: 'Today’s silver rate',
         paragraphs: [
-          'The IBJA benchmark silver rate for 1 gram, 10 grams, 100 grams and 1 kg is shown on our Gold Rate Today page. For the price of a particular piece, ask us on WhatsApp.',
+          'The market silver rate for 1 gram, 10 grams, 100 grams and 1 kg is shown on our Gold Rate Today page. For the price of a particular piece, ask us on WhatsApp.',
         ],
         links: [{ label: 'Silver rate today in Ghatkopar', to: '/gold-rate-today-ghatkopar#rate-silver' }],
       },

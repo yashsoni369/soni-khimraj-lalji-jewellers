@@ -217,8 +217,6 @@ export function latestRate(
     silver: day.silver && !silverMovedTooFar ? price(day.silver, prev?.silver) : null,
     recent: toRecent(days.slice(0, RECENT_DAYS)),
     holiday,
-    source: 'IBJA',
-    via,
   };
 }
 

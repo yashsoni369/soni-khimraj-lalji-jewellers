@@ -85,7 +85,7 @@ export const GoldRateTables = ({
           <div className="mt-6 overflow-x-auto">
             <table aria-labelledby="rate-per-gram" className="w-full min-w-[340px] border-collapse border-b border-brass/25">
               <caption className="sr-only">
-                IBJA gold rate on {formatRateDate(rate.date)} for 1, 8, 10 and 100 grams
+                Market gold rate on {formatRateDate(rate.date)} for 1, 8, 10 and 100 grams
               </caption>
               <thead>
                 <tr>
@@ -118,8 +118,8 @@ export const GoldRateTables = ({
           <div lang="mr" className="mt-10">
             <h3 className="text-[1.05rem] font-semibold text-brass-hi">{copy.marathiHeading}</h3>
             <p className="mt-2 text-[0.98rem] leading-relaxed text-glass">
-              {rate.date === today ? 'आज' : 'IBJA ने आज सोन्याचा दर जाहीर केलेला नाही. सर्वात अलीकडे जाहीर झालेला'} २२ कॅरेट (916) सोन्याचा दर {formatInr(rate.gold.k22.price)} प्रति १० ग्रॅम, २४ कॅरेट (999){' '}
-              {formatInr(rate.gold.k24.price)} आणि १८ कॅरेट (750) {formatInr(rate.gold.k18.price)} आहे (IBJA,{' '}
+              {rate.date === today ? 'आज' : 'आज सोन्याचा दर जाहीर झालेला नाही. सर्वात अलीकडे जाहीर झालेला'} २२ कॅरेट (916) सोन्याचा दर {formatInr(rate.gold.k22.price)} प्रति १० ग्रॅम, २४ कॅरेट (999){' '}
+              {formatInr(rate.gold.k24.price)} आणि १८ कॅरेट (750) {formatInr(rate.gold.k18.price)} आहे (बाजारभाव,{' '}
               {formatDayMonth(rate.date)}). GST आणि मजुरी वेगळी.
             </p>
           </div>
@@ -132,7 +132,7 @@ export const GoldRateTables = ({
               <div className="mt-6 overflow-x-auto">
                 <table aria-labelledby="rate-silver" className="w-full min-w-[300px] border-collapse border-b border-brass/25">
                   <caption className="sr-only">
-                    IBJA 999 silver rate on {formatRateDate(rate.date)} for 1 gram, 10 grams, 100 grams and 1 kg
+                    Market 999 silver rate on {formatRateDate(rate.date)} for 1 gram, 10 grams, 100 grams and 1 kg
                   </caption>
                   <thead>
                     <tr>
@@ -164,7 +164,7 @@ export const GoldRateTables = ({
           <div className="mt-6 overflow-x-auto">
             <table aria-labelledby="rate-history" className="w-full min-w-[340px] border-collapse border-b border-brass/25">
               <caption className="sr-only">
-                IBJA gold rate per 10 grams for today and recent trading days, with the 22K change from the previous
+                Market gold rate per 10 grams for today and recent trading days, with the 22K change from the previous
               trading day where available
               </caption>
               <thead>
@@ -182,7 +182,7 @@ export const GoldRateTables = ({
                   <tr>
                     <DateCell date={today} />
                     <td colSpan={3} className={`${td} text-glass-soft`}>
-                      {closed ? 'No IBJA rate today' : 'Not published yet'}
+                      {closed ? 'No market rate today' : 'Not published yet'}
                     </td>
                   </tr>
                 )}

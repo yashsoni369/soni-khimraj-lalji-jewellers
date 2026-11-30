@@ -26,8 +26,6 @@ export interface GoldRate {
   recent: GoldHistoryDay[];
   /** the date IBJA's page marked as a holiday, if it did when checked; it only counts on that date */
   holiday: string | null;
-  source: 'IBJA';
-  via: string;
 }
 
 /** One trading day of IBJA gold rates, per 10 grams. */

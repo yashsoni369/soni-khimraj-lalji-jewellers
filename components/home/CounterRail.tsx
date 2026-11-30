@@ -33,7 +33,7 @@ const ALL_SERVICES: { label: string; to?: string }[] = [
   { label: 'Diamond', to: '/diamond-jewellery-ghatkopar' },
   { label: 'Gold & silver coins', to: '/gold-silver-coins-ghatkopar' },
   { label: 'Silver', to: '/silver-jewellery' },
-  { label: 'Old gold (cash or exchange)', to: '/old-gold-exchange' },
+  { label: 'Old gold (sell or exchange)', to: '/old-gold-exchange' },
   { label: 'Repairs & custom', to: '/jewellery-repair-ghatkopar' },
   { label: 'Gemstones', to: '/gemstones' },
   { label: 'Ear & nose piercing' },

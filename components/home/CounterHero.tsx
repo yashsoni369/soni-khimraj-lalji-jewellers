@@ -88,7 +88,7 @@ export const CounterHero = () => {
       <p className="absolute bottom-[3.6%] right-[1.86%] hidden rounded-[0.55vw] border border-white/40 bg-white/[0.14] px-[1.05vw] py-[0.42vw] font-sans font-normal text-[#efece6] backdrop-blur-md tabular md:block text-[clamp(0.8rem,1.1vw,28px)]">
         {rate ? (
           <>
-            Today&rsquo;s 22K rate · IBJA {shortDate(rate.date)} · {formatInr(rate.gold.k22.price)} / 10g
+            Today&rsquo;s 22K market rate · {shortDate(rate.date)} · {formatInr(rate.gold.k22.price)} / 10g
           </>
         ) : (
           <>Today&rsquo;s 22K rate on WhatsApp</>

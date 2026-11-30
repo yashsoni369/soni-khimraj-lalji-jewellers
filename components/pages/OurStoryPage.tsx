@@ -22,7 +22,7 @@ const PROMISES = [
   },
   {
     title: 'Old gold tested in front of you',
-    text: 'Bring old gold and we test its purity on the touchstone while you watch, then value it for cash or new designs.',
+    text: 'Bring old gold and we test its purity on the touchstone while you watch, then value it for payment or new designs.',
     link: { to: '/old-gold-exchange', label: 'How old gold exchange works' },
   },
 ];

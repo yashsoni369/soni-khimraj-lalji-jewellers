@@ -409,7 +409,7 @@ export const GoldRateChip = () => {
         <span className="text-[0.88rem] font-semibold tabular">
           {rate ? (
             <>
-              IBJA 22K {formatInr(rate.gold.k22.price)}
+              22K market rate {formatInr(rate.gold.k22.price)}
               <span className="font-normal text-glass-soft">/10g</span>
             </>
           ) : (

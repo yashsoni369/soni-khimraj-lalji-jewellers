@@ -117,7 +117,7 @@ export const FAQS = [
   },
   {
     q: 'How can I get today’s gold rate in Ghatkopar?',
-    a: 'Gold rates change every day. Our Gold Rate Today page shows the IBJA benchmark for 24K, 22K (916) and 18K every trading day. For our shop rate, send us a WhatsApp message on +91 91361 75991 and we will share it right away.',
+    a: 'Gold rates change every day. Our Gold Rate Today page shows the market rate for 24K, 22K (916) and 18K every trading day. For our shop rate, send us a WhatsApp message on +91 91361 75991 and we will share it right away.',
   },
   {
     q: 'Do you sell silver jewellery?',
@@ -125,7 +125,7 @@ export const FAQS = [
   },
   {
     q: 'Can I exchange my old gold?',
-    a: 'Yes. We test the purity of your old gold in front of you and tell you its value. You can take cash or put it towards new jewellery.',
+    a: 'Yes. We test the purity of your old gold in front of you and tell you its value. You can take the payment or put it towards new jewellery.',
   },
   {
     q: 'Do you make custom jewellery?',

@@ -50,7 +50,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/gold-rate-today-ghatkopar',
     title: 'Gold Rate Today in Ghatkopar, Mumbai: 22K 916, 24K, 18K',
     description:
-      "Today's IBJA gold rate for 24K (999), 22K (916) and 18K (750) per 10 grams, plus silver per kg. Get our Ghatkopar West shop rate on WhatsApp.",
+      "Today's market gold rate for 24K (999), 22K (916) and 18K (750) per 10 grams, plus silver per kg. Get our Ghatkopar West shop rate on WhatsApp.",
     name: 'Gold Rate Today',
     indexable: true,
     updated: '2026-11-30',
@@ -70,7 +70,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/old-gold-exchange',
     title: 'Old Gold Exchange & Cash for Gold in Ghatkopar West',
     description:
-      'Sell old gold for cash or exchange it for new jewellery in Ghatkopar West. Purity tested in front of you by a Govt. approved gold valuer. Photo ID needed.',
+      'Sell old gold or exchange it for new jewellery in Ghatkopar West. Purity tested in front of you by a Govt. approved gold valuer. Photo ID needed.',
     name: 'Old Gold Exchange',
     indexable: true,
     updated: '2026-11-30',
