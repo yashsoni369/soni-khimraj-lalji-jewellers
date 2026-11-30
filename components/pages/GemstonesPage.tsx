@@ -22,6 +22,11 @@ const EMERALD: Stone = { name: 'Emerald', hindi: 'Panna', colour: '#1f8a5b' };
 const YELLOW: Stone = { name: 'Yellow sapphire', hindi: 'Pukhraj', colour: '#e2b43a' };
 const DIAMOND: Stone = { name: 'Diamond', hindi: 'Heera', colour: '#e8ecee' };
 const BLUE: Stone = { name: 'Blue sapphire', hindi: 'Neelam', colour: '#1f3f8f' };
+const HESSONITE: Stone = { name: 'Hessonite', hindi: 'Gomed', colour: '#9c4a1c' };
+const CATS_EYE: Stone = { name: "Cat's eye", hindi: 'Lehsunia', colour: '#b9a86a' };
+
+/** The nine navratna stones, in the traditional order */
+const NAVRATNA: Stone[] = [RUBY, PEARL, CORAL, EMERALD, YELLOW, DIAMOND, BLUE, HESSONITE, CATS_EYE];
 
 // The commonly accepted Vedic pairing of each rashi with the gemstone of its ruling planet.
 const RASHIS: { rashi: string; sign: string; stone: Stone }[] = [
@@ -152,6 +157,36 @@ export const GemstonesPage = () => (
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+
+    <section id="navratna" aria-labelledby="navratna-h" data-bg="#0c0f0e" className="sec bg-counter-3">
+      <div className="wrap">
+        <SectionHead id="navratna-h" title="Navratna and All Nine Stones" display="Nine stones, each certified" />
+        <p className="mt-6 max-w-[60ch] text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-relaxed text-glass">
+          Ruby (manik), pearl (moti), coral (moonga), emerald (panna), yellow sapphire (pukhraj), diamond (heera), blue
+          sapphire (neelam), hessonite (gomed) and cat’s eye (lehsunia), each available as a natural stone with a lab
+          certificate.
+        </p>
+        <ul aria-hidden="true" className="mt-8 flex flex-wrap gap-3">
+          {NAVRATNA.map((s) => (
+            <li
+              key={s.name}
+              title={`${s.name} (${s.hindi})`}
+              className="size-9 rounded-full shadow-[inset_-4px_-5px_8px_rgba(0,0,0,0.35),inset_3px_3px_6px_rgba(255,255,255,0.35),0_0_0_1px_rgba(186,153,92,0.4)]"
+              style={{ backgroundColor: s.colour }}
+            />
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="setting" aria-labelledby="setting-h" data-bg="#17392d" className="velvet-ground sec">
+      <div className="wrap">
+        <SectionHead id="setting-h" tone="velvet" title="Set in a Ring or Pendant" display="Gold or silver, your choice" />
+        <p className="mt-6 max-w-[60ch] text-[clamp(1.05rem,1.4vw,1.25rem)] font-light leading-relaxed text-glass">
+          We set your stone in a gold or silver ring or pendant. Gold settings are BIS hallmarked.
+        </p>
       </div>
     </section>
 

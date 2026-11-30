@@ -22,7 +22,7 @@ const PROMISES = [
   },
   {
     title: 'Old gold tested in front of you',
-    text: 'Bring old gold and we test its purity on the touchstone while you watch, then value it against new designs.',
+    text: 'Bring old gold and we test its purity on the touchstone while you watch, then value it for cash or new designs.',
     link: { to: '/old-gold-exchange', label: 'How old gold exchange works' },
   },
 ];
@@ -75,12 +75,11 @@ export const OurStoryPage = () => (
           title="The Family Jewellery Shop of Ghatkopar West"
           display="One counter, one family, one lane"
         />
-        {/* TODO(owner): photo of Mr. Soni. When it is supplied, add it as a second column here
-            (data-loupe, srcSet, width/height, real alt). The section is designed to read well without it. */}
-        <div className="mt-[clamp(28px,4vw,56px)] max-w-[60ch] space-y-6 text-[clamp(1.1rem,1.5vw,1.3rem)] font-light leading-[1.7] text-glass">
+        <div className="mt-[clamp(28px,4vw,56px)] grid items-start gap-x-[clamp(32px,5vw,80px)] gap-y-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="max-w-[60ch] space-y-6 text-[clamp(1.1rem,1.5vw,1.3rem)] font-light leading-[1.7] text-glass">
           <p>
             For more than 25 years, Soni Khimraj Lalji Jewellers has been the family jeweller of Ghatkopar West,
-            Mumbai. Our shop is on Jivdaya Lane, a 4-minute walk from Ghatkopar station (West).
+            Mumbai. Our shop is on Jivdaya Lane, opposite Savla Hospital, a 4-minute walk from Ghatkopar station (West).
           </p>
           <p>
             Mr. Soni answers on WhatsApp himself, so the person you message is the person who will stand at the
@@ -90,6 +89,21 @@ export const OurStoryPage = () => (
             Many of our pieces are handcrafted by karigars who have inherited their skills through generations. Every
             piece carries our promise of pure gold, honest weight and the personal care of Mr. Soni himself.
           </p>
+        </div>
+        <figure className="mx-auto w-full max-w-[420px]">
+          <img
+            src="/images/mr-soni-at-the-counter-ghatkopar-west.webp"
+            width={868}
+            height={1030}
+            loading="lazy"
+            decoding="async"
+            alt="Mr. Soni at the counter of Soni Khimraj Lalji Jewellers on Jivdaya Lane, Ghatkopar West"
+            className="h-auto w-full rounded-lg border border-brass/30 shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+          />
+          <figcaption className="mt-4 text-[1rem] leading-relaxed text-glass-soft">
+            Mr. Soni at our counter. <span className="text-brass-hi">Govt. approved gold valuer.</span>
+          </figcaption>
+        </figure>
         </div>
       </div>
     </section>

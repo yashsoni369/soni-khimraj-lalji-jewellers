@@ -7,6 +7,10 @@ export interface PageSection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Internal links shown under the section text */
+  links?: { label: string; to: string }[];
+  /** A real photo shown with the section */
+  photo?: { src: string; width: number; height: number; alt: string };
 }
 
 export interface PageFaq {
@@ -32,6 +36,8 @@ export interface ServicePageContent {
   related: PageType[];
   /** Service schema name; omitted for non-service pages */
   serviceType?: string;
+  /** Items listed in the Service schema's OfferCatalog (no prices) */
+  offers?: string[];
   /** Gold-rate page only: copy for the per-gram and last-days tables (data comes from the loader) */
   rateTables?: {
     perGramHeading: string;
@@ -66,7 +72,17 @@ export const EDITORIAL_PAGES: Record<
 
 const G = 'Namaste Mr. Soni';
 
-export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' | 'silver' | 'gold_dream_scheme', ServicePageContent> = {
+export type ServiceContentKey =
+  | 'gold_rate'
+  | 'bridal'
+  | 'old_gold_exchange'
+  | 'silver'
+  | 'gold_dream_scheme'
+  | 'gold_silver_coins'
+  | 'diamond_jewellery'
+  | 'jewellery_repair';
+
+export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
   gold_rate: {
     key: 'gold_rate',
     eyebrow: 'Updated every trading day',
@@ -181,12 +197,14 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
       {
         heading: 'What you will find',
         bullets: [
-          'Bridal Kundan and Polki sets',
+          'Bridal Kundan, Polki and temple jewellery sets',
           'BIS hallmarked 22K (916) gold necklaces, haar, bangles and earrings',
           'Mangalsutras in 22K gold, with or without diamonds',
           'Diamond jewellery in 18K gold for engagement and reception',
+          'Diamond and lab-grown diamond pieces for engagement and reception',
           'Custom and made-to-order pieces from your design or photo',
         ],
+        links: [{ label: 'Diamond jewellery in Ghatkopar', to: '/diamond-jewellery-ghatkopar' }],
       },
       {
         heading: 'How a bridal visit works',
@@ -218,15 +236,15 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
         a: 'Yes. We test its purity in front of you and give you its value against new jewellery.',
       },
     ],
-    related: ['old_gold_exchange', 'gold_rate', 'silver'],
+    related: ['diamond_jewellery', 'old_gold_exchange', 'gold_rate'],
   },
 
   old_gold_exchange: {
     key: 'old_gold_exchange',
-    eyebrow: 'Old gold, new designs',
-    h1: 'Old Gold Exchange in Ghatkopar West',
+    eyebrow: 'Cash or new designs',
+    h1: 'Old Gold Exchange and Cash for Gold in Ghatkopar West',
     intro:
-      'Turn old or unused gold jewellery into something new. Bring it to our shop on Jivdaya Lane, Ghatkopar West – we test the purity in front of you and give you its value against new BIS hallmarked jewellery.',
+      'Sell your old or unused gold for cash, or turn it into new jewellery. Bring it to our shop on Jivdaya Lane, Ghatkopar West, opposite Savla Hospital. We test the purity in front of you and tell you its value, then you choose cash or exchange.',
     image: {
       src: '/images/gold-wedding-bands-ghatkopar.webp',
       width: 1600,
@@ -236,7 +254,7 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
     primaryCta: {
       kind: 'whatsapp',
       label: 'Get My Old Gold Valued',
-      message: `${G}, I'd like to get my old gold valued for exchange. Approximate weight: ___ g. I can share a photo here.`,
+      message: `${G}, I'd like to get my old gold valued for cash or exchange. Approximate weight: ___ g. I can share a photo here.`,
       intent: 'old_gold_valuation',
       category: 'exchange',
     },
@@ -246,16 +264,32 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
       {
         heading: 'How old gold exchange works',
         bullets: [
-          'Send us a photo and approximate weight on WhatsApp for a first idea, or simply walk in.',
-          'At the shop, we test the purity of your old gold in front of you.',
-          'Its value is worked out on the day’s gold rate for that purity and weight.',
-          'That value goes towards your new jewellery – choose from our collection or have a piece made to order.',
+          'Walk in, or send us a photo and approximate weight on WhatsApp for a first idea.',
+          'At the shop, we test the purity of your old gold in front of you, free of charge.',
+          'Its value is worked out after testing, piece by piece, on the day’s gold rate for that purity and weight.',
+          'You choose: take cash, or put the value towards new jewellery from our collection or a piece made to order.',
+        ],
+      },
+      {
+        heading: 'Cash or exchange?',
+        bullets: [
+          'Cash: money for your gold today.',
+          'Exchange: its value goes towards new BIS hallmarked jewellery or a piece made to order.',
+        ],
+      },
+      {
+        heading: 'What to bring',
+        bullets: [
+          'Your gold.',
+          'A photo ID such as Aadhaar.',
+          'The original bill if you have it; it helps but isn’t required.',
         ],
       },
       {
         heading: 'Why exchange with us',
         bullets: [
           'Purity tested in front of you – nothing happens out of sight.',
+          'Valued by a Govt. approved gold valuer.',
           'Over 25 years as the family jeweller of Ghatkopar West.',
           'Every new gold piece is BIS hallmarked with a HUID code.',
         ],
@@ -264,7 +298,15 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
     faqs: [
       {
         q: 'How is my old gold valued?',
-        a: 'We test its purity in front of you, then value it on the day’s gold rate for that purity and weight. That value is given against new jewellery.',
+        a: 'We test its purity in front of you, then value it on the day’s gold rate for that purity and weight. You can take that value in cash or put it towards new jewellery.',
+      },
+      {
+        q: 'Do you buy old gold for cash in Ghatkopar?',
+        a: 'Yes. We test it in front of you, tell you its value, and you can take cash or use it towards new jewellery.',
+      },
+      {
+        q: 'What do I need to bring to sell old gold?',
+        a: 'A photo ID such as Aadhaar. Bring the original bill if you have it; it helps but isn’t required.',
       },
       {
         q: 'Can I get an idea of the value before visiting?',
@@ -275,7 +317,7 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
         a: 'See our Gold Rate Today page for the daily IBJA benchmark for 24K, 22K and 18K gold.',
       },
     ],
-    related: ['gold_rate', 'bridal', 'silver'],
+    related: ['gold_rate', 'jewellery_repair', 'gold_silver_coins'],
   },
 
   silver: {
@@ -285,11 +327,10 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
     intro:
       'Along with gold and diamond jewellery, we keep silver jewellery, gift articles and pooja items at our shop on Jivdaya Lane, Ghatkopar West. Ask for our latest silver catalogue on WhatsApp or drop in any day from 10 AM to 9:30 PM.',
     image: {
-      // TODO(owner): replace with a real photo of the silver collection.
-      src: '/images/soni-khimraj-lalji-jewellers-shop-ghatkopar-west.webp',
-      width: 840,
-      height: 840,
-      alt: 'Soni Khimraj Lalji Jewellers shop front on Jivdaya Lane, Ghatkopar West – silver jewellery and articles inside',
+      src: '/images/silver-shelves-shop-ghatkopar-west.webp',
+      width: 1200,
+      height: 800,
+      alt: 'Silver glasses, bowls and plates on the shelves inside Soni Khimraj Lalji Jewellers, Jivdaya Lane, Ghatkopar West',
     },
     primaryCta: {
       kind: 'whatsapp',
@@ -302,13 +343,31 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
     sections: [
       {
         heading: 'What we have in silver',
-        bullets: ['Silver jewellery', 'Silver gift articles', 'Silver pooja items'],
+        bullets: [
+          'Silver jewellery, including payal',
+          'Silver glasses, plates and bowls',
+          'Silver gift articles',
+          'Silver pooja items and idols',
+          'Silver coins',
+        ],
+        links: [{ label: 'Gold and silver coins in Ghatkopar', to: '/gold-silver-coins-ghatkopar' }],
+      },
+      {
+        heading: 'Silver gifts',
+        paragraphs: ['Silver glasses, bowls, plates and coins for weddings, births and festivals. Ask for gift options on WhatsApp.'],
+        photo: {
+          src: '/images/silver-shelves-shop-ghatkopar-west.webp',
+          width: 1200,
+          height: 800,
+          alt: 'Silver glasses, bowls and plates on the shelves inside Soni Khimraj Lalji Jewellers, Jivdaya Lane, Ghatkopar West',
+        },
       },
       {
         heading: 'Today’s silver rate',
         paragraphs: [
           'The IBJA benchmark silver rate for 1 gram, 10 grams, 100 grams and 1 kg is shown on our Gold Rate Today page. For the price of a particular piece, ask us on WhatsApp.',
         ],
+        links: [{ label: 'Silver rate today in Ghatkopar', to: '/gold-rate-today-ghatkopar#rate-silver' }],
       },
     ],
     faqs: [
@@ -320,8 +379,12 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
         q: 'Can I see the silver collection before visiting?',
         a: 'Yes. Message us on WhatsApp (+91 91361 75991) and we will share photos of what is in stock.',
       },
+      {
+        q: 'Do you have silver payal in Ghatkopar?',
+        a: 'Yes, at our shop on Jivdaya Lane, Ghatkopar West. Ask on WhatsApp for designs in stock.',
+      },
     ],
-    related: ['gold_rate', 'bridal', 'old_gold_exchange'],
+    related: ['gold_silver_coins', 'gold_rate', 'bridal'],
   },
 
   // TODO(owner): replace the placeholders with the real scheme terms, then set
@@ -358,5 +421,203 @@ export const PAGE_CONTENT: Record<'gold_rate' | 'bridal' | 'old_gold_exchange' |
     ],
     faqs: [],
     related: ['gold_rate', 'bridal', 'old_gold_exchange'],
+  },
+
+  gold_silver_coins: {
+    key: 'gold_silver_coins',
+    eyebrow: 'For gifts, festivals and savings',
+    h1: 'Gold and Silver Coins in Ghatkopar West',
+    intro:
+      'Buy MMTC-PAMP gold and silver coins, or our own gold and silver coins, at our shop on Jivdaya Lane, Ghatkopar West, opposite Savla Hospital. Message us on WhatsApp for today’s price and the weights in stock.',
+    image: {
+      src: '/images/redesign/hero-coins-1920.webp',
+      width: 1920,
+      height: 1072,
+      alt: 'Gold and silver coins at Soni Khimraj Lalji Jewellers, Ghatkopar West',
+    },
+    primaryCta: {
+      kind: 'whatsapp',
+      label: 'Ask Today’s Coin Price',
+      message: `${G}, what is today's price for a ___ g gold/silver coin?`,
+      intent: 'coin_enquiry',
+    },
+    serviceType: 'Gold and silver coins',
+    offers: [
+      'MMTC-PAMP 24K gold coins (1 g, 2 g, 5 g, 10 g)',
+      'MMTC-PAMP silver coins',
+      'Soni Khimraj Lalji gold coins',
+      'Soni Khimraj Lalji silver coins',
+    ],
+    sections: [
+      {
+        heading: 'Coins we keep',
+        bullets: [
+          'MMTC-PAMP gold coins, 24K, in 1 g, 2 g, 5 g and 10 g',
+          'MMTC-PAMP silver coins',
+          'Our own gold and silver coins, popular as gifts for festivals, weddings and new beginnings',
+        ],
+      },
+      {
+        heading: 'How a coin is priced',
+        paragraphs: [
+          'A coin’s price is the day’s gold or silver rate for its weight and purity, plus a small charge for minting and packing, plus 3% GST. Coins carry much lower charges than jewellery, which is why they’re often bought for saving. Ask us for today’s price of the exact coin you want.',
+        ],
+      },
+      {
+        heading: 'Gold coin or gold jewellery?',
+        bullets: [
+          'Our gold coins are 24K gold, in 1 g, 2 g, 5 g and 10 g, kept for saving or gifting.',
+          'Jewellery is usually 22K (916) gold and carries making charges for the design.',
+          'You can see today’s benchmark rate on our Gold Rate Today page.',
+        ],
+        links: [{ label: 'Gold rate today in Ghatkopar', to: '/gold-rate-today-ghatkopar' }],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do you sell MMTC-PAMP coins in Ghatkopar?',
+        a: 'Yes. We keep MMTC-PAMP gold and silver coins at our shop on Jivdaya Lane, Ghatkopar West. WhatsApp +91 91361 75991 for the weights in stock today.',
+      },
+      {
+        q: 'What is the price of a 1 gram gold coin today?',
+        a: 'It is the day’s 24K gold rate for 1 gram, plus a small minting charge and 3% GST. Message us for today’s exact price.',
+      },
+      {
+        q: 'Do you have silver coins for Diwali and gifts?',
+        a: 'Yes, MMTC-PAMP silver coins and our own silver coins. Ask on WhatsApp for designs and weights.',
+      },
+    ],
+    related: ['gold_rate', 'silver', 'old_gold_exchange'],
+  },
+
+  diamond_jewellery: {
+    key: 'diamond_jewellery',
+    eyebrow: 'Natural and lab-grown, both certified',
+    h1: 'Diamond Jewellery in Ghatkopar West',
+    intro:
+      'Diamond rings, earrings, pendants and mangalsutras with natural or lab-grown diamonds, each with its certificate, set in BIS hallmarked gold. Kisna diamond jewellery is also available at our Jivdaya Lane shop.',
+    image: {
+      src: '/images/redesign/tray-diamond-studs-1200.webp',
+      width: 1200,
+      height: 1200,
+      alt: 'Diamond studs in gold at Soni Khimraj Lalji Jewellers, Ghatkopar West',
+    },
+    primaryCta: {
+      kind: 'whatsapp',
+      label: 'Ask for Diamond Designs',
+      message: `${G}, please share your diamond jewellery designs on WhatsApp.`,
+      intent: 'catalogue_browse',
+      category: 'diamond',
+    },
+    secondaryCta: { kind: 'book_visit', label: 'Book a visit', purpose: 'general' },
+    serviceType: 'Diamond and lab-grown diamond jewellery',
+    offers: [
+      'Diamond rings',
+      'Diamond earrings and studs',
+      'Diamond mangalsutras and pendants',
+      'Lab-grown diamond jewellery',
+      'Kisna diamond jewellery',
+    ],
+    sections: [
+      {
+        heading: 'What you will find',
+        bullets: [
+          'Diamond rings, including engagement and solitaire rings',
+          'Diamond earrings and studs',
+          'Diamond mangalsutras and pendants',
+          'Kisna diamond jewellery',
+          'Pieces made to order from your design',
+        ],
+      },
+      {
+        heading: 'Natural or lab-grown?',
+        paragraphs: [
+          'Both are real diamonds with the same hardness and sparkle. A natural diamond is mined; a lab-grown diamond is made in a laboratory and costs less for the same size. Every diamond we sell comes with a certificate that states which one it is, so you always know what you’re buying. Lab-grown diamonds come with an IGI or GIA certificate.',
+        ],
+      },
+      {
+        heading: 'What to check before you buy',
+        bullets: [
+          'The diamond certificate: natural or lab-grown, carat, colour and clarity',
+          'The BIS hallmark and HUID code on the gold',
+          'A clear bill showing the gold, the diamonds and the making charges separately',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do you sell lab-grown diamonds in Ghatkopar?',
+        a: 'Yes, with an IGI or GIA certificate, set in BIS hallmarked gold.',
+      },
+      {
+        q: 'Are lab-grown diamonds real diamonds?',
+        a: 'Yes. They are real diamonds grown in a lab; the certificate states that a stone is lab-grown.',
+      },
+      {
+        q: 'Do you have Kisna diamond jewellery?',
+        a: 'Yes, Kisna diamond jewellery is available at our shop. Ask on WhatsApp for designs in stock.',
+      },
+    ],
+    related: ['bridal', 'collections', 'gold_rate'],
+  },
+
+  jewellery_repair: {
+    key: 'jewellery_repair',
+    eyebrow: 'Fixed, resized, remade',
+    h1: 'Jewellery Repair and Custom Jewellery in Ghatkopar West',
+    intro:
+      'Broken chain, loose clasp or a ring that no longer fits? Bring it to our shop on Jivdaya Lane, Ghatkopar West. We repair, resize and polish gold and silver jewellery, make pieces to your design, and remake old jewellery into something new.',
+    image: {
+      src: '/images/redesign/hero-repair-1920.webp',
+      width: 1920,
+      height: 1072,
+      alt: 'Jewellery repair at the counter of Soni Khimraj Lalji Jewellers, Ghatkopar West',
+    },
+    primaryCta: {
+      kind: 'whatsapp',
+      label: 'Send a Photo of Your Piece',
+      message: `${G}, I'd like to get a piece of jewellery repaired or made. I'll share a photo here.`,
+      intent: 'repair_enquiry',
+      category: 'custom',
+    },
+    secondaryCta: { kind: 'book_visit', label: 'Book a visit', purpose: 'custom_order' },
+    serviceType: 'Jewellery repair and custom jewellery',
+    sections: [
+      {
+        heading: 'Repairs',
+        bullets: ['Broken chains, clasps, hooks and links', 'Soldering', 'Ring resizing', 'Polishing and cleaning'],
+      },
+      {
+        heading: 'Custom and redesign',
+        bullets: [
+          'Made to your design, sketch or photo',
+          'Old jewellery redesigned into a new piece, using your own gold',
+          'You can see the design and the weight before we start',
+        ],
+      },
+      {
+        heading: 'How it works',
+        bullets: [
+          'Show us the piece at the counter, or send a photo on WhatsApp.',
+          'We tell you the cost and when it will be ready before we start.',
+          'For custom pieces, we agree the design, gold weight and price with you first.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can you repair a broken gold chain?',
+        a: 'Yes. Bring it to our shop or send a photo on WhatsApp, and we will tell you the cost and time first.',
+      },
+      {
+        q: 'Can you resize a ring?',
+        a: 'Yes, gold and silver rings can usually be made bigger or smaller. We check the ring first.',
+      },
+      {
+        q: 'Can you make new jewellery from my old gold?',
+        a: 'Yes. We test your old gold in front of you and use it towards the new design.',
+      },
+    ],
+    related: ['old_gold_exchange', 'bridal', 'collections'],
   },
 };

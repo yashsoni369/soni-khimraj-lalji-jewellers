@@ -1,11 +1,13 @@
 // Trust band under the hero: proof points as plain text (no headings). Static and complete;
 // the motion layer may turn [data-band] into a scroll-linked marquee.
 export const TRUST_POINTS = [
+  'Govt. approved gold valuer',
   'BIS 916 hallmark',
   'HUID on every piece',
   '25+ years on Jivdaya Lane',
   'Old gold tested in front of you',
   'Open every day, Thursday too',
+  'GST registered',
 ] as const;
 
 export const TrustBand = () => (

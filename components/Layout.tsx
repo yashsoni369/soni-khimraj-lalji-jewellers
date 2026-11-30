@@ -74,7 +74,7 @@ export const StoreAddress = ({ location = 'store_address' }: { location?: CtaLoc
               </p>
             </div>
             <p className="mt-5 text-[clamp(1.05rem,1.3vw,1.2rem)] leading-relaxed text-glass">
-              <span className="text-brass-hi">A 4-minute walk from Ghatkopar station (West).</span> Serving families from{' '}
+              <span className="text-brass-hi">Opposite Savla Hospital, a 4-minute walk from Ghatkopar station (West).</span> Serving families from{' '}
               {NEARBY_AREAS.slice(0, -1).join(', ')} and {lastArea}.
             </p>
             <h3 className="mt-8 font-display text-[clamp(1.35rem,1.8vw,1.6rem)] leading-tight text-glass">
@@ -96,7 +96,7 @@ export const StoreAddress = ({ location = 'store_address' }: { location?: CtaLoc
               </TrackedLink>
               <p className="flex items-start gap-3">
                 <Footprints size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brass" />
-                <span className="text-[1.08rem] text-glass-soft">A 4-minute walk from Ghatkopar station (West)</span>
+                <span className="text-[1.08rem] text-glass-soft">Opposite Savla Hospital · A 4-minute walk from Ghatkopar station (West)</span>
               </p>
               <p className="flex items-center gap-3">
                 <Phone size={20} aria-hidden="true" className="shrink-0 text-brass" />
@@ -210,6 +210,7 @@ export const Footer = () => {
             BIS hallmarked gold, diamond and silver jewellery for over 25 years.
             Your trusted jewellers on Jivdaya Lane, Ghatkopar West, Mumbai.
           </p>
+          <p className="mt-3 text-[0.98rem] text-[#c6aa78]">Govt. approved gold valuer · BIS hallmarked · GST registered</p>
           {/* the BIS mark keeps its official colours on a light plate */}
           <span className="mt-6 inline-block rounded-md bg-glass px-3 py-2">
             <img
@@ -271,6 +272,7 @@ export const Footer = () => {
             <address className="mx-auto mt-4 max-w-xs text-[0.98rem] not-italic leading-relaxed text-glass-soft md:mx-0">
               {STORE_INFO.address}
             </address>
+            <p className="mt-1 text-[0.98rem] text-glass-soft">Opposite Savla Hospital</p>
             <TrackedLink
               href={STORE_INFO.mapEmbedUrl}
               target="_blank"

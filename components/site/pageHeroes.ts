@@ -36,6 +36,18 @@ export const PAGE_HEROES: Partial<Record<PageType, PageHero>> = {
     'hero-scheme',
     'An open ledger with a brass stamp on a glass counter, beside a velvet tray of gold bangles – Gold Dream Scheme monthly gold savings',
   ),
+  gold_silver_coins: hero(
+    'hero-coins',
+    'Plain gold and silver coins, some in clear cards, on a green velvet tray with a brass loupe on a glass counter – gold and silver coins in Ghatkopar',
+  ),
+  diamond_jewellery: hero(
+    'hero-diamond',
+    'A diamond solitaire ring in an open box, diamond stud earrings and a diamond pendant on a gold chain on a green velvet tray – diamond jewellery in Ghatkopar',
+  ),
+  jewellery_repair: hero(
+    'hero-repair',
+    'A gold chain with an open clasp, a ring on a sizing mandrel, fine pliers and a loupe on a jeweller’s counter – jewellery repair in Ghatkopar',
+  ),
 };
 
 /** `<link rel="preload">` descriptor for the hero (the page's LCP image). */

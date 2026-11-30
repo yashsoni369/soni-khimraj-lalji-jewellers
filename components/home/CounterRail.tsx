@@ -18,11 +18,26 @@ import { PLATES, imgProps, type Plate } from '../site/media';
 // Homepage service cards that have their own page.
 const SERVICE_PAGES: Partial<Record<string, string>> = {
   gold: '/gold-rate-today-ghatkopar',
+  diamond: '/diamond-jewellery-ghatkopar',
   bridal: '/bridal-jewellery',
   mangalsutra: '/bridal-jewellery',
   silver: '/silver-jewellery',
+  custom: '/jewellery-repair-ghatkopar',
   exchange: '/old-gold-exchange',
 };
+
+// Every service at the shop, as one line of links (piercing has no page, so it is plain text).
+const ALL_SERVICES: { label: string; to?: string }[] = [
+  { label: 'Gold rate', to: '/gold-rate-today-ghatkopar' },
+  { label: 'Bridal', to: '/bridal-jewellery' },
+  { label: 'Diamond', to: '/diamond-jewellery-ghatkopar' },
+  { label: 'Gold & silver coins', to: '/gold-silver-coins-ghatkopar' },
+  { label: 'Silver', to: '/silver-jewellery' },
+  { label: 'Old gold (cash or exchange)', to: '/old-gold-exchange' },
+  { label: 'Repairs & custom', to: '/jewellery-repair-ghatkopar' },
+  { label: 'Gemstones', to: '/gemstones' },
+  { label: 'Ear & nose piercing' },
+];
 
 const SERVICE_TRAYS: Record<(typeof SERVICES)[number]['key'], Plate> = {
   gold: PLATES.goldChains,
@@ -143,6 +158,26 @@ export const CounterRail = () => {
           );
         })}
       </ul>
+
+      <nav aria-label="All our services" className="wrap mt-[clamp(32px,4vw,56px)]">
+        <p className="kicker text-center text-glass-mute">Everything at our shop</p>
+        <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1">
+          {ALL_SERVICES.map((s) => (
+            <li key={s.label}>
+              {s.to ? (
+                <Link
+                  to={s.to}
+                  className="inline-flex min-h-[44px] items-center text-[1rem] text-brass-hi underline-offset-[5px] hover:underline"
+                >
+                  {s.label}
+                </Link>
+              ) : (
+                <span className="inline-flex min-h-[44px] items-center text-[1rem] text-glass-soft">{s.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 };

@@ -1,4 +1,4 @@
-// Static service pages (bridal, old gold, silver, scheme), pre-rendered at build time.
+// Static service pages (bridal, old gold, silver, scheme, coins, diamond, repair), pre-rendered at build time.
 // One module, registered once per page in app/routes.ts with the page key as route id.
 import { useMatches } from 'react-router';
 import type { Route } from './+types/service';

@@ -17,6 +17,9 @@ export default {
     '/our-story',
     '/collections',
     '/gemstones',
+    '/gold-silver-coins-ghatkopar',
+    '/diamond-jewellery-ghatkopar',
+    '/jewellery-repair-ghatkopar',
   ],
   presets: [vercelPreset()],
   future: {

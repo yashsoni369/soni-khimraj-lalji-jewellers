@@ -56,7 +56,9 @@ export type LeadIntent =
   | "old_gold_valuation"
   | "book_visit"
   | "silver_catalogue"
-  | "scheme_enquiry";
+  | "scheme_enquiry"
+  | "coin_enquiry"
+  | "repair_enquiry";
 
 export type CollectionCategory =
   | "necklaces"
