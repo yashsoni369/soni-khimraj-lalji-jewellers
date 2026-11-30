@@ -36,6 +36,7 @@ const ALL_SERVICES: { label: string; to?: string }[] = [
   { label: 'Old gold (sell or exchange)', to: '/old-gold-exchange' },
   { label: 'Repairs & custom', to: '/jewellery-repair-ghatkopar' },
   { label: 'Gemstones', to: '/gemstones' },
+  { label: 'Gold Dream Scheme', to: '/gold-dream-scheme' },
   { label: 'Ear & nose piercing' },
 ];
 

@@ -86,15 +86,14 @@ export const ROUTES: SiteRoute[] = [
     updated: '2026-11-30',
   },
   {
-    // TODO(owner): set indexable: true once the scheme terms are on the page.
     key: 'gold_dream_scheme',
     path: '/gold-dream-scheme',
     title: 'Gold Dream Scheme – Monthly Gold Savings | Soni Khimraj Lalji',
     description:
-      'Save every month towards your gold jewellery with the Gold Dream Scheme at Soni Khimraj Lalji Jewellers, Ghatkopar West.',
+      'Pay a fixed amount for 12 months and we add 2 months as a bonus, for gold or diamond jewellery. From ₹500 a month at Jivdaya Lane, Ghatkopar West.',
     name: 'Gold Dream Scheme',
-    indexable: false,
-    updated: '2026-11-08',
+    indexable: true,
+    updated: '2026-11-30',
   },
   {
     key: 'our_story',

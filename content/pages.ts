@@ -386,14 +386,14 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     related: ['gold_silver_coins', 'gold_rate', 'bridal'],
   },
 
-  // TODO(owner): replace the placeholders with the real scheme terms, then set
-  // indexable: true for this route in lib/routes.ts.
+  // Terms from the shop's scheme card and the owner (2026-11-30). Advance against jewellery only:
+  // never a cash refund (BUDS Act 2019), and no girvi/pledge wording.
   gold_dream_scheme: {
     key: 'gold_dream_scheme',
-    eyebrow: 'Monthly gold savings',
-    h1: 'Gold Dream Scheme',
+    eyebrow: 'Pay 12 months, we add 2',
+    h1: 'Gold Dream Scheme: Monthly Gold Savings in Ghatkopar West',
     intro:
-      'Save a fixed amount every month towards your next piece of gold jewellery with the Gold Dream Scheme at Soni Khimraj Lalji Jewellers, Ghatkopar West.',
+      'Pay a fixed amount every month for 12 months, and we add 2 months’ worth as a bonus. Use the full amount for gold or diamond jewellery at our shop on Jivdaya Lane, Ghatkopar West, opposite Savla Hospital.',
     image: {
       src: '/images/gold-bangle.webp',
       width: 800,
@@ -406,20 +406,62 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       message: `${G}, please share the details of the Gold Dream Scheme.`,
       intent: 'scheme_enquiry',
     },
+    secondaryCta: { kind: 'book_visit', label: 'Book a visit', purpose: 'general' },
     serviceType: 'Gold savings scheme',
     sections: [
       {
         heading: 'How the scheme works',
         bullets: [
-          'TODO(owner): duration (number of months)',
-          'TODO(owner): minimum monthly instalment',
-          'TODO(owner): benefit at maturity',
-          'TODO(owner): what the amount can be used for',
+          'Choose a monthly amount: ₹500, ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000.',
+          'Pay it at the shop every month for 12 months.',
+          'We add 2 months’ worth as a bonus when all 12 payments are made.',
+          'Use the full amount for gold or diamond jewellery from our shop.',
+        ],
+      },
+      {
+        heading: 'What you get',
+        bullets: [
+          '₹500 a month: you pay ₹6,000, we add ₹1,000, you get ₹7,000 of jewellery',
+          '₹1,000 a month: you pay ₹12,000, we add ₹2,000, you get ₹14,000 of jewellery',
+          '₹2,000 a month: you pay ₹24,000, we add ₹4,000, you get ₹28,000 of jewellery',
+          '₹3,000 a month: you pay ₹36,000, we add ₹6,000, you get ₹42,000 of jewellery',
+          '₹4,000 a month: you pay ₹48,000, we add ₹8,000, you get ₹56,000 of jewellery',
+          '₹5,000 a month: you pay ₹60,000, we add ₹10,000, you get ₹70,000 of jewellery',
+        ],
+      },
+      {
+        heading: 'Scheme rules',
+        bullets: [
+          'The amount is used for gold or diamond jewellery only, not for coins or silver.',
+          'There is no cash refund.',
+          'Missed a month? Pay it later; the bonus still applies once all 12 payments are made.',
+          'If you stop before 12 months, the amount you paid goes towards gold jewellery.',
         ],
       },
     ],
-    faqs: [],
-    related: ['gold_rate', 'bridal', 'old_gold_exchange'],
+    faqs: [
+      {
+        q: 'What is the Gold Dream Scheme?',
+        a: 'A monthly savings plan at our Ghatkopar West shop. You pay a fixed amount for 12 months, we add 2 months’ worth as a bonus, and you use the full amount for gold or diamond jewellery.',
+      },
+      {
+        q: 'What is the minimum monthly amount?',
+        a: '₹500 a month. You can also choose ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000.',
+      },
+      {
+        q: 'What if I miss a month?',
+        a: 'Pay it later. The 2-month bonus still applies once all 12 payments are made.',
+      },
+      {
+        q: 'Can I take the money back in cash?',
+        a: 'No. The scheme amount is used only for jewellery. If you stop early, the amount you paid goes towards gold jewellery.',
+      },
+      {
+        q: 'Can I use the scheme for coins or silver?',
+        a: 'No. The scheme is for gold or diamond jewellery only.',
+      },
+    ],
+    related: ['bridal', 'diamond_jewellery', 'gold_rate'],
   },
 
   gold_silver_coins: {
