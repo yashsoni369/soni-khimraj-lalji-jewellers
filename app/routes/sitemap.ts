@@ -1,4 +1,4 @@
-// /sitemap.xml – resource route, server-rendered and CDN-cached for 1 h.
+// /sitemap.xml – resource route, server-rendered and CDN-cached for 10 min.
 // lastmod = when the page content really changed (route.updated); for the gold-rate
 // page that is also the date of the current IBJA rate. Not the build time.
 // changefreq/priority are left out: Google and Bing ignore them.
@@ -21,7 +21,7 @@ export const loader = async () => {
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, max-age=0, s-maxage=600',
     },
   });
 };

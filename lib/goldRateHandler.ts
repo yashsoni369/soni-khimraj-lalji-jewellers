@@ -5,12 +5,12 @@
 //   2. no query strings                 → 400 (stops cache-busting / junk)
 //   3. per-IP rate limit (in-memory)    → 429 with Retry-After
 //   4. 10-min in-memory cache, one shared upstream fetch, last-good fallback (lib/goldRateCache.ts)
-//   5. upstream timeout + value sanity checks (lib/goldRate.ts)
+//   5. upstream timeout + date and price checks (lib/goldRateSource.ts)
 // `.js` extensions: the function runs as native ESM ("type": "module").
 import { getGoldRate } from './goldRateCache.js';
 import { clientIp, createRateLimiter } from './rateLimit.js';
 
-const RATE_LIMIT = 30; // requests per IP per window (a real visitor needs ~1 per 10 min)
+const RATE_LIMIT = 30; // requests per IP per window (an open page asks at most once a minute)
 const RATE_WINDOW_S = 60;
 const limiter = createRateLimiter({ limit: RATE_LIMIT, windowMs: RATE_WINDOW_S * 1000 });
 
@@ -48,11 +48,10 @@ export async function handleGoldRate(request: Request): Promise<Response> {
 
   try {
     const rate = await getGoldRate();
-    // Browser-only caching: no shared/CDN cache, so every request reaches the rate limiter.
-    return json(rate, 200, { ...limitHeaders, 'Cache-Control': 'private, max-age=300' });
+    // Not cached by browsers or the CDN: each check gets our server's latest rate and
+    // reaches the rate limiter.
+    return json(rate, 200, { ...limitHeaders, 'Cache-Control': 'no-store' });
   } catch {
     return json({ error: 'unavailable' }, 503, { ...limitHeaders, 'Cache-Control': 'no-store', 'Retry-After': '60' });
   }
 }
-
-export { __resetGoldRateCache, __expireGoldRateCache } from './goldRateCache.js';

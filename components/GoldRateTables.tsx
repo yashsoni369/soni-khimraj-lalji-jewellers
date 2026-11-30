@@ -1,9 +1,18 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import type { ServicePageContent } from '@/content/pages';
-import { formatDayMonth, formatInr, formatRateDate, type GoldHistoryDay, type GoldRate } from '@/lib/goldRate';
+import { useGoldRate } from '@/hooks/useGoldRate';
+import {
+  formatDayMonth,
+  formatInr,
+  formatRateDate,
+  historyWithRate,
+  type GoldHistoryDay,
+  type GoldRate,
+} from '@/lib/goldRate';
 
-// Gold-rate page: per-gram rates and the last trading days, from the route loader so both
-// tables are in the server HTML. A table is left out when its data is missing.
+// Gold-rate page: per-gram rates and the last trading days. Both start from the route loader,
+// so they are in the server HTML, and update with the rate card when the browser finds a
+// newer rate. A table is left out when its data is missing.
 
 const WEIGHTS = [1, 8, 10, 100];
 const SILVER_WEIGHTS = [1, 10, 100, 1000];
@@ -28,14 +37,17 @@ const Change = ({ diff }: { diff: number }) => {
 
 export const GoldRateTables = ({
   copy,
-  rate,
-  history,
+  rate: loaderRate,
+  history: loaderHistory,
 }: {
   copy: NonNullable<ServicePageContent['rateTables']>;
   rate: GoldRate | null;
   history: GoldHistoryDay[] | null;
 }) => {
-  const days = history?.slice(0, SHOWN_DAYS) ?? [];
+  const state = useGoldRate(loaderRate);
+  const rate = state.status === 'loading' ? null : state.rate;
+  const history = historyWithRate(loaderHistory ?? [], rate);
+  const days = history.slice(0, SHOWN_DAYS);
   if (!rate && !days.length) return null;
 
   return (
@@ -141,7 +153,7 @@ export const GoldRateTables = ({
                 </thead>
                 <tbody>
                   {days.map((d, i) => {
-                    const prev = history?.[i + 1];
+                    const prev = history[i + 1];
                     return (
                       <tr key={d.date}>
                         <th scope="row" className={`${td} text-left font-normal text-glass-soft`}>

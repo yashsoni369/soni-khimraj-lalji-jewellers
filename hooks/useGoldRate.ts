@@ -1,73 +1,76 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { useMatches } from 'react-router';
-import type { GoldRate } from '@/lib/goldRate';
+import { newerRate, type GoldRate } from '@/lib/goldRate';
 
 type State =
   | { status: 'loading' }
   | { status: 'ok'; rate: GoldRate }
   | { status: 'error'; rate: GoldRate | null };
 
-const STORAGE_KEY = 'skl-gold-rate';
-const STORAGE_TTL_MS = 10 * 60 * 1000;
-
-// --- Session cache -----------------------------------------------------------
-// Reloads, new tabs and page changes within 10 min reuse the rate instead of
-// calling the API again. Storage can be blocked (private mode), so every access
-// is guarded.
-function readStored(): GoldRate | null {
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const { rate, savedAt } = JSON.parse(raw) as { rate: GoldRate; savedAt: number };
-    return Date.now() - savedAt < STORAGE_TTL_MS && rate?.gold?.k22?.price ? rate : null;
-  } catch {
-    return null;
-  }
+// --- Shared browser store ----------------------------------------------------
+// Every component that shows the rate reads this one store, so the hero, card, chip and
+// tables change together. Only effects and browser events write to it, never the server.
+interface Shared {
+  rate: GoldRate | null;
+  failed: boolean;
+  refreshing: boolean;
 }
 
-function store(rate: GoldRate) {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ rate, savedAt: Date.now() }));
-  } catch {
-    /* storage unavailable – fine */
-  }
+const EMPTY: Shared = { rate: null, failed: false, refreshing: false };
+let shared = EMPTY;
+const listeners = new Set<() => void>();
+
+function update(patch: Partial<Shared>) {
+  shared = { ...shared, ...patch };
+  listeners.forEach((listener) => listener());
 }
 
-function clearStored() {
-  try {
-    sessionStorage.removeItem(STORAGE_KEY);
-  } catch {
-    /* storage unavailable – fine */
-  }
-}
+const getSnapshot = () => shared;
+// Also used while hydrating, so the first client render matches the server HTML.
+const getServerSnapshot = () => EMPTY;
 
-// One request per page load, shared by every component that shows the rate.
-let pending: Promise<GoldRate> | null = null;
+// --- Checking for a newer rate -----------------------------------------------
+const CHECK_GAP_MS = 60 * 1000; // at most one automatic check a minute, however many components ask
+let lastCheck = 0;
+let pending: Promise<void> | null = null;
 
-function load(): Promise<GoldRate> {
-  if (!pending) {
-    const stored = readStored();
-    pending = stored
-      ? Promise.resolve(stored)
-      : fetch('/api/gold-rate')
-          .then((r) => {
-            if (!r.ok) throw new Error(`gold rate ${r.status}`); // 429/503 → keep what we have / WhatsApp CTA
-            return r.json() as Promise<GoldRate>;
-          })
-          .then((rate) => {
-            store(rate);
-            return rate;
-          });
-    pending.catch(() => {
+function check(force = false): Promise<void> {
+  if (pending) return pending;
+  if (!force && Date.now() - lastCheck < CHECK_GAP_MS) return Promise.resolve();
+  lastCheck = Date.now();
+  pending = fetch('/api/gold-rate', { cache: 'no-store' })
+    .then((r) => {
+      if (!r.ok) throw new Error(`gold rate ${r.status}`); // 429/503 → keep what we have / WhatsApp CTA
+      return r.json() as Promise<GoldRate>;
+    })
+    .then(
+      (rate) => update({ rate: newerRate(shared.rate, rate), failed: false }),
+      () => update({ failed: true }),
+    )
+    .finally(() => {
       pending = null;
     });
-  }
   return pending;
 }
 
-/** Today's date in India (YYYY-MM-DD), the calendar IBJA publishes on. */
-export function todayInIndia(now = new Date()): string {
-  return new Date(now.getTime() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+const onReturn = () => {
+  if (document.visibilityState === 'visible') void check();
+};
+
+// All components share one pair of page listeners. `pageshow` covers the back/forward cache.
+function subscribe(listener: () => void) {
+  if (listeners.size === 0) {
+    document.addEventListener('visibilitychange', onReturn);
+    window.addEventListener('pageshow', onReturn);
+  }
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) {
+      document.removeEventListener('visibilitychange', onReturn);
+      window.removeEventListener('pageshow', onReturn);
+    }
+  };
 }
 
 /**
@@ -84,41 +87,23 @@ export function useLoaderRate(): GoldRate | null {
 }
 
 /**
- * Server-rendered pages start from the loader's rate (in the HTML, readable without
- * JavaScript) and need no extra request. Pre-rendered pages fetch it once per session.
- * `refresh()` drops the session cache and fetches again.
+ * Server-rendered pages show the loader's rate at once (it is in the HTML, readable without
+ * JavaScript). Every page then checks for a newer rate when it opens and when the visitor
+ * comes back to it; an older one never replaces it. `refresh()` checks straight away.
  */
 export function useGoldRate(initial: GoldRate | null = null) {
-  const [state, setState] = useState<State>(() => (initial ? { status: 'ok', rate: initial } : { status: 'loading' }));
-  const [refreshing, setRefreshing] = useState(false);
-
-  const run = useCallback(
-    (isAlive: () => boolean) =>
-      load().then(
-        (rate) => isAlive() && setState({ status: 'ok', rate }),
-        () => isAlive() && setState((prev) => ({ status: 'error', rate: prev.status === 'loading' ? null : prev.rate })),
-      ),
-    [],
-  );
+  const { rate: checked, failed, refreshing } = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const rate = newerRate(initial, checked);
 
   useEffect(() => {
-    if (initial) {
-      store(initial); // later pages in this session reuse it
-      return;
-    }
-    let alive = true;
-    run(() => alive);
-    return () => {
-      alive = false;
-    };
-  }, [initial, run]);
+    void check();
+  }, []);
 
   const refresh = useCallback(() => {
-    clearStored();
-    pending = null;
-    setRefreshing(true);
-    run(() => true).finally(() => setRefreshing(false));
-  }, [run]);
+    update({ refreshing: true });
+    void check(true).finally(() => update({ refreshing: false }));
+  }, []);
 
+  const state: State = failed ? { status: 'error', rate } : rate ? { status: 'ok', rate } : { status: 'loading' };
   return { ...state, refresh, refreshing };
 }

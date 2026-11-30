@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { todayInIndia, useGoldRate, useLoaderRate } from '@/hooks/useGoldRate';
-import { formatDayMonth as cardDate, formatInr, type MetalPrice } from '@/lib/goldRate';
+import { useGoldRate, useLoaderRate } from '@/hooks/useGoldRate';
+import { formatDayMonth as cardDate, formatInr, todayInIndia, type MetalPrice } from '@/lib/goldRate';
 import type { CtaLocation } from '@/lib/tracking';
 import { createGoldRateMessage, whatsappUrl } from '@/services/whatsappService';
 import { TrackedLink } from './TrackedCTA';
@@ -41,8 +41,8 @@ const Row = ({ label, price, unit }: { label: string; price?: MetalPrice | null;
 
 /**
  * IBJA benchmark rate in a brass-framed glass card, with a WhatsApp CTA for the shop's own
- * rate. On server-rendered pages the rate comes from the route loader (in the HTML); elsewhere
- * it is fetched in the browser. "Refresh rate" shows when the rate is over 3 days old or the
+ * rate. On server-rendered pages the rate starts from the route loader (in the HTML); every
+ * page then checks for a newer one in the browser. "Refresh rate" shows when the rate is over 3 days old or the
  * fetch failed. With no rate at all, only the WhatsApp ask is shown.
  */
 export const GoldRateCard = ({ location }: { location: CtaLocation }) => {
