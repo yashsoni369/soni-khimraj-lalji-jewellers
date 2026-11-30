@@ -119,7 +119,7 @@ export const GoldRateTables = ({
             <h3 className="text-[1.05rem] font-semibold text-brass-hi">{copy.marathiHeading}</h3>
             <p className="mt-2 text-[0.98rem] leading-relaxed text-glass">
               {rate.date === today ? 'आज' : 'आज सोन्याचा दर जाहीर झालेला नाही. सर्वात अलीकडे जाहीर झालेला'} २२ कॅरेट (916) सोन्याचा दर {formatInr(rate.gold.k22.price)} प्रति १० ग्रॅम, २४ कॅरेट (999){' '}
-              {formatInr(rate.gold.k24.price)} आणि १८ कॅरेट (750) {formatInr(rate.gold.k18.price)} आहे (बाजारभाव,{' '}
+              {formatInr(rate.gold.k24.price)} आणि १८ कॅरेट (750) {formatInr(rate.gold.k18.price)} आहे (बाजार दर,{' '}
               {formatDayMonth(rate.date)}). GST आणि मजुरी वेगळी.
             </p>
           </div>
