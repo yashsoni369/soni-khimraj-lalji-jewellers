@@ -195,7 +195,7 @@ export const Header = () => {
             <span className="scheme-beat" aria-hidden="true" />
             <span>
               {SCHEME_LINK.name}
-              <small>Pay 12 months, get 2 months free</small>
+              <small>2 months free</small>
             </span>
           </Link>
           {NAV_LINKS.map((l) => (
