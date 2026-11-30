@@ -262,8 +262,12 @@ const BodySection = ({ sec: raw, contentKey, index }: { sec: PageSection; conten
 
 // ---------- page ----------
 
-/** `afterHero`: page-specific block between the hero and the body (the gold-rate tables). */
-export const ServicePage = ({ content, afterHero }: { content: ServicePageContent; afterHero?: ReactNode }) => {
+/**
+ * `afterHero`: page-specific block between the hero and the body (the gold-rate tables).
+ * `body`: replaces the default body sections (the Gold Dream Scheme's card and calculator);
+ * the hero, FAQ, closing call-to-action, related links and visit block stay the same.
+ */
+export const ServicePage = ({ content, afterHero, body }: { content: ServicePageContent; afterHero?: ReactNode; body?: ReactNode }) => {
   const route = routeByKey(content.key);
   const isGoldRate = content.key === 'gold_rate';
   const heroImg = PAGE_HEROES[content.key];
@@ -365,11 +369,12 @@ export const ServicePage = ({ content, afterHero }: { content: ServicePageConten
       {afterHero}
 
       {/* Body */}
-      {content.sections.map((sec, i) => (
-        <Fragment key={sec.heading}>
-          <BodySection sec={sec} contentKey={content.key} index={i + 1} />
-        </Fragment>
-      ))}
+      {body ??
+        content.sections.map((sec, i) => (
+          <Fragment key={sec.heading}>
+            <BodySection sec={sec} contentKey={content.key} index={i + 1} />
+          </Fragment>
+        ))}
 
       {/* FAQ */}
       {content.faqs.length > 0 && (

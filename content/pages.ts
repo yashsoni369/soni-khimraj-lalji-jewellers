@@ -38,6 +38,11 @@ export interface ServicePageContent {
   serviceType?: string;
   /** Items listed in the Service schema's OfferCatalog (no prices) */
   offers?: string[];
+  /** Gold Dream Scheme only: the steps beside the scheme card and the rules panel */
+  scheme?: {
+    steps: { title: string; text: string }[];
+    rules: { title: string; text: string; hi: string; note?: string; strict?: boolean }[];
+  };
   /** Gold-rate page only: copy for the per-gram and last-days tables (data comes from the loader) */
   rateTables?: {
     perGramHeading: string;
@@ -432,13 +437,33 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       {
         heading: 'Scheme rules',
         bullets: [
-          'The amount is used for gold or diamond jewellery only, not for coins or silver.',
+          'No stopping once you start: the scheme runs for all 12 months.',
           'There is no cash refund.',
+          'The amount is used for gold or diamond jewellery only, not for coins or silver.',
           'Missed a month? Pay it later; the bonus still applies once all 12 payments are made.',
-          'If you stop before 12 months, the amount you paid goes towards gold jewellery.',
         ],
       },
     ],
+    scheme: {
+      steps: [
+        { title: 'Get your scheme card', text: 'Choose a monthly amount, from ₹500. The same amount every month.' },
+        { title: 'Pay at the shop for 12 months', text: 'Each payment is written on your card with the date and signed. Missed a month? Pay it later.' },
+        { title: 'We add 2 months as a bonus', text: 'When all 12 payments are made, two more months’ worth is added.' },
+        { title: 'Choose your jewellery', text: 'Use the full amount for gold or diamond jewellery from our shop.' },
+      ],
+      rules: [
+        {
+          title: 'No stopping once you start',
+          text: 'The scheme runs for all 12 months. You can’t stop it in between.',
+          hi: 'एक बार शुरू करने के बाद बीच में बंद नहीं कर सकते।',
+          note: 'If you truly can’t continue, what you paid can be used for gold jewellery, without the bonus.',
+          strict: true,
+        },
+        { title: 'No cash refund', text: 'The scheme amount is used only for jewellery.', hi: 'पैसे नकद वापस नहीं मिलेंगे, सिर्फ़ गहने मिलेंगे।', strict: true },
+        { title: 'Gold or diamond jewellery only', text: 'Not for coins or silver.', hi: 'सिर्फ़ सोने या हीरे के गहने, सिक्के या चांदी नहीं।' },
+        { title: 'Missed a month? Pay it later', text: 'The 2-month bonus still applies once all 12 payments are made.', hi: 'महीना छूट गया? बाद में भर दें, बोनस फिर भी मिलेगा।' },
+      ],
+    },
     faqs: [
       {
         q: 'What is the Gold Dream Scheme?',
@@ -446,7 +471,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
       {
         q: 'What is the minimum monthly amount?',
-        a: '₹500 a month. You can also choose ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000.',
+        a: '₹500 a month. The usual amounts are ₹500, ₹1,000, ₹2,000, ₹3,000, ₹4,000 and ₹5,000; other amounts up to ₹1,00,000 a month are confirmed with Mr. Soni when you join.',
       },
       {
         q: 'What if I miss a month?',
@@ -454,7 +479,11 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
       {
         q: 'Can I take the money back in cash?',
-        a: 'No. The scheme amount is used only for jewellery. If you stop early, the amount you paid goes towards gold jewellery.',
+        a: 'No. The scheme amount is used only for jewellery. Once you start, the scheme runs for all 12 months; if you truly can’t continue, what you paid can be used for gold jewellery, without the bonus.',
+      },
+      {
+        q: 'Can I stop the scheme in between?',
+        a: 'No. Once you start, the scheme runs for all 12 months. If you truly can’t continue, what you paid can be used for gold jewellery, without the bonus.',
       },
       {
         q: 'Can I use the scheme for coins or silver?',

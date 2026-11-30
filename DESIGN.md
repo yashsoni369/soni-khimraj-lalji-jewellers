@@ -48,6 +48,9 @@ typography:
   shop-name:
     fontFamily: "Tiro Devanagari Hindi, Noto Serif Devanagari, serif"
     fontWeight: 400
+  hand:
+    fontFamily: "Kalam, cursive"
+    fontWeight: 400
 rounded:
   tag: "3px"
   tray: "6px"
@@ -135,8 +138,9 @@ A dark, restrained palette: counter black and velvet green carry the surfaces, b
 **Display Font:** Inria Serif (with Inria Fallback, Georgia)
 **Body Font:** Karla (with Karla Fallback, Helvetica Neue, Arial)
 **Shop-name Font:** Tiro Devanagari Hindi (with Noto Serif Devanagari)
+**Hand Font:** Kalam, for pen entries on the Gold Dream Scheme card only. It loads on that page alone, subset with `text=` to the characters it writes (approved mockup, 2026-11-30).
 
-**Character:** A refined, slightly warm serif for statements over a plain humanist sans for reading. The Devanagari shop name is the sign over the door and is used for the name only.
+**Character:** A refined, slightly warm serif for statements over a plain humanist sans for reading. The Devanagari shop name is the sign over the door. Short Hindi supporting lines (`components/site/Hi.tsx`) sit under English copy at decision and trust points and never replace English headings; Devanagari never gets uppercase or letter-spacing.
 
 ### Hierarchy
 - **Display** (700, clamp(2.25rem, 4.6vw, 4.25rem), 1.06, -0.025em): the large line on every section and page hero. Hero lines run up to 5rem. Always a `<p class="display">`, never a heading.

@@ -12,7 +12,7 @@ export default [
   route(path('bridal'), 'routes/service.tsx', { id: 'bridal' }),
   route(path('old_gold_exchange'), 'routes/service.tsx', { id: 'old_gold_exchange' }),
   route(path('silver'), 'routes/service.tsx', { id: 'silver' }),
-  route(path('gold_dream_scheme'), 'routes/service.tsx', { id: 'gold_dream_scheme' }),
+  route(path('gold_dream_scheme'), 'routes/gold-dream-scheme.tsx'),
   route(path('gold_silver_coins'), 'routes/service.tsx', { id: 'gold_silver_coins' }),
   route(path('diamond_jewellery'), 'routes/service.tsx', { id: 'diamond_jewellery' }),
   route(path('jewellery_repair'), 'routes/service.tsx', { id: 'jewellery_repair' }),

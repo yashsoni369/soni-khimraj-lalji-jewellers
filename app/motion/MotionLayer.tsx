@@ -423,6 +423,62 @@ export function MotionLayer() {
         );
       });
 
+      // Gold Dream Scheme card: the server HTML has every row filled in; here the rows are written in
+      // month by month (pen strokes, signature, bonus stamp). Progress goes to React as an event, so
+      // React owns the text and GSAP only touches clip-path, the signature stroke and the stamp.
+      const schemeCard = document.querySelector<HTMLElement>('[data-scheme-card]');
+      if (schemeCard) {
+        const ROW = 1.15;
+        const rows = gsap.utils.toArray<HTMLElement>('[data-sch-row]', schemeCard);
+        const startAt = (k: number) => 0.3 + k * ROW + (k >= 12 ? 0.6 : 0);
+        let last = '';
+        const report = (months: number, bonus: number) => {
+          const key = `${months}:${bonus}`;
+          if (key === last) return;
+          last = key;
+          window.dispatchEvent(new CustomEvent('scheme:progress', { detail: { months, bonus } }));
+        };
+        const build = () => {
+          const tl = gsap.timeline({
+            onUpdate: () => {
+              const t = tl.time();
+              let months = 0;
+              let bonus = 0;
+              rows.forEach((_, k) => {
+                if (k < 12) months += t >= startAt(k) + 0.95 ? 1 : 0;
+                else bonus += t >= startAt(k) + 0.8 ? 1 : 0;
+              });
+              report(months, bonus);
+            },
+          });
+          rows.forEach((tr, k) => {
+            const at = startAt(k);
+            tr.querySelectorAll('[data-w]').forEach((w, i) =>
+              tl.fromTo(w, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.35, ease: 'none' }, at + i * 0.25)
+            );
+            const sig = tr.querySelector('.sch-sig path');
+            if (sig) tl.fromTo(sig, { strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' }, at + 0.55);
+            const seal = tr.querySelector('[data-seal]');
+            if (seal) tl.fromTo(seal, { autoAlpha: 0, scale: 1.8, rotate: 14 }, { autoAlpha: 1, scale: 1, rotate: -8, duration: 0.3, ease: 'back.out(2.6)' }, at + 0.5);
+          });
+          report(0, 0);
+          return tl;
+        };
+        // desktop: the section holds still while scrolling writes the card
+        mm.add(DESKTOP, () => {
+          const tl = build();
+          const hdr = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 64;
+          ScrollTrigger.create({ animation: tl, trigger: '[data-scheme-how]', start: `top ${hdr}px`, end: '+=2400', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true });
+          return () => report(12, 2);
+        });
+        // phones and touch screens: no pin; the card fills in once when it arrives
+        mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference), (hover: none) and (prefers-reduced-motion: no-preference)', () => {
+          const tl = build().pause().timeScale(4);
+          ScrollTrigger.create({ trigger: schemeCard, start: 'top 70%', once: true, onEnter: () => void tl.play() });
+          return () => report(12, 2);
+        });
+      }
+
       // fonts and images change layout after first paint
       const refresh = () => ScrollTrigger.refresh();
       document.fonts?.ready.then(refresh);
