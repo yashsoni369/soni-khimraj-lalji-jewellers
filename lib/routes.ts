@@ -138,9 +138,9 @@ export const ROUTES: SiteRoute[] = [
   {
     key: 'diamond_jewellery',
     path: '/diamond-jewellery-ghatkopar',
-    title: 'Diamond & Lab-Grown Diamond Jewellery in Ghatkopar',
+    title: 'Diamond & Laboratory-Grown Diamond Jewellery in Ghatkopar',
     description:
-      'Certified natural and lab-grown diamond rings, earrings and mangalsutras in BIS hallmarked gold, plus Kisna diamond jewellery. Jivdaya Lane, Ghatkopar West.',
+      'Certified natural and laboratory-grown diamond rings, earrings and mangalsutras in BIS hallmarked gold, plus Kisna diamond jewellery. Jivdaya Lane, Ghatkopar West.',
     name: 'Diamond Jewellery',
     indexable: true,
     updated: '2026-11-30',

@@ -51,7 +51,7 @@ const TRAYS: Record<string, Tray[]> = {
     { plate: PLATES.kundanNecklace, tag: 'Kundan, Polki, temple' },
     { plate: PLATES.goldBangles, tag: '22K gold' },
     { plate: PLATES.mangalsutra, tag: 'Mangalsutras' },
-    { plate: PLATES.diamondStuds, tag: 'Diamond & lab-grown' },
+    { plate: PLATES.diamondStuds, tag: 'Diamond & laboratory-grown' },
     { plate: PLATES.polkiChoker, tag: 'Made to order' },
   ],
   'silver:What we have in silver': [

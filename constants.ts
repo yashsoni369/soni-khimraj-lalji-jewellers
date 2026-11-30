@@ -65,7 +65,7 @@ export const SERVICES = [
   {
     key: 'diamond',
     title: 'Diamond Jewellery',
-    text: 'Natural and lab-grown diamond rings, earrings and pendants, each with its certificate.',
+    text: 'Natural and laboratory-grown diamond rings, earrings and pendants, each with its certificate.',
   },
   {
     key: 'silver',
@@ -132,8 +132,8 @@ export const FAQS = [
     a: 'Yes. MMTC-PAMP 24K gold coins in 1 g, 2 g, 5 g and 10 g, MMTC-PAMP silver coins and our own coins. See our Gold & Silver Coins page, or ask today’s price on WhatsApp.',
   },
   {
-    q: 'Do you sell lab-grown diamonds?',
-    a: 'Yes. Natural and lab-grown diamond jewellery, each with its certificate, set in BIS hallmarked gold. Kisna diamond jewellery is also available. See our Diamond Jewellery page.',
+    q: 'Do you sell laboratory-grown diamonds?',
+    a: 'Yes. Natural and laboratory-grown diamond jewellery, each with its certificate, set in BIS hallmarked gold. Kisna diamond jewellery is also available. See our Diamond Jewellery page.',
   },
   {
     q: 'Do you repair jewellery?',

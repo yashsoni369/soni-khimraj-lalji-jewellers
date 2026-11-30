@@ -41,6 +41,8 @@ export interface ServicePageContent {
   offers?: string[];
   /** Gold & Silver Coins only: data for the sizes, the calculator, the gift corner and the comparison */
   coins?: CoinsContent;
+  /** Diamond page only: the comparison, the sample report, carat sizes and the counter cards */
+  diamond?: DiamondContent;
   /** Gold Dream Scheme only: the steps beside the scheme card and the rules panel */
   scheme?: {
     steps: { title: string; text: string }[];
@@ -86,6 +88,38 @@ export interface CoinsContent {
     coin: { tag: string; title: string; hi: string; purity: string; purityPct: number; points: [string, string][] };
     jewellery: { tag: string; title: string; hi: string; purity: string; purityPct: number; points: [string, string][] };
   };
+}
+
+export interface DiamondReportLine {
+  label: string;
+  value: string;
+  text: string;
+  hi: string;
+}
+export interface DiamondCounterCard {
+  title: string;
+  text: string;
+  hi: string;
+  /** a tray or hero photo name in /images/redesign; none = the drawn design sketch */
+  photo?: { name: string; wide?: boolean; focus: string };
+  cta: string;
+  /** the WhatsApp message after the greeting */
+  ask: string;
+}
+export interface DiamondContent {
+  compare: {
+    natural: { title: string; from: string; hi: string };
+    lab: { title: string; from: string; hi: string };
+    same: string[];
+    proofHi: string;
+  };
+  report: DiamondReportLine[];
+  reportNote: string;
+  /** carat → approximate diameter in mm of a round brilliant */
+  carats: [number, number][];
+  caratHi: string;
+  counter: DiamondCounterCard[];
+  counterNote: string;
 }
 
 /** The three non-service pages (our story, collections, gemstones): head and schema data only; their body lives in components/pages. */
@@ -237,7 +271,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
           'Bridal Kundan, Polki and temple jewellery sets',
           'BIS hallmarked 22K (916) gold necklaces, haar, bangles and earrings',
           '22K gold mangalsutras, and diamond mangalsutras in 18K gold',
-          'Diamond and lab-grown diamond pieces for engagement and reception',
+          'Diamond and laboratory-grown diamond pieces for engagement and reception',
           'Custom and made-to-order pieces from your design or photo',
         ],
         links: [{ label: 'Diamond jewellery in Ghatkopar', to: '/diamond-jewellery-ghatkopar' }],
@@ -643,10 +677,10 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
 
   diamond_jewellery: {
     key: 'diamond_jewellery',
-    eyebrow: 'Natural and lab-grown, both certified',
+    eyebrow: 'Natural and laboratory-grown, both certified',
     h1: 'Diamond Jewellery in Ghatkopar West',
     intro:
-      'Diamond rings, earrings, pendants and mangalsutras with natural or lab-grown diamonds, each with its certificate, set in BIS hallmarked gold. Kisna diamond jewellery is also available at our Jivdaya Lane shop.',
+      'Diamond rings, earrings, pendants and mangalsutras with natural or laboratory-grown diamonds, each with its certificate, set in BIS hallmarked gold. Kisna diamond jewellery is also available at our Jivdaya Lane shop.',
     image: {
       src: '/images/redesign/tray-diamond-studs-1200.webp',
       width: 1200,
@@ -661,15 +695,35 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       category: 'diamond',
     },
     secondaryCta: { kind: 'book_visit', label: 'Book a visit', purpose: 'general' },
-    serviceType: 'Diamond and lab-grown diamond jewellery',
+    serviceType: 'Diamond and laboratory-grown diamond jewellery',
     offers: [
       'Diamond rings',
       'Diamond earrings and studs',
       'Diamond mangalsutras and pendants',
-      'Lab-grown diamond jewellery',
+      'Laboratory-grown diamond jewellery',
       'Kisna diamond jewellery',
     ],
     sections: [
+      {
+        heading: 'Natural or laboratory-grown?',
+        paragraphs: [
+          'Both are real diamonds with the same hardness and sparkle. A natural diamond is mined; a laboratory-grown diamond is grown in a laboratory and costs less for the same size. Every diamond piece we sell comes with its certificate, which states which one it is, so you always know what you’re buying. Laboratory-grown diamonds come with an IGI or GIA certificate.',
+        ],
+      },
+      {
+        heading: 'What to check before you buy',
+        bullets: [
+          'The diamond certificate: natural or laboratory-grown, carat, and colour and clarity where graded',
+          'The BIS hallmark and HUID code on the gold',
+          'A clear bill showing the gold, the diamonds and the making charges separately',
+        ],
+      },
+      {
+        heading: 'Diamond size by carat',
+        paragraphs: [
+          'A round diamond of 1 carat is about 6.4 mm across; 0.5 carat is about 5.2 mm and 2 carats about 8.1 mm. Carat is weight (1 carat is 0.2 grams); the size across also depends on the cut.',
+        ],
+      },
       {
         heading: 'What you will find',
         bullets: [
@@ -680,29 +734,47 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
           'Pieces made to order from your design',
         ],
       },
-      {
-        heading: 'Natural or lab-grown?',
-        paragraphs: [
-          'Both are real diamonds with the same hardness and sparkle. A natural diamond is mined; a lab-grown diamond is made in a laboratory and costs less for the same size. Every diamond piece we sell comes with its certificate, which states which one it is, so you always know what you’re buying. Lab-grown diamonds come with an IGI or GIA certificate.',
-        ],
-      },
-      {
-        heading: 'What to check before you buy',
-        bullets: [
-          'The diamond certificate: natural or lab-grown, carat, and colour and clarity where graded',
-          'The BIS hallmark and HUID code on the gold',
-          'A clear bill showing the gold, the diamonds and the making charges separately',
-        ],
-      },
     ],
+    diamond: {
+      compare: {
+        natural: { title: 'Natural diamond', from: 'Formed deep in the earth, then mined', hi: 'प्राकृतिक हीरा: धरती से निकला' },
+        lab: { title: 'Laboratory-grown diamond', from: 'Grown in a laboratory, in a few weeks', hi: 'लैबोरेटरी में बना हीरा' },
+        same: ['Same look', 'Same sparkle', 'Same hardness'],
+        proofHi: 'आँख से फ़र्क नहीं दिखता, सर्टिफ़िकेट बताता है।',
+      },
+      report: [
+        { label: 'Natural or laboratory-grown', value: 'Laboratory-grown diamond', text: 'The most important line. It says “natural diamond” or “laboratory-grown diamond”.', hi: 'सबसे ज़रूरी लाइन: प्राकृतिक या लैबोरेटरी में बना हीरा।' },
+        { label: 'Report number', value: 'SAMPLE 1234567', text: 'Type this number on the laboratory’s website. The same report should come up.', hi: 'रिपोर्ट नंबर लैब की वेबसाइट पर डालकर जाँचें।' },
+        { label: 'Carat weight', value: '0.50 ct', text: 'The stone’s weight. 1 carat is 0.2 grams.', hi: 'वज़न: 1 कैरेट = 0.2 ग्राम।' },
+        { label: 'Colour', value: 'F', text: 'From D, the whitest, towards yellow. D to J look white to most eyes.', hi: 'रंग: D सबसे सफ़ेद।' },
+        { label: 'Clarity', value: 'VS1', text: 'How clean the stone is under a jeweller’s loupe. VS and better look clean to the eye.', hi: 'साफ़ाई: VS या उससे बेहतर आँख से साफ़ दिखता है।' },
+      ],
+      reportNote: 'GIA reports for laboratory-grown diamonds now say “Premium” or “Standard” instead of colour and clarity grades. IGI reports still give the grades.',
+      carats: [
+        [0.25, 4.1],
+        [0.5, 5.2],
+        [1, 6.4],
+        [1.5, 7.4],
+        [2, 8.1],
+      ],
+      caratHi: '1 कैरेट का हीरा लगभग 6.4 मिलीमीटर का होता है।',
+      counter: [
+        { title: 'Rings', text: 'Solitaires, engagement rings and everyday diamond bands.', hi: 'हीरे की अंगूठियाँ', photo: { name: 'hero-diamond', wide: true, focus: '75% 60%' }, cta: 'See ring designs', ask: 'please share your diamond ring designs.' },
+        { title: 'Earrings and studs', text: 'Small studs for every day, bigger drops for weddings.', hi: 'हीरे के टॉप्स और इयररिंग्स', photo: { name: 'tray-diamond-studs', focus: '50% 55%' }, cta: 'See earring designs', ask: 'please share your diamond earring and stud designs.' },
+        { title: 'Pendants', text: 'A single stone or a cluster on a fine gold chain.', hi: 'हीरे के पेंडेंट', photo: { name: 'tray-diamond-studs', focus: '45% 80%' }, cta: 'See pendant designs', ask: 'please share your diamond pendant designs.' },
+        { title: 'Mangalsutras', text: 'Black beads in gold with a diamond pendant.', hi: 'हीरे वाला मंगलसूत्र', photo: { name: 'tray-mangalsutra', focus: '50% 50%' }, cta: 'See mangalsutra designs', ask: 'please share your diamond mangalsutra designs.' },
+        { title: 'Made to order', text: 'Bring a photo or an old piece; we make it with the stone you choose.', hi: 'आपकी डिज़ाइन, आपका हीरा', cta: 'Share your design', ask: 'I would like a diamond piece made to my design.' },
+      ],
+      counterNote: 'Kisna diamond jewellery is also available at our shop.',
+    },
     faqs: [
       {
-        q: 'Do you sell lab-grown diamonds in Ghatkopar?',
+        q: 'Do you sell laboratory-grown diamonds in Ghatkopar?',
         a: 'Yes, with an IGI or GIA certificate, set in BIS hallmarked gold.',
       },
       {
-        q: 'Are lab-grown diamonds real diamonds?',
-        a: 'Yes. They are real diamonds grown in a lab; the certificate states that a stone is lab-grown.',
+        q: 'Are laboratory-grown diamonds real diamonds?',
+        a: 'Yes. They are real diamonds grown in a laboratory; the certificate states that a stone is laboratory-grown.',
       },
       {
         q: 'Do you have Kisna diamond jewellery?',

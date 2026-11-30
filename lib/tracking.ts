@@ -33,6 +33,7 @@ export type CtaLocation =
   | "scheme_calculator"
   | "coin_hero"
   | "coin_calculator"
+  | "diamond_counter"
   // Velvet Counter redesign (2026-11)
   | "hero"
   | "counter_rail"
