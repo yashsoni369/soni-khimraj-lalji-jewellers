@@ -1,6 +1,7 @@
 // Copy for the service pages. Keep to confirmed facts about the shop
 // (see memory/client-nap-and-access.md); anything unconfirmed is marked TODO(owner).
 import type { PageType } from '@/lib/routes';
+import type { CoinMetal } from '@/lib/coinPrice';
 import type { CollectionCategory, LeadIntent, VisitPurpose } from '@/lib/tracking';
 
 export interface PageSection {
@@ -38,6 +39,8 @@ export interface ServicePageContent {
   serviceType?: string;
   /** Items listed in the Service schema's OfferCatalog (no prices) */
   offers?: string[];
+  /** Gold & Silver Coins only: data for the sizes, the calculator, the gift corner and the comparison */
+  coins?: CoinsContent;
   /** Gold Dream Scheme only: the steps beside the scheme card and the rules panel */
   scheme?: {
     steps: { title: string; text: string }[];
@@ -53,6 +56,35 @@ export interface ServicePageContent {
     silverNote: string;
     /** Marathi heading for the rate line (searchers type "आज सोन्याचा दर घाटकोपर") */
     marathiHeading: string;
+  };
+}
+
+export type { CoinMetal };
+export interface CoinOccasion {
+  id: 'dhanteras' | 'akshaya' | 'diwali' | 'wedding' | 'baby' | 'home';
+  name: string;
+  hi: string;
+  big: string;
+  text: string;
+  textHi: string;
+  /** coins drawn in the panel */
+  coins: [CoinMetal, number][];
+  /** what "Price this" fills into the calculator */
+  metal: CoinMetal;
+  weight: number;
+  /** panel colours: two ground tones, accent, light accent, ink on the accent button */
+  colours: [string, string, string, string, string];
+}
+export interface CoinsContent {
+  heroHi: string;
+  weights: Record<CoinMetal, number[]>;
+  limits: Record<CoinMetal, [number, number]>;
+  /** approximate MMTC-PAMP gold coin diameters in mm (designs vary) */
+  sizeMm: Record<number, number>;
+  occasions: CoinOccasion[];
+  compare: {
+    coin: { tag: string; title: string; hi: string; purity: string; purityPct: number; points: [string, string][] };
+    jewellery: { tag: string; title: string; hi: string; purity: string; purityPct: number; points: [string, string][] };
   };
 }
 
@@ -542,7 +574,52 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         ],
         links: [{ label: 'Gold rate today in Ghatkopar', to: '/gold-rate-today-ghatkopar' }],
       },
+      { heading: 'Coins for gifts and festivals', paragraphs: ['Common choices among families who shop with us.'] },
     ],
+    coins: {
+      heroHi: 'सोने और चांदी के सिक्के, आज के रेट पर।',
+      weights: { gold: [1, 2, 5, 10], silver: [10, 20, 50, 100] },
+      limits: { gold: [0.5, 100], silver: [1, 1000] },
+      sizeMm: { 1: 14, 2: 16, 5: 20, 10: 25 },
+      occasions: [
+        { id: 'dhanteras', name: 'Dhanteras', hi: 'धनतेरस', big: '1 g – 2 g gold', coins: [['gold', 1], ['gold', 2]], metal: 'gold', weight: 1,
+          text: 'A small gold coin is the traditional buy; many families add a silver coin for the puja.', textHi: 'छोटा सोने का सिक्का, पूजा के लिए चांदी का सिक्का।',
+          colours: ['#3a2606', '#0d0a04', '#f2c14e', '#fff1c2', '#1b1204'] },
+        { id: 'akshaya', name: 'Akshaya Tritiya', hi: 'अक्षय तृतीया', big: '2 g – 5 g gold', coins: [['gold', 2], ['gold', 5]], metal: 'gold', weight: 2,
+          text: 'Gold for a good start to the year: a 2 g or 5 g coin.', textHi: 'शुभ शुरुआत के लिए 2 या 5 ग्राम सोने का सिक्का।',
+          colours: ['#4a2400', '#120800', '#ff9a2e', '#ffe0b0', '#1f0e00'] },
+        { id: 'diwali', name: 'Diwali', hi: 'दिवाली', big: 'Silver coins', coins: [['silver', 10], ['silver', 10], ['gold', 1]], metal: 'silver', weight: 10,
+          text: 'Silver coins for many guests; a gold coin for close family.', textHi: 'कई मेहमानों के लिए चांदी के सिक्के, अपनों के लिए सोने का।',
+          colours: ['#3b0f2c', '#100510', '#ff9f2e', '#ffd9a8', '#1e0a14'] },
+        { id: 'wedding', name: 'Wedding', hi: 'शादी', big: '5 g – 10 g gold', coins: [['gold', 5], ['gold', 10]], metal: 'gold', weight: 5,
+          text: 'A 5 g or 10 g gold coin as a shagun gift, or silver coins as return gifts.', textHi: 'शगुन में 5 या 10 ग्राम सोने का सिक्का।',
+          colours: ['#4a0b0b', '#140303', '#ffb000', '#ffe3a3', '#200606'] },
+        { id: 'baby', name: 'New baby', hi: 'बच्चे का जन्म', big: '1 g gold or silver', coins: [['gold', 1], ['silver', 10]], metal: 'gold', weight: 1,
+          text: 'A 1 g gold coin or a silver coin to welcome the baby.', textHi: 'नन्हे मेहमान के लिए 1 ग्राम सोने का या चांदी का सिक्का।',
+          colours: ['#16343a', '#081416', '#ffc4ad', '#ffe7dc', '#2a1810'] },
+        { id: 'home', name: 'New home', hi: 'गृह प्रवेश', big: 'Silver coin', coins: [['silver', 20], ['gold', 1]], metal: 'silver', weight: 20,
+          text: 'A silver coin for the griha pravesh puja, or a small gold coin.', textHi: 'गृह प्रवेश पूजा के लिए चांदी का सिक्का।',
+          colours: ['#13361b', '#061208', '#9fd36b', '#e3f5cf', '#0d1f08'] },
+      ],
+      compare: {
+        coin: {
+          tag: 'To save and to gift', title: 'Gold coin', hi: 'बचत और तोहफ़े के लिए', purity: '24K purity', purityPct: 99.99,
+          points: [
+            ['Only a small minting charge', 'You pay mostly for the gold itself'],
+            ['Sealed card, 1 g to 10 g', 'MMTC-PAMP and our own coins'],
+            ['Best for savings and gifts', 'Dhanteras, weddings, a new baby'],
+          ],
+        },
+        jewellery: {
+          tag: 'To wear and to pass on', title: 'Gold jewellery', hi: 'पहनने और संजोने के लिए', purity: '22K (916) purity', purityPct: 91.6,
+          points: [
+            ['Making charges for the design', 'The craft of the karigar is part of the price'],
+            ['BIS hallmark with HUID', 'Check it yourself on the BIS Care app'],
+            ['Best for wearing and weddings', 'Bangles, chains, necklaces, mangalsutras'],
+          ],
+        },
+      },
+    },
     faqs: [
       {
         q: 'Do you sell MMTC-PAMP coins in Ghatkopar?',

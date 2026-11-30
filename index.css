@@ -427,6 +427,161 @@
   .sch-table th:first-child, .sch-table td:first-child { text-align: left; }
   @media (prefers-reduced-motion: reduce) { .sch-steps li { opacity: 1; transition: none; } }
 
+  /* ---------- Gold & Silver Coins (components/coins) ---------- */
+  /* hero price box */
+  .coin-today { margin-top: 22px; max-width: 560px; border: 1px solid rgba(186, 153, 92, 0.4); border-radius: 16px; background: rgba(11, 15, 13, 0.8); backdrop-filter: blur(6px); padding: 16px 18px; }
+  .coin-today-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 10px; font-size: 0.9rem; color: #8d9690; }
+  .coin-today-top b { color: #d9bd84; font-weight: 600; font-size: 1rem; }
+  .coin-prices { margin-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .coin-prices a { display: block; min-height: 44px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 10px 6px; text-align: center; color: #f7f7f5; transition: border-color 0.2s, background-color 0.2s; }
+  .coin-prices a:hover { border-color: #d9bd84; background: rgba(186, 153, 92, 0.1); }
+  .coin-prices span { display: block; font-size: 0.85rem; color: #8d9690; }
+  .coin-prices b { display: block; margin-top: 2px; font-family: 'Inria Serif', Georgia, serif; font-size: clamp(1rem, 1.5vw, 1.2rem); white-space: nowrap; }
+  .coin-today-wait { margin-top: 10px; color: #c3c9c5; }
+  .coin-today-note { margin-top: 8px; font-size: 0.85rem; color: #8d9690; }
+  .coin-today-note a { color: #d9bd84; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 560px) { .coin-prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* sizes on a ruler */
+  .coin-tray { margin-top: 28px; border-radius: 18px; background: #0f2a21; box-shadow: inset 0 8px 30px rgba(0, 0, 0, 0.5), 0 20px 40px rgba(0, 0, 0, 0.35); padding: clamp(22px, 4vw, 48px) clamp(14px, 3vw, 40px); --mm: clamp(3.4px, 0.38vw, 5.2px); }
+  .coin-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: clamp(16px, 4vw, 56px); }
+  .coin-pick { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px; border-radius: 14px; color: #f7f7f5; }
+  .coin-pick:focus-visible { outline: 3px solid #d9bd84; outline-offset: 4px; }
+  .coin-face { display: block; width: calc(var(--mm) * var(--d)); height: calc(var(--mm) * var(--d)); }
+  .coin-pick[aria-pressed='true'] .coin-face { filter: drop-shadow(0 0 14px rgba(243, 211, 138, 0.65)); }
+  .coin-ruler { display: block; width: calc(var(--mm) * var(--d)); height: 12px; overflow: visible; }
+  .coin-ruler line { stroke: #d9bd84; stroke-width: 0.12; vector-effect: non-scaling-stroke; }
+  .coin-lbl { font-weight: 600; font-size: 1.1rem; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(186, 153, 92, 0.5); white-space: nowrap; text-align: center; }
+  .coin-lbl small { display: block; font-weight: 400; font-size: 0.8rem; color: #8d9690; }
+  .coin-pick[aria-pressed='true'] .coin-lbl { background: #ba995c; color: #16130b; }
+  .coin-pick[aria-pressed='true'] .coin-lbl small { color: #3a2e17; }
+  .coin-cap { margin-top: 22px; text-align: center; color: #8d9690; font-size: 0.95rem; }
+  .coin-keep { margin-top: 26px; display: grid; gap: 14px; }
+  @media (min-width: 900px) { .coin-keep { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .coin-keep li { border: 1px solid rgba(186, 153, 92, 0.25); border-radius: 14px; padding: 18px; background: #0c1a14; color: #f7f7f5; font-size: 1.05rem; line-height: 1.5; }
+
+  /* calculator + price slip */
+  .coin-calc { margin-top: 28px; display: grid; gap: clamp(22px, 4vw, 56px); background: #181c1a; border: 1px solid rgba(186, 153, 92, 0.25); border-radius: 18px; padding: clamp(20px, 3vw, 44px); }
+  @media (min-width: 900px) { .coin-calc { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .coin-col { display: flex; flex-direction: column; min-width: 0; }
+  .coin-group { margin-bottom: 22px; }
+  .coin-group:last-child { margin-bottom: 0; }
+  .coin-stepno { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 1.2rem; font-weight: 500; color: #f7f7f5; }
+  .coin-stepno i { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #ba995c; color: #16130b; font-style: normal; font-weight: 700; font-size: 0.95rem; }
+  .coin-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .coin-opt, .coin-chip { min-height: 60px; border-radius: 14px; border: 1.5px solid rgba(186, 153, 92, 0.5); color: #f7f7f5; font-weight: 600; font-size: 1.25rem; }
+  .coin-opt small { display: block; font-weight: 400; font-size: 0.85rem; color: #8d9690; }
+  .coin-opt[aria-pressed='true'], .coin-chip[aria-pressed='true'] { background: #ba995c; color: #16130b; border-color: #ba995c; }
+  .coin-opt[aria-pressed='true'] small { color: #3a2e17; }
+  .coin-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 520px) { .coin-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .coin-opt:focus-visible, .coin-chip:focus-visible, .coin-step:focus-visible, .coin-field input:focus-visible, .coin-occ-card:focus-visible, .coin-panel-btn:focus-visible { outline: 3px solid #d9bd84; outline-offset: 2px; }
+  .coin-other { display: block; margin-top: 12px; font-size: 1.02rem; color: #c3c9c5; }
+  .coin-field { display: flex; align-items: center; gap: 6px; margin-top: 8px; border: 1.5px solid rgba(186, 153, 92, 0.5); border-radius: 14px; padding: 0 14px; background: #0c0f0e; }
+  .coin-field input { width: 100%; min-width: 0; background: transparent; border: 0; outline: 0; color: #f7f7f5; font-weight: 600; font-size: 1.6rem; padding: 10px 0; text-align: center; font-variant-numeric: tabular-nums; }
+  .coin-field span { color: #8d9690; font-size: 1.05rem; }
+  .coin-limits { margin-top: 6px; font-size: 0.95rem; color: #8d9690; }
+  .coin-note { min-height: 1.4em; margin-top: 4px; font-size: 1rem; color: #c3c9c5; }
+  .coin-note.is-warn { color: #f0c27a; }
+  .coin-stepper { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 10px; }
+  .coin-step { min-height: 60px; border-radius: 14px; border: 1.5px solid rgba(186, 153, 92, 0.5); background: #0c0f0e; color: #d9bd84; font-size: 1.9rem; line-height: 1; }
+  .coin-step:disabled { opacity: 0.35; cursor: not-allowed; }
+  .coin-qty { display: grid; place-items: center; border: 1.5px solid rgba(186, 153, 92, 0.5); border-radius: 14px; background: #0c0f0e; font-weight: 600; font-size: 1.6rem; color: #f7f7f5; }
+  .coin-slip { flex: 1; display: flex; flex-direction: column; border-radius: 14px; background: #f3ead8; color: #3a2e17; padding: clamp(16px, 2.4vw, 26px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); transition: opacity 0.25s; }
+  .coin-slip-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: 'Inria Serif', Georgia, serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b5225; }
+  .coin-slip-h small { font-family: Karla, sans-serif; font-weight: 400; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: #8a7347; }
+  .coin-ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 1.08rem; border-bottom: 1px dashed rgba(169, 139, 82, 0.6); }
+  .coin-ln b { font-family: 'Inria Serif', Georgia, serif; font-size: clamp(1.25rem, 2vw, 1.6rem); white-space: nowrap; color: #2a1f0c; }
+  .coin-ln.is-total { border-bottom: 0; border-top: 2px solid #6b5225; margin-top: 4px; }
+  .coin-ln.is-total b { font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: #7a4f06; }
+  .coin-ln.is-plus { color: #7a4f06; font-weight: 600; border-bottom: 0; }
+  .coin-slip-hi { margin-top: 10px; font-size: 1.05rem; color: #6b5225; }
+  .coin-slip-wait { margin-top: 14px; font-size: 1.1rem; color: #6b5225; }
+  .coin-slip-small { margin-top: auto; padding-top: 12px; font-size: 0.88rem; color: #8a7347; }
+  .coin-join { display: flex; justify-content: center; width: 100%; min-height: 58px; margin-top: 18px; font-size: 1.05rem; }
+
+  /* gifts: the corner dresses up for each occasion */
+  .coin-gift { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(56px, 7vw, 104px); background: radial-gradient(120% 90% at 70% 20%, var(--g1) 0, var(--g2) 70%); transition: background-color 0.6s; }
+  .coin-gift-h2 { color: var(--acc); }
+  .coin-gift-display { color: var(--acc2); }
+  .coin-deco { position: absolute; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+  .coin-deco.is-top { left: 0; right: 0; top: 0; height: 70px; width: 100%; }
+  .coin-deco.is-bottom { left: 0; right: 0; bottom: 0; height: 120px; width: 100%; }
+  .coin-deco.is-full { inset: 0; width: 100%; height: 100%; }
+  .coin-gift[data-occ='diwali'] .coin-deco[data-for='diwali'],
+  .coin-gift[data-occ='dhanteras'] .coin-deco[data-for='dhanteras'],
+  .coin-gift[data-occ='akshaya'] .coin-deco[data-for='akshaya'],
+  .coin-gift[data-occ='wedding'] .coin-deco[data-for='wedding'],
+  .coin-gift[data-occ='baby'] .coin-deco[data-for='baby'],
+  .coin-gift[data-occ='home'] .coin-deco[data-for='home'] { opacity: 1; }
+  .coin-occ { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 640px) { .coin-occ { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .coin-occ { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .coin-occ-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px 16px; border-radius: 18px; border: 1.5px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: #f7f7f5; font-weight: 600; font-size: 1rem; text-align: center; transition: transform 0.25s, border-color 0.3s, background-color 0.3s, box-shadow 0.3s; }
+  .coin-occ-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.35); }
+  .coin-occ-card svg { width: 52px; height: 52px; }
+  .coin-occ-hi { font-weight: 400; font-size: 0.95rem; color: #8d9690; }
+  .coin-occ-card[aria-pressed='true'] { transform: translateY(-4px); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, transparent); box-shadow: 0 12px 30px color-mix(in srgb, var(--acc) 30%, transparent); }
+  .coin-occ-card[aria-pressed='true'] .coin-occ-hi { color: var(--acc2); }
+  .coin-panel { margin-top: 22px; display: grid; gap: clamp(16px, 3vw, 32px); align-items: center; border-radius: 22px; padding: clamp(18px, 3vw, 32px); background: color-mix(in srgb, var(--g1) 70%, #000 30%); border: 1.5px solid color-mix(in srgb, var(--acc) 45%, transparent); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+  @media (min-width: 900px) { .coin-panel { grid-template-columns: auto minmax(0, 1fr) auto; } }
+  .coin-stack { display: flex; align-items: flex-end; }
+  .coin-stack svg { margin-left: -14px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+  .coin-stack svg:first-child { margin-left: 0; }
+  .coin-panel-big { font-family: 'Inria Serif', Georgia, serif; font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.1; color: var(--acc); }
+  .coin-panel-txt { margin-top: 8px; color: #f1ece2; line-height: 1.55; font-size: 1.08rem; }
+  .coin-panel-hi { margin-top: 6px; color: var(--acc2); font-size: 1.05rem; }
+  .coin-panel-btn { justify-self: start; min-height: 56px; padding: 0 24px; border-radius: 999px; background: var(--acc); color: var(--ink2); font-weight: 600; font-size: 1.05rem; white-space: nowrap; box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 35%, transparent); }
+  .coin-panel-btn:hover { filter: brightness(1.08); }
+  .coin-gift-cap { margin-top: 16px; color: rgba(255, 255, 255, 0.62); font-size: 0.95rem; }
+  @keyframes coin-flicker { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(1.15) translateY(-1px); opacity: 0.85; } }
+  @keyframes coin-twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+  @keyframes coin-fall { from { transform: translateY(-60px); } to { transform: translateY(680px); } }
+  @keyframes coin-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .coin-flame { transform-origin: 50% 100%; transform-box: fill-box; animation: coin-flicker 1.4s ease-in-out infinite; }
+  .coin-spark { animation: coin-twinkle 2.4s ease-in-out infinite; }
+  .coin-fall { animation: coin-fall 7s linear infinite; }
+  .coin-sway { transform-origin: 50% 0; transform-box: fill-box; animation: coin-sway 4s ease-in-out infinite; }
+
+  /* coin vs jewellery: full-width split */
+  .coin-split { position: relative; display: flex; flex-direction: column; }
+  @media (min-width: 900px) { .coin-split { flex-direction: row; min-height: min(86svh, 780px); } }
+  .coin-half { position: relative; isolation: isolate; flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; min-height: 78svh; padding: clamp(24px, 4vw, 64px); padding-bottom: clamp(28px, 4.5vw, 72px); }
+  @media (min-width: 900px) { .coin-half { min-height: 0; } }
+  .coin-half img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s; }
+  .coin-half::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(7, 9, 8, 0.56) 0, rgba(7, 9, 8, 0.93) 38%, rgba(7, 9, 8, 0.33) 70%, rgba(7, 9, 8, 0.12) 100%); }
+  .coin-half.is-coin img { object-position: 70% 50%; }
+  .coin-half.is-jew { background: #120806; }
+  .coin-half.is-jew img { height: 72%; object-position: 50% 38%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .coin-half.is-jew::before { background: linear-gradient(0deg, rgba(12, 5, 3, 0.94) 0, rgba(18, 8, 6, 0.9) 38%, rgba(18, 8, 6, 0.31) 72%, rgba(18, 8, 6, 0.06) 100%); }
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+    .coin-half:hover img { transform: scale(1.09); }
+    .coin-split:hover .coin-half:not(:hover) img { filter: saturate(0.6) brightness(0.7); }
+  }
+  .coin-half-tag { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: #d9bd84; }
+  .coin-half-title { margin-top: 10px; font-family: 'Inria Serif', Georgia, serif; font-weight: 700; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -0.025em; color: #f7f7f5; }
+  .coin-half-hi { margin-top: 6px; font-size: 1.25rem; color: #e9d7a8; }
+  .coin-purity { margin-top: 22px; max-width: 440px; }
+  .coin-bar { position: relative; height: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .coin-bar span { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #9a6b12, #e3b54a 60%, #fff1c2); }
+  .coin-purity p { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 0.95rem; color: #c3c9c5; }
+  .coin-purity b { font-family: 'Inria Serif', Georgia, serif; font-size: 1.8rem; color: #f7f7f5; }
+  .coin-points { margin-top: 20px; display: grid; gap: 10px; max-width: 460px; }
+  .coin-points li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 1.08rem; line-height: 1.45; color: #f1ece2; }
+  .coin-points svg { width: 28px; height: 28px; }
+  .coin-points small { display: block; color: #8d9690; font-size: 0.92rem; }
+  .coin-half-go { margin-top: 26px; align-self: flex-start; }
+  .coin-btn-gold { background: linear-gradient(180deg, #f0d38a, #c9a04a); color: #1b1204; box-shadow: 0 10px 24px rgba(201, 160, 74, 0.27); }
+  .coin-vs { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff1c2, #d9bd84 45%, #8a6a2a); color: #1b1204; font-family: 'Inria Serif', Georgia, serif; font-weight: 700; font-size: 1.3rem; box-shadow: 0 0 0 6px #0c0f0e, 0 0 0 7px rgba(217, 189, 132, 0.4), 0 14px 30px rgba(0, 0, 0, 0.55); pointer-events: none; }
+  @media (min-width: 900px) {
+    .coin-vs { width: 92px; height: 92px; font-size: 1.7rem; }
+    .coin-split::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; z-index: 2; width: 1px; background: linear-gradient(rgba(217, 189, 132, 0), rgba(217, 189, 132, 0.67), rgba(217, 189, 132, 0)); pointer-events: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .coin-flame, .coin-spark, .coin-fall, .coin-sway { animation: none; }
+    .coin-occ-card, .coin-half img, .coin-gift, .coin-deco { transition: none; }
+  }
+
 }
 
 @layer utilities {

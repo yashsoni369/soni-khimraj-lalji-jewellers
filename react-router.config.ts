@@ -2,8 +2,8 @@ import type { Config } from '@react-router/dev/config';
 import { vercelPreset } from '@vercel/react-router/vite';
 
 // Hybrid rendering:
-//  - `/` and `/gold-rate-today-ghatkopar` are server-rendered on request (they show the
-//    live IBJA rate in the HTML) and cached by the CDN via each route's `headers`.
+//  - `/`, `/gold-rate-today-ghatkopar` and `/gold-silver-coins-ghatkopar` are server-rendered on request (they show the
+//    live market rate in the HTML) and cached by the CDN via each route's `headers`.
 //  - Every other page is pre-rendered to static HTML at build time.
 // `presets: [vercelPreset()]` only tells the build how to package for Vercel; all
 // behaviour (loaders, headers, caching) lives in our route code.
@@ -17,7 +17,6 @@ export default {
     '/our-story',
     '/collections',
     '/gemstones',
-    '/gold-silver-coins-ghatkopar',
     '/diamond-jewellery-ghatkopar',
     '/jewellery-repair-ghatkopar',
   ],

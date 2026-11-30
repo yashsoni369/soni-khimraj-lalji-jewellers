@@ -264,10 +264,22 @@ const BodySection = ({ sec: raw, contentKey, index }: { sec: PageSection; conten
 
 /**
  * `afterHero`: page-specific block between the hero and the body (the gold-rate tables).
+ * `heroExtra`: block in the hero under the intro (the coins page's price box).
  * `body`: replaces the default body sections (the Gold Dream Scheme's card and calculator);
  * the hero, FAQ, closing call-to-action, related links and visit block stay the same.
  */
-export const ServicePage = ({ content, afterHero, body }: { content: ServicePageContent; afterHero?: ReactNode; body?: ReactNode }) => {
+export const ServicePage = ({
+  content,
+  afterHero,
+  body,
+  heroExtra,
+}: {
+  content: ServicePageContent;
+  afterHero?: ReactNode;
+  body?: ReactNode;
+  /** extra block in the hero, under the intro (the coins page's price box) */
+  heroExtra?: ReactNode;
+}) => {
   const route = routeByKey(content.key);
   const isGoldRate = content.key === 'gold_rate';
   const heroImg = PAGE_HEROES[content.key];
@@ -349,6 +361,7 @@ export const ServicePage = ({ content, afterHero, body }: { content: ServicePage
                 </p>
               )}
               <p className="mt-6 font-light leading-relaxed text-glass-soft text-[clamp(1.05rem,1.3vw,1.25rem)]">{content.intro}</p>
+              {heroExtra}
               {!isGoldRate && (
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Cta cta={content.primaryCta} location="page_hero" primary />

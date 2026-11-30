@@ -31,6 +31,8 @@ export type CtaLocation =
   | "page_cta"
   | "page_faq"
   | "scheme_calculator"
+  | "coin_hero"
+  | "coin_calculator"
   // Velvet Counter redesign (2026-11)
   | "hero"
   | "counter_rail"
