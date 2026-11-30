@@ -1,11 +1,13 @@
-// Private scheduled check (Vercel Schedules, `schedule/v1beta` trigger: no public URL, only the
-// scheduler can call it). Runs after each rate update on weekdays (vercel.json `schedules`):
+// Scheduled rate check, served at POST /api/rate-check (app/routes/api.rate-check.ts) and called by
+// Vercel Schedules (vercel.json `schedules`, path target) after each rate update on weekdays.
+// Only requests with `Authorization: Bearer <CRON_SECRET>` get past the first line; everyone
+// else gets 401. `.server` keeps it out of the browser bundle. Each run:
 //   1. reads the rate source directly
 //   2. reads the live site like a visitor (rate API + gold rate page HTML)
 //   3. logs one `[rate-check]` line; a problem fails the run, so it shows in Schedules history
 //   4. when today's rate is live and correct, pings IndexNow (production only)
 // It only checks and reports; the site keeps reading rates on its own when someone visits.
-// `.js` extensions: runs as native ESM.
+import { timingSafeEqual } from 'node:crypto';
 import { handleSchedule } from '@vercel/schedules';
 import { formatInr, rateKey, todayInIndia, type GoldRate } from '../lib/goldRate.js';
 import { fetchIbjaPage, type RateDay } from '../lib/goldRateSource.js';
@@ -123,7 +125,30 @@ export async function runCheck(name: string, scheduledAt: Date, deps: Deps = {})
   return { ...outcome, pinged };
 }
 
-export const POST = handleSchedule(async (metadata) => {
+const runScheduled = handleSchedule(async (metadata) => {
   const outcome = await runCheck(metadata.name, metadata.scheduledAt);
   if (PROBLEMS.includes(outcome.result)) throw new Error(`rate check ${outcome.result}: ${outcome.detail}`);
 });
+
+const HEADERS = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+const reply = (status: number, text: string) => new Response(text, { status, headers: HEADERS });
+
+/** Constant-time compare, so the secret can't be guessed from response timing. */
+function sameSecret(given: string, secret: string): boolean {
+  const a = Buffer.from(given);
+  const b = Buffer.from(`Bearer ${secret}`);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/** Route handler. Fails closed: with no CRON_SECRET configured, nothing can run. */
+export async function handleRateCheck(request: Request, secret = process.env.CRON_SECRET): Promise<Response> {
+  if (!secret || !sameSecret(request.headers.get('authorization') ?? '', secret)) return reply(401, 'Unauthorized');
+  if (request.method !== 'POST') return reply(405, 'Method Not Allowed');
+  try {
+    // A problem throws inside, so the run is recorded as failed (500) in Schedules history.
+    const res = await runScheduled(request);
+    return reply(res.status, res.status === 200 ? 'ok' : 'not a schedule run');
+  } catch {
+    return reply(500, 'check failed');
+  }
+}
