@@ -921,6 +921,81 @@
   .st-then-now .is-then img { aspect-ratio: 585 / 395; filter: sepia(0.3) saturate(0.85); }
   .st-then-now figcaption { margin-top: 10px; color: #c3c9c5; line-height: 1.45; }
   .st-then-now figcaption b { display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 999px; background: #ba995c; color: #16130b; font-size: 0.82rem; }
+
+  /* ---- Gemstones page (gem-*): the name finder hero and the navratna picker ---- */
+  .gem-hero { background: linear-gradient(180deg, #0b0f0d, #101714 60%, #0c0f0e); padding-block: clamp(32px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+  .gem-hgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .gem-big { font-size: clamp(2.4rem, 5.2vw, 4.4rem); margin-top: 10px; color: #f7f7f5; }
+  .gem-big span { display: block; color: #d9bd84; }
+  .gem-lede { margin: 14px 0 0; max-width: 52ch; color: #c3c9c5; font-weight: 300; line-height: 1.65; font-size: clamp(1.02rem, 1.2vw, 1.12rem); }
+  .gem-field { margin-top: 26px; display: flex; align-items: center; max-width: 440px; border-bottom: 2px solid rgba(217, 189, 132, 0.53); transition: border-color 0.3s; }
+  .gem-field:focus-within { border-color: #d9bd84; }
+  .gem-field input { flex: 1; min-width: 0; min-height: 64px; padding: 0 4px; border: 0; background: transparent; color: #f7f7f5; font: 700 clamp(1.7rem, 3vw, 2.2rem) 'Inria Serif', Georgia, serif; outline: 0; }
+  .gem-field input::placeholder { color: #7d8a84; font-weight: 400; }
+  .gem-field input:focus-visible { box-shadow: none; }
+  .gem-quick { display: none; }
+  .gem-clear { min-width: 48px; min-height: 48px; border: 0; background: none; color: #8d9690; font-size: 1.5rem; cursor: pointer; }
+  .gem-result { margin-top: 20px; min-height: 170px; }
+  .gem-empty { color: #9aaba2; font-size: 1.02rem; line-height: 1.6; max-width: 44ch; margin: 0; }
+  .gem-rk { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: #d9bd84; font-weight: 600; margin: 0; }
+  .gem-rh { margin: 6px 0 0; font: 700 clamp(1.6rem, 2.8vw, 2.2rem)/1.15 'Inria Serif', Georgia, serif; color: #f7f7f5; }
+  .gem-rh [lang='hi'] { font-weight: 400; color: #e9d6a8; font-size: 0.8em; }
+  .gem-rp { margin: 6px 0 0; color: #c3c9c5; line-height: 1.6; max-width: 48ch; }
+  .gem-caution { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid #c8453b; background: #2a1712; color: #ffd9cc; font-size: 1rem; line-height: 1.5; max-width: 48ch; border-radius: 0 10px 10px 0; }
+  .gem-alt { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #8d9690; font-size: 0.95rem; }
+  .gem-chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(217, 189, 132, 0.5); background: transparent; color: #f7f7f5; cursor: pointer; font-weight: 600; }
+  .gem-chip[aria-pressed='true'] { background: #ba995c; border-color: #ba995c; color: #16130b; }
+  .gem-pick { margin-top: 12px; }
+  .gem-pick summary { cursor: pointer; color: #d9bd84; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  .gem-rashis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; max-width: 460px; }
+  .gem-rashis .gem-chip { padding: 0 6px; font-size: 0.92rem; }
+
+  .gem-box { position: relative; width: 100%; max-width: 600px; justify-self: center; aspect-ratio: 1; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8); }
+  .gem-box img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gem-cell { position: absolute; transition: background 0.5s, box-shadow 0.5s; }
+  .gem-box.has .gem-cell { background: rgba(6, 14, 11, 0.74); }
+  .gem-box.has .gem-cell.on { background: transparent; box-shadow: inset 0 0 0 2px #d9bd84; }
+  .gem-tag { position: absolute; transform: translate(-50%, 0) rotate(-3deg); transform-origin: center; padding: 6px 12px 7px 22px; background: #f6efdf; color: #1d3d7a; font: 700 clamp(0.85rem, 1.4vw, 1.05rem) Kalam, cursive; border-radius: 4px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6); white-space: nowrap; pointer-events: none; animation: gem-tag-in 0.4s 0.2s both; }
+  /* side columns: pin the tag to the outer edge so it never leaves the photo */
+  .gem-tag.c0 { transform: rotate(-3deg); }
+  .gem-tag.c2 { transform: translate(-100%, 0) rotate(-3deg); }
+  .gem-tag::before { content: ''; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #0c0f0e; box-shadow: inset 0 0 0 1px #b9a06a; }
+  .gem-tag-hi { font-weight: 400; color: #7a5d24; padding-left: 6px; }
+  @keyframes gem-tag-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .gem-ngrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; margin-top: 28px; }
+  .gem-stones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+  /* the chosen stone lifts and lights up; the other eight step back */
+  .gem-stone { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 14px; cursor: pointer; background-repeat: no-repeat; box-shadow: inset 0 0 0 1px rgba(186, 153, 92, 0.25); filter: brightness(0.5) saturate(0.7); transition: box-shadow 0.3s, transform 0.3s, filter 0.3s; }
+  .gem-stone:hover { filter: brightness(0.85) saturate(0.9); }
+  .gem-stone[aria-pressed='true'] { filter: brightness(1.15) saturate(1.1); transform: translateY(-4px) scale(1.06); z-index: 1; box-shadow: inset 0 0 0 2px #d9bd84, 0 0 0 4px rgba(217, 189, 132, 0.28), 0 0 28px 6px rgba(217, 189, 132, 0.35), 0 18px 30px rgba(0, 0, 0, 0.7); }
+  .gem-stone small { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #e7ece9; background: rgba(0, 0, 0, 0.45); white-space: nowrap; transition: background 0.3s, color 0.3s; }
+  .gem-stone[aria-pressed='true'] small { background: #d9bd84; color: #16130b; }
+  .gem-sinfo { border-radius: 20px; background: #0c0f0e; border: 1px solid rgba(186, 153, 92, 0.25); padding: clamp(20px, 3vw, 30px); }
+  .gem-sname { margin: 0; font: 700 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 'Inria Serif', Georgia, serif; color: #f7f7f5; }
+  .gem-sinfo-hi { display: block; font-size: 0.7em; color: #e9d6a8; font-weight: 400; margin-top: 4px; }
+  .gem-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+  .gem-facts div { padding: 12px 14px; border-radius: 14px; background: #131917; border: 1px solid rgba(255, 255, 255, 0.06); }
+  .gem-facts dt { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8d9690; }
+  .gem-facts dd { margin: 4px 0 0; font-weight: 600; color: #f7f7f5; }
+  .gem-fine { margin: 12px 0 0; color: #8d9690; font-size: 0.9rem; line-height: 1.5; }
+
+  @media (max-width: 719px) {
+    .gem-hgrid, .gem-ngrid { grid-template-columns: minmax(0, 1fr); }
+    .gem-text { display: contents; }
+    .gem-head { order: 1; }
+    .gem-input { order: 2; }
+    .gem-box { order: 3; margin-top: 4px; }
+    .gem-result { order: 4; min-height: 0; }
+    .gem-quick { display: block; margin: 12px 0 0; font: 700 1.15rem 'Inria Serif', Georgia, serif; color: #d9bd84; }
+    .gem-quick span { color: #8d9690; font-family: Karla, sans-serif; }
+    .gem-stones { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gem-cell, .gem-stone, .gem-field, .gem-stone small { transition: none; }
+    .gem-tag { animation: none; }
+    .gem-stone[aria-pressed='true'] { transform: none; }
+  }
   @media (min-width: 600px) {
     .st-then-now { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     .st-then-now .is-then { max-width: none; }

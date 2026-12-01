@@ -47,7 +47,7 @@ export const createPhotosMessage = (item: string) =>
 
 export const createGemstoneMessage = (stone: string, sign?: string) =>
   sign
-    ? `${GREETING}, I am ${sign} rashi. Could you advise me about a ${stone} and show me what you have?`
+    ? `${GREETING}, I am ${sign} rashi. Could you advise me about ${/^[aeiou]/i.test(stone) ? 'an' : 'a'} ${stone} and show me what you have?`
     : `${GREETING}, I would like to know about ${stone}. Could you advise me on WhatsApp?`;
 
 export const createOldGoldValuationMessage = () =>
