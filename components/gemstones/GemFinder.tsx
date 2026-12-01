@@ -82,6 +82,12 @@ export const GemFinder = ({ id, h1 }: { id: string; h1: string }) => {
                   </button>
                 )}
               </div>
+              {/* phones: the full result sits below the photo, so name the stone right under the input */}
+              {rashi && stone && (
+                <p className="gem-quick" aria-hidden="true">
+                  {rashi.rashi} · {stone.name} <span>↓</span>
+                </p>
+              )}
             </div>
             <div className="gem-result" id="gem-res" aria-live="polite">
               {!rashi || !stone ? (

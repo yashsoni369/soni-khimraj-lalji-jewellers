@@ -933,6 +933,7 @@
   .gem-field input { flex: 1; min-width: 0; min-height: 64px; padding: 0 4px; border: 0; background: transparent; color: #f7f7f5; font: 700 clamp(1.7rem, 3vw, 2.2rem) 'Inria Serif', Georgia, serif; outline: 0; }
   .gem-field input::placeholder { color: #7d8a84; font-weight: 400; }
   .gem-field input:focus-visible { box-shadow: none; }
+  .gem-quick { display: none; }
   .gem-clear { min-width: 48px; min-height: 48px; border: 0; background: none; color: #8d9690; font-size: 1.5rem; cursor: pointer; }
   .gem-result { margin-top: 20px; min-height: 170px; }
   .gem-empty { color: #9aaba2; font-size: 1.02rem; line-height: 1.6; max-width: 44ch; margin: 0; }
@@ -986,6 +987,8 @@
     .gem-input { order: 2; }
     .gem-box { order: 3; margin-top: 4px; }
     .gem-result { order: 4; min-height: 0; }
+    .gem-quick { display: block; margin: 12px 0 0; font: 700 1.15rem 'Inria Serif', Georgia, serif; color: #d9bd84; }
+    .gem-quick span { color: #8d9690; font-family: Karla, sans-serif; }
     .gem-stones { max-width: none; }
   }
   @media (prefers-reduced-motion: reduce) {
