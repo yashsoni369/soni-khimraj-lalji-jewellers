@@ -123,7 +123,9 @@ export function MotionLayer() {
         };
         const show = (img: HTMLImageElement, e: PointerEvent) => {
           box = img.getBoundingClientRect();
-          big.src = img.dataset.loupe || img.currentSrc || img.src;
+          // a bare data-loupe renders as "true" in React: only a real path is a separate zoom image
+          const hi = img.dataset.loupe;
+          big.src = hi && hi !== 'true' ? hi : img.currentSrc || img.src;
           gsap.set(big, { width: box.width * Z, height: box.height * Z });
           p.x = e.clientX; p.y = e.clientY; xTo(e.clientX, e.clientX); yTo(e.clientY, e.clientY);
           gsap.to(lens, { autoAlpha: 1, scale: 1, duration: 0.2 });
