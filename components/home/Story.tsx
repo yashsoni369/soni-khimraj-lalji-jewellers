@@ -21,10 +21,8 @@ export const Story = () => (
       {/* the shop's facts as one brass-framed glass label (the rate card's material), numbers inline */}
       <ul className="rate-card mt-[clamp(40px,5vw,72px)] grid max-w-[980px] divide-y divide-brass/25 px-[clamp(20px,3vw,40px)] py-2 font-display text-[clamp(1.15rem,1.7vw,1.5rem)] leading-snug text-glass md:grid-cols-3 md:divide-x md:divide-y-0 md:py-6">
         <li className="py-4 md:px-6 md:py-1 md:first:pl-0">
-          <span className="text-brass-hi tabular">
-            <span data-odo="25">25</span>+
-          </span>{' '}
-          years on Jivdaya&nbsp;Lane
+          On Jivdaya&nbsp;Lane since{' '}
+          <span className="text-brass-hi tabular"><span data-odo="1990">1990</span></span>
         </li>
         <li className="py-4 md:px-6 md:py-1">
           BIS <span className="text-brass-hi tabular"><span data-odo="916">916</span></span> hallmark on 22K gold

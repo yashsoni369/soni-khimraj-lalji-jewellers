@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import { FAQS, STORE_INFO } from '../../constants';
+import { whatsappUrl, createHelloMessage } from '../../services/whatsappService';
 import { TrackedLink } from '../TrackedCTA';
 
 // FAQ: every question (H3) and answer word for word, in native <details>; the first is open.
@@ -25,13 +26,23 @@ export const Faq = () => (
         ))}
       </div>
       <p className="mt-8 text-[1rem] text-glass-soft">
-        Still have a question? Call or WhatsApp us on{' '}
+        Still have a question? Call us on{' '}
         <TrackedLink
           href={`tel:${STORE_INFO.phone}`}
           track={{ cta: 'phone', location: 'faq', phoneNumber: STORE_INFO.phone }}
           className="inline-flex min-h-[44px] items-center font-semibold text-brass-hi underline underline-offset-4 tabular"
         >
           {STORE_INFO.phoneDisplay}
+        </TrackedLink>{' '}
+        or WhatsApp{' '}
+        <TrackedLink
+          href={whatsappUrl(createHelloMessage())}
+          target="_blank"
+          rel="noopener noreferrer"
+          track={{ cta: 'whatsapp', location: 'faq', intent: 'chat_general' }}
+          className="inline-flex min-h-[44px] items-center font-semibold text-brass-hi underline underline-offset-4 tabular"
+        >
+          +91 91361 75991
         </TrackedLink>
         .
       </p>

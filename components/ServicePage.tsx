@@ -318,7 +318,7 @@ export const ServicePage = ({
               alt={heroImg.alt}
               className="h-full w-full object-cover object-[72%_50%]"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-[#0b0f0d]/55 md:hidden" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[#0b0f0d]/55 lg:hidden" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#0b0f0d]/90 via-[#0d1210]/50 to-transparent md:from-[#0b0f0d]/95 md:from-0% md:via-[#0d1210]/40 md:via-[38%] md:to-transparent md:to-[70%]" />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#0b0f0d]/70 to-transparent" />
           </div>
