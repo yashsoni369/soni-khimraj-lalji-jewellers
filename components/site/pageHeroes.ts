@@ -44,6 +44,10 @@ export const PAGE_HEROES: Partial<Record<PageType, PageHero>> = {
     'hero-diamond',
     'A diamond solitaire ring in an open box, diamond stud earrings and a diamond pendant on a gold chain on a green velvet tray – diamond jewellery in Ghatkopar',
   ),
+  piercing: hero(
+    'hero-collections',
+    'Velvet trays with gold earrings, bangles, rings, chains, a necklace and a mangalsutra in a glass counter – ear and nose piercing in Ghatkopar West',
+  ),
   jewellery_repair: hero(
     'hero-repair',
     'A goldsmith’s bench with a gold ring on a steel sizing mandrel, a gold chain on green velvet, pliers, tweezers, a loupe and a soldering block – jewellery repair in Ghatkopar',

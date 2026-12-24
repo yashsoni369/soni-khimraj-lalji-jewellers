@@ -6,13 +6,13 @@ export const Story = () => (
   <section id="heritage" aria-labelledby="heritage-h" data-bg="#0c0f0e" className="sec bg-counter-3">
     <div className="wrap">
       <h2 id="heritage-h" className="kicker text-[#c6aa78]">
-        Trusted Jewellers in Ghatkopar West for Over 25 Years
+        Trusted Jewellers in Ghatkopar West Since 1990
       </h2>
       <p
         data-fill
         className="mt-[clamp(20px,2.6vw,36px)] max-w-[44ch] font-display text-[clamp(1.45rem,2.55vw,2.35rem)] leading-[1.38] text-glass"
       >
-        For more than 25 years, Soni Khimraj Lalji Jewellers has been the family jeweller of Ghatkopar West, Mumbai.
+        Since 1990, Soni Khimraj Lalji Jewellers has been the family jeweller of Ghatkopar West, Mumbai.
         From our shop on Jivdaya Lane we offer BIS hallmarked 22K gold jewellery, diamond jewellery, silver, bridal
         Kundan &amp; Polki sets and mangalsutras – many handcrafted by karigars who have inherited their skills through
         generations. Every piece carries our promise of pure gold, honest weight and the personal care of Mr. Soni

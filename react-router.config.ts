@@ -19,6 +19,7 @@ export default {
     '/gemstones',
     '/diamond-jewellery-ghatkopar',
     '/jewellery-repair-ghatkopar',
+    '/ear-nose-piercing-ghatkopar',
   ],
   presets: [vercelPreset()],
   future: {

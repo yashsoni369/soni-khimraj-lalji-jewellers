@@ -164,6 +164,14 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "name": "Ear & nose piercing",
+              "url": "https://www.sonikhimrajlaljijewellers.com/ear-nose-piercing-ghatkopar"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
               "name": "Old gold exchange & purchase",
               "url": "https://www.sonikhimrajlaljijewellers.com/old-gold-exchange"
             }

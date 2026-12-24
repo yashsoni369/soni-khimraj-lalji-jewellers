@@ -26,7 +26,7 @@ const SERVICE_PAGES: Partial<Record<string, string>> = {
   exchange: '/old-gold-exchange',
 };
 
-// Every service at the shop, as one line of links (piercing has no page, so it is plain text).
+// Every service at the shop, as one line of links.
 const ALL_SERVICES: { label: string; to?: string }[] = [
   { label: 'Gold rate', to: '/gold-rate-today-ghatkopar' },
   { label: 'Bridal', to: '/bridal-jewellery' },
@@ -37,7 +37,7 @@ const ALL_SERVICES: { label: string; to?: string }[] = [
   { label: 'Repairs & custom', to: '/jewellery-repair-ghatkopar' },
   { label: 'Gemstones', to: '/gemstones' },
   { label: 'Gold Dream Scheme', to: '/gold-dream-scheme' },
-  { label: 'Ear & nose piercing' },
+  { label: 'Ear & nose piercing', to: '/ear-nose-piercing-ghatkopar' },
 ];
 
 const SERVICE_TRAYS: Record<(typeof SERVICES)[number]['key'], Plate> = {

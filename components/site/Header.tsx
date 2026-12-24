@@ -24,6 +24,7 @@ export const SERVICE_LINKS = [
   { name: 'Gold & Silver Coins', path: '/gold-silver-coins-ghatkopar' },
   { name: 'Silver Jewellery', path: '/silver-jewellery' },
   { name: 'Repair & Custom', path: '/jewellery-repair-ghatkopar' },
+  { name: 'Ear & Nose Piercing', path: '/ear-nose-piercing-ghatkopar' },
   { name: 'Gemstones', path: '/gemstones' },
   { name: 'Collections', path: '/collections' },
 ] as const;

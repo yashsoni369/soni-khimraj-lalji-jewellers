@@ -39,6 +39,7 @@ const FOOTER_SERVICES: PageType[] = [
   'silver',
   'old_gold_exchange',
   'jewellery_repair',
+  'piercing',
   'gemstones',
   'gold_dream_scheme',
 ];
@@ -226,7 +227,7 @@ export const Footer = () => {
             सोनी खिमराज लालजी ज्वेलर्स
           </p>
           <p className="mt-5 max-w-lg text-[1rem] font-light leading-relaxed text-glass-soft">
-            BIS hallmarked gold, diamond and silver jewellery for over 25 years.
+            BIS hallmarked gold, diamond and silver jewellery since 1990.
             Your trusted jewellers on Jivdaya Lane, Ghatkopar West, Mumbai.
           </p>
           <p className="mt-3 text-[0.98rem] text-[#c6aa78]">Govt. approved gold valuer · BIS hallmarked · GST registered</p>

@@ -4,7 +4,7 @@ export const TRUST_POINTS = [
   'Govt. approved gold valuer',
   'BIS 916 hallmark',
   'HUID on every piece',
-  '25+ years on Jivdaya Lane',
+  'On Jivdaya Lane since 1990',
   'Old gold tested in front of you',
   'Open every day, Thursday too',
   'GST registered',

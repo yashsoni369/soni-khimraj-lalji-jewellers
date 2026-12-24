@@ -42,7 +42,8 @@ Google's rule: use the fewest categories that describe the core business. Set:
 - [ ] **Secondary:** `Jeweler`
 - [ ] **Secondary:** `Jewelry buyer` (covers old gold exchange)
 - [ ] **Secondary:** `Jewelry designer` (covers custom / made-to-order)
-- [ ] Only if the shop really does repairs/resizing: `Jewelry repair service`
+- [ ] **Secondary:** `Jewelry repair service` (added 24 Dec 2026)
+- [ ] **Secondary:** `Ear piercing service` (page: `/ear-nose-piercing-ghatkopar`)
 - [ ] Remove anything unrelated (e.g. "Women's store", "Fashion", "Retail").
 
 ## 3. Contact: website + WhatsApp chat
@@ -77,6 +78,7 @@ Add these as custom services with the descriptions given. Keep the titles exactl
 | Silver Jewellery & Articles | Silver jewellery, gift articles and pooja items. |
 | Custom & Made-to-Order Jewellery | Share a design, photo or idea and our karigars make it to your size and budget. |
 | Old Gold Exchange | Purity of your old gold tested in front of you, with its value given against new jewellery. |
+| Cash for gold (old gold buying) | Under the Jewellery Buyer category. Purity tested in front of you, then payment. Bring a photo ID. |
 | Gold Dream Scheme | Monthly gold savings scheme. Ask in store or on WhatsApp for details. |
 
 ## 6. Attributes ("More" / "Business details")
