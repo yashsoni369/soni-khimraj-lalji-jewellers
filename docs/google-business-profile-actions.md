@@ -13,11 +13,14 @@ Paste this whole file into Claude in Chrome. Do the sections in order and tick e
 - Correct, confirmed details (use exactly these everywhere):
   - Name: `Soni Khimraj Lalji Jewellers` (no extra words like "Best Jeweller in Ghatkopar" — that breaks Google's rules)
   - Address: `Shop No 9, Dr. Lakhani Estate, Jivdaya Lane, Ghatkopar West, Mumbai, Maharashtra 400086`
-  - Phone / WhatsApp: `+91 91361 75991` (never 93209 59991 — that number is outdated)
+  - Phone (calls): `+91 93209 59991`
+  - WhatsApp: `+91 91361 75991`
   - Hours: Monday–Sunday, 10:00 AM – 9:30 PM
   - Website: see section 3
 - Never offer discounts, gifts or anything in return for reviews. Never post reviews yourself or ask staff/family to.
 - No links, prices or "sale/offer" wording inside the business description.
+- **One change at a time.** Save one section, wait until "pending review" is gone, then do the next. Several edits during one review can get them silently removed.
+- This Google login also manages another business. After a post, if Google offers to copy it to another profile, click **Skip**. Check the shop name on screen before every edit.
 - Save after each section and take a screenshot of the result.
 
 ---
@@ -27,7 +30,7 @@ Paste this whole file into Claude in Chrome. Do the sections in order and tick e
 - [ ] Profile shows **Verified**. If not, stop and tell the owner.
 - [ ] Name matches the rule above exactly.
 - [ ] Address matches. Open the map pin and check it sits on Dr. Lakhani Estate, Jivdaya Lane (approx. 19.0883773, 72.9054623). If the pin is off, drag it to the shop and save.
-- [ ] Phone: primary `+91 91361 75991`. Remove 93209 59991 if it appears as an additional number.
+- [ ] Phone: primary `+91 93209 59991` (calls). WhatsApp is `+91 91361 75991` (set in section 3); it can stay as an additional number.
 - [ ] Hours: Mon–Sun 10:00–21:30.
 - [ ] Note the current star rating and number of reviews here: `____ ★, ____ reviews` (we use this as the starting point).
 
@@ -39,7 +42,8 @@ Google's rule: use the fewest categories that describe the core business. Set:
 - [ ] **Secondary:** `Jeweler`
 - [ ] **Secondary:** `Jewelry buyer` (covers old gold exchange)
 - [ ] **Secondary:** `Jewelry designer` (covers custom / made-to-order)
-- [ ] Only if the shop really does repairs/resizing: `Jewelry repair service`
+- [ ] **Secondary:** `Jewelry repair service` (added 24 Dec 2026)
+- [ ] **Secondary:** `Ear piercing service` (page: `/ear-nose-piercing-ghatkopar`)
 - [ ] Remove anything unrelated (e.g. "Women's store", "Fashion", "Retail").
 
 ## 3. Contact: website + WhatsApp chat
@@ -56,7 +60,7 @@ Google's rule: use the fewest categories that describe the core business. Set:
 - [ ] Replace with the text below (it is under 750 characters, no links, no offers):
 
 ```
-Soni Khimraj Lalji Jewellers is a family jewellery shop on Jivdaya Lane, Ghatkopar West, Mumbai, trusted by local families for over 25 years. We sell BIS hallmarked 22K (916) and 18K gold jewellery with HUID, diamond jewellery, silver jewellery and articles, bridal Kundan and Polki sets, and mangalsutras. Our karigars make custom and made-to-order jewellery from your design or photo, and we offer old gold exchange with purity tested in front of you. Families visit us from Ghatkopar East and West, Vidyavihar, Asalpha, Kurla, Vikhroli and Chembur. Open every day, 10 AM to 9:30 PM. Message us on WhatsApp for today's gold rate or to see new designs before you visit.
+Soni Khimraj Lalji Jewellers is a family jewellery shop on Jivdaya Lane, Ghatkopar West, Mumbai, trusted by local families since 1990. We sell BIS hallmarked 22K (916) and 18K gold jewellery with HUID, diamond jewellery, silver jewellery and articles, bridal Kundan and Polki sets, and mangalsutras. Our karigars make custom and made-to-order jewellery from your design or photo, repair and resize jewellery, and buy old gold for cash or exchange after testing its purity in front of you. We are a 4-minute walk from Ghatkopar station (West), opposite Savla Hospital, and open every day, Thursday included, from 10 AM to 9:30 PM. Message us on WhatsApp for today's gold rate or to see new designs before you visit.
 ```
 
 - [ ] If the profile has an **Opening date** field and the owner knows the year, fill it in (ask; do not guess).
@@ -74,6 +78,7 @@ Add these as custom services with the descriptions given. Keep the titles exactl
 | Silver Jewellery & Articles | Silver jewellery, gift articles and pooja items. |
 | Custom & Made-to-Order Jewellery | Share a design, photo or idea and our karigars make it to your size and budget. |
 | Old Gold Exchange | Purity of your old gold tested in front of you, with its value given against new jewellery. |
+| Cash for gold (old gold buying) | Under the Jewellery Buyer category. Purity tested in front of you, then payment. Bring a photo ID. |
 | Gold Dream Scheme | Monthly gold savings scheme. Ask in store or on WhatsApp for details. |
 
 ## 6. Attributes ("More" / "Business details")
@@ -118,7 +123,7 @@ Add one product per category with a real photo. Do not invent prices — choose 
 Context: Bagrecha Jewellers on the same lane has 364 reviews (4.7 ★). Reviews are the gap that matters most for appearing in the top 3 on Maps.
 
 - [ ] Open **Read reviews → Get more reviews** (works on a computer only). Copy the review link and download the QR code.
-- [ ] Save the review link here: `________________________`
+- [ ] Review link: `https://g.page/r/CYHLvWBhiB5LEAE/review` (short link for QR codes and messages: `https://www.sonikhimrajlaljijewellers.com/review`)
 - [ ] Give the QR code to the owner to print: one at the counter, one on the bill/receipt.
 - [ ] Reply to **every existing review** (newest first). Templates:
 
@@ -129,13 +134,13 @@ Thank you so much, [Name] ji! It was a pleasure helping you choose your [piece].
 
 **3★ or lower:**
 ```
-Namaste [Name] ji, thank you for your feedback and we are sorry your visit was not perfect. Please call or WhatsApp us on +91 91361 75991 so we can make this right.
+Namaste [Name] ji, thank you for your feedback and we are sorry your visit was not perfect. Please call us on +91 93209 59991 or WhatsApp us on +91 91361 75991 so we can make this right.
 ```
 
-- [ ] WhatsApp message for the shop to send after each purchase (owner to save as a Quick Reply in WhatsApp Business, shortcut `/review`):
+- [ ] WhatsApp message for the shop to send to **every** customer after they get home (owner to save as a Quick Reply in WhatsApp Business, shortcut `/review`). Google's rules: ask everyone, not only happy customers; don't ask for particular words; no gift or discount; don't press people while they are in the shop. Old-customer versions (Hinglish, Gujarati) are in the offsite kit.
 
 ```
-Namaste! Thank you for shopping with Soni Khimraj Lalji Jewellers. If you liked your experience, a short Google review would mean a lot to our family: [REVIEW LINK]
+Namaste! Thank you for shopping with Soni Khimraj Lalji Jewellers, Ghatkopar West. Please leave us an honest Google review, in your own words: https://www.sonikhimrajlaljijewellers.com/review
 ```
 
 ## 11. Posts (Add update)
@@ -145,7 +150,7 @@ Post once a week. Each post: one real photo, 1–3 short lines, button **Call no
 1. **Update — BIS hallmark**
    "Every gold piece at Soni Khimraj Lalji Jewellers carries the BIS hallmark and a 6-digit HUID code. Check it yourself on the BIS Care app. Visit us on Jivdaya Lane, Ghatkopar West."
 2. **Update — Today's gold rate**
-   "Want today's 22K (916), 18K or 24K gold rate in Ghatkopar? WhatsApp us on +91 91361 75991 and we'll reply right away."
+   "Want today's 22K (916), 18K or 24K gold rate in Ghatkopar? Tap the WhatsApp (Chat) button on this profile and we'll reply right away." (No phone number in post text: Google may reject it.)
 3. **Update — Old gold exchange**
    "Exchange your old gold for new designs. We test purity in front of you and give you its value against new jewellery."
 4. **Update — Bridal**

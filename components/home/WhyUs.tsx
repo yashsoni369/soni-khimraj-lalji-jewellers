@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '../site/icons';
 // panel (the rate card's material). The claims keep the wording of the old trust-mark images.
 const CLAIMS = [
   'Trusted by hundreds of our customers',
-  'Leading jewellery brand for over 25 years',
+  'Leading jewellery brand since 1990',
   'Certified diamond jewellery',
   'Crafted by seasoned craftsmen',
 ];

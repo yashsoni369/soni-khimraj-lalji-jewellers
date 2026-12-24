@@ -17,6 +17,7 @@ export type PageType =
   | 'gold_silver_coins'
   | 'diamond_jewellery'
   | 'jewellery_repair'
+  | 'piercing'
   | 'not_found';
 
 export interface SiteRoute {
@@ -40,10 +41,10 @@ export const ROUTES: SiteRoute[] = [
     path: '/',
     title: 'Jewellers in Ghatkopar West, Mumbai | Soni Khimraj Lalji',
     description:
-      'BIS hallmarked 916 gold, diamond, silver & bridal jewellery in Ghatkopar West, Mumbai for 25+ years. Open every day, Thursday too, near Ghatkopar station.',
+      'BIS hallmarked 916 gold, diamond, silver & bridal jewellery in Ghatkopar West, Mumbai since 1990. Open every day, Thursday too, near Ghatkopar station.',
     name: 'Home',
     indexable: true,
-    updated: '2026-11-27',
+    updated: '2026-12-24',
   },
   {
     key: 'gold_rate',
@@ -100,7 +101,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/our-story',
     title: 'Our Story – Family Jewellers in Ghatkopar West | Soni Khimraj Lalji',
     description:
-      'Meet Mr. Soni, the family jeweller on Jivdaya Lane, Ghatkopar West for 25+ years. BIS hallmarked gold, tested and weighed in front of you. WhatsApp us.',
+      'Meet Mr. Soni, the family jeweller on Jivdaya Lane, Ghatkopar West since 1990. BIS hallmarked gold, tested and weighed in front of you. WhatsApp us.',
     name: 'Our Story',
     indexable: true,
     updated: '2026-11-30',
@@ -154,6 +155,16 @@ export const ROUTES: SiteRoute[] = [
     name: 'Repair & Custom',
     indexable: true,
     updated: '2026-11-30',
+  },
+  {
+    key: 'piercing',
+    path: '/ear-nose-piercing-ghatkopar',
+    title: 'Ear & Nose Piercing in Ghatkopar West | Soni Khimraj Lalji',
+    description:
+      'Ear and nose piercing by hand with a needle on Jivdaya Lane, Ghatkopar West. Free when you buy the stud. Babies, children and adults, any day, no booking.',
+    name: 'Ear & Nose Piercing',
+    indexable: true,
+    updated: '2026-12-24',
   },
 ];
 

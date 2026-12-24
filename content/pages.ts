@@ -177,7 +177,8 @@ export type ServiceContentKey =
   | 'gold_dream_scheme'
   | 'gold_silver_coins'
   | 'diamond_jewellery'
-  | 'jewellery_repair';
+  | 'jewellery_repair'
+  | 'piercing';
 
 export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
   gold_rate: {
@@ -274,7 +275,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
     eyebrow: 'For the bride and her family',
     h1: 'Bridal Jewellery in Ghatkopar West',
     intro:
-      'Bridal Kundan and Polki sets, BIS hallmarked gold necklaces, mangalsutras and made-to-order pieces – chosen with your family at our shop on Jivdaya Lane, Ghatkopar West, where families have trusted us for over 25 years.',
+      'Bridal Kundan and Polki sets, BIS hallmarked gold necklaces, mangalsutras and made-to-order pieces – chosen with your family at our shop on Jivdaya Lane, Ghatkopar West, where families have trusted us since 1990.',
     image: {
       src: '/images/bridal-pearl-necklace-ghatkopar.webp',
       width: 1200,
@@ -386,7 +387,7 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
         bullets: [
           'Purity tested in front of you – nothing happens out of sight.',
           'Valued by a Govt. approved gold valuer.',
-          'Over 25 years as the family jeweller of Ghatkopar West.',
+          'The family jeweller of Ghatkopar West since 1990.',
           'Every new gold piece is BIS hallmarked with a HUID code.',
         ],
       },
@@ -808,6 +809,90 @@ export const PAGE_CONTENT: Record<ServiceContentKey, ServicePageContent> = {
       },
     ],
     related: ['bridal', 'collections', 'gold_rate'],
+  },
+
+  piercing: {
+    key: 'piercing',
+    eyebrow: 'By hand, the traditional way',
+    h1: 'Ear and Nose Piercing in Ghatkopar West',
+    intro:
+      'We pierce ears and noses by hand, with a needle, at our shop on Jivdaya Lane, Ghatkopar West, opposite Savla Hospital. Piercing is free when you buy the gold or silver stud from us. Babies, children and adults can walk in any day, 10 AM to 9:30 PM.',
+    image: {
+      src: '/images/redesign/hero-collections-1920.webp',
+      width: 1920,
+      height: 1072,
+      alt: 'Gold earrings and jewellery on the counter – ear and nose piercing in Ghatkopar West',
+    },
+    primaryCta: {
+      kind: 'whatsapp',
+      label: 'Ask About Piercing',
+      message: `${G}, I'd like to ask about ear / nose piercing. It is for a baby / child / adult: ___`,
+      intent: 'piercing_enquiry',
+    },
+    serviceType: 'Ear and nose piercing',
+    sections: [
+      {
+        heading: 'How piercing works at our shop',
+        bullets: [
+          'Walk in any day, Thursday too. You don’t need to book.',
+          'Choose a gold or silver stud at the counter.',
+          'We pierce by hand, with a needle.',
+          'The stud goes in, and the piercing itself is free.',
+        ],
+      },
+      {
+        heading: 'What it costs',
+        bullets: [
+          'Piercing: free when you buy the stud from us.',
+          'The stud: priced by weight on the day’s gold or silver rate, plus making charges and 3% GST.',
+          'Bringing your own stud? Ask us on WhatsApp first.',
+        ],
+        links: [{ label: 'See today’s gold and silver rate', to: '/gold-rate-today-ghatkopar' }],
+      },
+      {
+        heading: 'Piercing for babies and children',
+        paragraphs: [
+          'We pierce babies, children and adults. The American Academy of Pediatrics says there is little risk at any age when piercing is done carefully and looked after properly. Its general advice is to wait until a child is old enough to help care for it.',
+          'For a baby, speak to your child’s doctor first.',
+        ],
+      },
+      {
+        heading: 'Looking after a new piercing',
+        bullets: [
+          'Keep the first stud in for at least 6 weeks, at night too. A nose piercing can take a few months to heal.',
+          'Wash your hands before you touch it.',
+          'Clean it once a day with mild, fragrance-free soap and water, then rinse well.',
+          'Don’t use hydrogen peroxide on it.',
+          'See a doctor quickly if it is swollen, hot, very painful or has pus. Leave the stud in unless the doctor tells you to take it out.',
+        ],
+        paragraphs: [
+          'This is general advice from the American Academy of Dermatology and the UK’s NHS. It doesn’t replace your doctor.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does ear piercing cost in Ghatkopar?',
+        a: 'At our shop, ear and nose piercing is free when you buy the gold or silver stud from us. You pay only for the stud, priced by weight on the day’s rate plus making charges and 3% GST.',
+      },
+      {
+        q: 'Do you use a needle or a piercing gun?',
+        a: 'A needle, by hand. We do not use a piercing gun.',
+      },
+      {
+        q: 'Do you pierce babies’ ears?',
+        a: 'Yes, we pierce babies, children and adults. For a baby, speak to your child’s doctor first.',
+      },
+      {
+        q: 'Do I need to book for ear or nose piercing?',
+        a: 'No. Walk in any day from 10 AM to 9:30 PM, Thursday included, at Jivdaya Lane, Ghatkopar West, opposite Savla Hospital.',
+      },
+      {
+        q: 'How long does a new piercing take to heal?',
+        a: 'Keep the first stud in an ear piercing for at least 6 weeks. A nose piercing can take a few months.',
+      },
+    ],
+    related: ['jewellery_repair', 'gold_rate', 'collections'],
   },
 
   jewellery_repair: {

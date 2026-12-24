@@ -64,7 +64,7 @@ export const CounterHero = () => {
           <span className="block text-[#f7f7f7]">Weighed in front of you.</span>
         </p>
         <p className="order-4 mt-[0.15em] max-w-[34rem] md:max-w-none font-sans font-light text-[#a7aca9] text-[clamp(1rem,1.62vw,41px)]">
-          BIS 916 hallmarked gold · 25+ years on Jivdaya Lane, Ghatkopar West
+          BIS 916 hallmarked gold · On Jivdaya Lane, Ghatkopar West since 1990
         </p>
         <div className="order-5 mt-[clamp(20px,2.4vw,60px)] flex flex-wrap items-center gap-x-[2vw] gap-y-4">
           <TrackedLink

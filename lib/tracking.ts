@@ -63,7 +63,8 @@ export type LeadIntent =
   | "silver_catalogue"
   | "scheme_enquiry"
   | "coin_enquiry"
-  | "repair_enquiry";
+  | "repair_enquiry"
+  | "piercing_enquiry";
 
 export type CollectionCategory =
   | "necklaces"
