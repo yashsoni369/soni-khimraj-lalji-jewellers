@@ -95,7 +95,7 @@ export const RepairPicker = ({ section, problems, hi }: { section: PageSection; 
     }
   };
   return (
-    <section aria-labelledby="rep-pick-h" data-bg="#17392d" className="velvet-ground py-[clamp(56px,7vw,104px)]">
+    <section data-tool="repair_picker" aria-labelledby="rep-pick-h" data-bg="#17392d" className="velvet-ground py-[clamp(56px,7vw,104px)]">
       <div className="wrap">
         <div className="flex flex-col-reverse">
           <h2 id="rep-pick-h" className="kicker mt-3 text-brass-hi">

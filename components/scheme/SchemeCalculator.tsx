@@ -85,7 +85,7 @@ export const SchemeCalculator = ({
   const atMax = parsed.ok && parsed.n >= SCHEME_MAX;
 
   return (
-    <section aria-labelledby="sch-calc-h" data-bg="#131917" className="bg-counter py-[clamp(64px,8vw,120px)]">
+    <section data-tool="scheme_calculator" aria-labelledby="sch-calc-h" data-bg="#131917" className="bg-counter py-[clamp(64px,8vw,120px)]">
       <div className="wrap">
         <div className="flex flex-col-reverse">
           <h2 id="sch-calc-h" className="kicker mt-3 text-[#c6aa78]">

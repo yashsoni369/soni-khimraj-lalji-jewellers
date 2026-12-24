@@ -19,6 +19,9 @@ import {
 
 const WEIGHTS = [1, 8, 10, 100];
 const SILVER_WEIGHTS = [1, 10, 100, 1000];
+// fixed names, so the server and every browser write the same Marathi date
+const MR_MONTHS = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
+const marathiDate = (iso: string) => `${Number(iso.slice(8, 10))} ${MR_MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 const gramsLabel = (g: number) => (g >= 1000 ? `${g / 1000} kg` : `${g} g`);
 
 const th = 'whitespace-nowrap py-3 pr-4 text-left text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#c6aa78] last:pr-0';
@@ -120,7 +123,7 @@ export const GoldRateTables = ({
             <p className="mt-2 text-[0.98rem] leading-relaxed text-glass">
               {rate.date === today ? 'आज' : 'आज सोन्याचा दर जाहीर झालेला नाही. सर्वात अलीकडे जाहीर झालेला'} 22 कॅरेट (916) सोन्याचा दर {formatInr(rate.gold.k22.price)} प्रति 10 ग्रॅम, 24 कॅरेट (999){' '}
               {formatInr(rate.gold.k24.price)} आणि 18 कॅरेट (750) {formatInr(rate.gold.k18.price)} आहे (बाजार दर,{' '}
-              {formatDayMonth(rate.date)}). GST आणि मजुरी वेगळी.
+              {marathiDate(rate.date)}). GST आणि मजुरी वेगळी.
             </p>
           </div>
 

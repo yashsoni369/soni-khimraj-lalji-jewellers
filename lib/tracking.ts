@@ -31,6 +31,7 @@ export type CtaLocation =
   | "page_cta"
   | "page_faq"
   | "scheme_calculator"
+  | "gold_estimator"
   | "coin_hero"
   | "coin_calculator"
   | "diamond_counter"
@@ -97,7 +98,7 @@ const DUPLICATE_WINDOW_MS = 1000;
 let lastEvent: { key: string; at: number } | null = null;
 
 function isDuplicate(payload: Record<string, unknown>) {
-  const key = [payload.event, payload.cta_location, payload.lead_intent, payload.visit_purpose].join("|");
+  const key = [payload.event, payload.cta_location, payload.lead_intent, payload.visit_purpose, payload.tool_name, payload.faq_question].join("|");
   const now = Date.now();
   const dup = lastEvent !== null && lastEvent.key === key && now - lastEvent.at < DUPLICATE_WINDOW_MS;
   lastEvent = { key, at: now };
@@ -166,4 +167,35 @@ export function trackReviewClick(args: { cta_location: CtaLocation }) {
 // custom dimension covers Instagram now and Facebook later.
 export function trackSocialClick(args: { cta_location: CtaLocation; platform: SocialPlatform; link_url: string }) {
   push({ event: "social_click", ...args });
+}
+
+/**
+ * One listener for the calculators and finders ([data-tool]) and every FAQ list (.faq).
+ * tool_use fires once per tool per page visit, with the tool's name only: never what was typed.
+ */
+export function listenForToolsAndFaqs() {
+  let path = '';
+  const used = new Set<string>();
+  const onUse = (e: Event) => {
+    if (!(e.target instanceof Element)) return;
+    const question = e.type === 'click' ? e.target.closest('.faq summary') : null;
+    if (question && !question.closest('details')?.open) {
+      push({ event: 'faq_open', faq_question: question.textContent?.trim().slice(0, 100) });
+    }
+    const tool = e.target.closest<HTMLElement>('[data-tool]')?.dataset.tool;
+    if (!tool || !e.target.closest('button, input, [role="slider"]')) return;
+    if (path !== window.location.pathname) {
+      path = window.location.pathname;
+      used.clear();
+    }
+    if (used.has(tool)) return;
+    used.add(tool);
+    push({ event: 'tool_use', tool_name: tool });
+  };
+  document.addEventListener('click', onUse);
+  document.addEventListener('input', onUse);
+  return () => {
+    document.removeEventListener('click', onUse);
+    document.removeEventListener('input', onUse);
+  };
 }

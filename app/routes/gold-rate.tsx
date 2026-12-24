@@ -1,6 +1,7 @@
 // /gold-rate-today-ghatkopar – server-rendered on request so the IBJA rate is in the HTML.
 import type { Route } from './+types/gold-rate';
 import { ServicePage } from '../../components/ServicePage';
+import { GoldRateEstimator } from '../../components/GoldRateEstimator';
 import { GoldRateTables } from '../../components/GoldRateTables';
 import { PAGE_CONTENT } from '../../content/pages';
 import { todayInIndia } from '../../lib/goldRate';
@@ -32,7 +33,12 @@ export default function GoldRate({ loaderData }: Route.ComponentProps) {
     <ServicePage
       content={content}
       afterHero={
-        content.rateTables && <GoldRateTables copy={content.rateTables} rate={loaderData.rate} today={loaderData.today} />
+        content.rateTables && (
+          <>
+            <GoldRateTables copy={content.rateTables} rate={loaderData.rate} today={loaderData.today} />
+            <GoldRateEstimator rate={loaderData.rate} />
+          </>
+        )
       }
     />
   );
