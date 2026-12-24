@@ -74,7 +74,7 @@ export const GoldRateCard = ({ location }: { location: CtaLocation }) => {
               Today&rsquo;s gold rate{' '}
               {/* on its own line; on phones it wraps after the "·", and the date part stays together */}
               <span className="mt-1.5 block font-sans text-[0.8rem] font-medium uppercase tracking-[0.14em] text-[#c6aa78]">
-                Market rate
+                Market rate per 10 g
                 {rate ? (
                   <>
                     {' '}·{' '}

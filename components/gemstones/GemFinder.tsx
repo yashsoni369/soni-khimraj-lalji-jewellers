@@ -40,7 +40,7 @@ export const GemFinder = ({ id, h1 }: { id: string; h1: string }) => {
   const lit = rashi ? cellOf(rashi.stone) : null;
 
   return (
-    <section id="top" aria-labelledby={id} className="gem-hero">
+    <section id="top" data-tool="gem_finder" aria-labelledby={id} className="gem-hero">
       <div className="wrap">
         <div className="gem-hgrid">
           <div className="gem-text">

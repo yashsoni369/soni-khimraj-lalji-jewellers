@@ -160,7 +160,7 @@ export const RingSizer = ({ section, hi }: { section: PageSection; hi: string })
   const half = tapeW / 2;
 
   return (
-    <section aria-labelledby="rep-size-h" data-bg="#0c0f0e" className="bg-counter-3 py-[clamp(56px,7vw,104px)]">
+    <section data-tool="ring_sizer" aria-labelledby="rep-size-h" data-bg="#0c0f0e" className="bg-counter-3 py-[clamp(56px,7vw,104px)]">
       {/* phones: heading, then the ring, then the tape, so the ring changes in view while you drag */}
       <div className="wrap rep-size-grid">
         <div className="rep-size-head">

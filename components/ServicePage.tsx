@@ -84,6 +84,7 @@ const TRAYS: Record<string, Tray[]> = {
   ],
 };
 
+const introText = 'mt-6 font-light leading-relaxed text-glass-soft text-[clamp(1.05rem,1.3vw,1.25rem)]';
 const bodyText = 'text-[clamp(1.05rem,1.25vw,1.2rem)] font-light leading-relaxed text-glass-soft';
 
 const Steps = ({ items }: { items: string[] }) => (
@@ -326,7 +327,7 @@ export const ServicePage = ({
 
         <div
           className={`wrap relative grid min-h-[inherit] items-center gap-x-[clamp(32px,5vw,80px)] gap-y-10 pb-[clamp(48px,6vw,96px)] pt-[clamp(8px,2vw,24px)] ${
-            isGoldRate ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)]' : ''
+            isGoldRate ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:grid-rows-[auto_1fr] lg:gap-y-6' : ''
           }`}
         >
           <div className={`self-start ${isGoldRate ? '' : 'md:self-center'}`}>
@@ -360,7 +361,7 @@ export const ServicePage = ({
                   Know your gold.
                 </p>
               )}
-              <p className="mt-6 font-light leading-relaxed text-glass-soft text-[clamp(1.05rem,1.3vw,1.25rem)]">{content.intro}</p>
+              {!isGoldRate && <p className={introText}>{content.intro}</p>}
               {heroExtra}
               {!isGoldRate && (
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -372,9 +373,13 @@ export const ServicePage = ({
           </div>
 
           {isGoldRate && (
-            <div className="w-full self-center">
-              <GoldRateCard location="page_hero" />
-            </div>
+            <>
+              {/* phones and tablets: heading, prices, then the intro; desktop keeps the intro under the heading */}
+              <div className="w-full self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <GoldRateCard location="page_hero" />
+              </div>
+              <p className={`${introText} !mt-0 max-w-[36rem] self-start`}>{content.intro}</p>
+            </>
           )}
         </div>
       </section>

@@ -64,7 +64,7 @@ export const CoinCalculator = ({
   const label = parsed.ok ? `${qty} × ${grams(parsed.n)} g ${metal} coin${qty > 1 ? 's' : ''}` : '';
 
   return (
-    <section id="calc" aria-labelledby="coin-calc-h" data-bg="#131917" className="bg-counter py-[clamp(56px,7vw,104px)]">
+    <section id="calc" data-tool="coin_calculator" aria-labelledby="coin-calc-h" data-bg="#131917" className="bg-counter py-[clamp(56px,7vw,104px)]">
       <div className="wrap">
         <div className="flex flex-col-reverse">
           <h2 id="coin-calc-h" className="kicker mt-3 text-[#c6aa78]">

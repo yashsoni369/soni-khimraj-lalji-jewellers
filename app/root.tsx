@@ -1,6 +1,6 @@
 // Document shell for every page (replaces index.html). Site-wide <head> tags live
 // here; per-page tags come from each route's `meta` export (lib/routes.ts metaFor).
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 import type { Route } from './+types/root';
 import { AppShell } from '../App';
@@ -8,6 +8,7 @@ import siteJsonLd from '../lib/site-jsonld.json';
 import '../index.css';
 import './motion/motion.css';
 import { MotionLayer } from './motion/MotionLayer';
+import { listenForToolsAndFaqs } from '../lib/tracking';
 
 const MAIN_HOST = 'www.sonikhimrajlaljijewellers.com';
 const OG_IMAGE = `https://${MAIN_HOST}/images/og-image.jpg`;
@@ -105,6 +106,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => listenForToolsAndFaqs(), []);
   return (
     <AppShell>
       <Outlet />

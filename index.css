@@ -506,7 +506,7 @@
   .coin-qty { display: grid; place-items: center; border: 1.5px solid rgba(186, 153, 92, 0.5); border-radius: 14px; background: #0c0f0e; font-weight: 600; font-size: 1.6rem; color: #f7f7f5; }
   .coin-slip { flex: 1; display: flex; flex-direction: column; border-radius: 14px; background: #f3ead8; color: #3a2e17; padding: clamp(16px, 2.4vw, 26px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); transition: opacity 0.25s; }
   .coin-slip-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: 'Inria Serif', Georgia, serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b5225; }
-  .coin-slip-h small { font-family: Karla, sans-serif; font-weight: 400; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: #8a7347; }
+  .coin-slip-h small { font-family: Karla, sans-serif; font-weight: 400; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: #735e36; }
   .coin-ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 1.08rem; border-bottom: 1px dashed rgba(169, 139, 82, 0.6); }
   .coin-ln b { font-family: 'Inria Serif', Georgia, serif; font-size: clamp(1.25rem, 2vw, 1.6rem); white-space: nowrap; color: #2a1f0c; }
   .coin-ln.is-total { border-bottom: 0; border-top: 2px solid #6b5225; margin-top: 4px; }
@@ -514,7 +514,7 @@
   .coin-ln.is-plus { color: #7a4f06; font-weight: 600; border-bottom: 0; }
   .coin-slip-hi { margin-top: 10px; font-size: 1.05rem; color: #6b5225; }
   .coin-slip-wait { margin-top: 14px; font-size: 1.1rem; color: #6b5225; }
-  .coin-slip-small { margin-top: auto; padding-top: 12px; font-size: 0.88rem; color: #8a7347; }
+  .coin-slip-small { margin-top: auto; padding-top: 12px; font-size: 0.88rem; color: #735e36; }
   .coin-join { display: flex; justify-content: center; width: 100%; min-height: 58px; margin-top: 18px; font-size: 1.05rem; }
 
   /* gifts: the corner dresses up for each occasion */
