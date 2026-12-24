@@ -3,10 +3,10 @@ import type { Route } from './+types/gold-rate';
 import { ServicePage } from '../../components/ServicePage';
 import { GoldRateTables } from '../../components/GoldRateTables';
 import { PAGE_CONTENT } from '../../content/pages';
-import { formatDayMonth, formatInr, todayInIndia, type GoldRate } from '../../lib/goldRate';
+import { todayInIndia } from '../../lib/goldRate';
 import { getGoldRateOrNull } from '../../lib/goldRateCache';
 import { SSR_PAGE_CACHE } from '../../lib/pageCache';
-import { metaFor, routeByKey, type SiteRoute } from '../../lib/routes';
+import { metaFor, routeByKey } from '../../lib/routes';
 import { heroPreload } from '../../components/site/pageHeroes';
 import { pageJsonLd } from '../../lib/structuredData';
 
@@ -17,25 +17,10 @@ export const loader = async () => ({ rate: await getGoldRateOrNull(), today: tod
 
 export const headers: Route.HeadersFunction = () => ({ 'Cache-Control': SSR_PAGE_CACHE });
 
-// With a live rate, the title carries its date and the description its prices (what searchers
-// compare in the results). Without one, the static title and description from lib/routes.ts.
-function withRate(rate: GoldRate | null | undefined): SiteRoute {
-  if (!rate) return route;
-  const day = formatDayMonth(rate.date);
-  const { k24, k22, k18 } = rate.gold;
-  return {
-    ...route,
-    title: `Gold Rate Today in Ghatkopar, Mumbai (${day}): 22K 916, 24K, 18K`,
-    description:
-      `22K (916) gold in Ghatkopar today: ${formatInr(k22.price)} per 10 g · 24K (999) ${formatInr(k24.price)} · ` +
-      `18K (750) ${formatInr(k18.price)} (market rate, ${day}).${rate.silver ? ' Silver per kg too.' : ''} Get our shop rate on WhatsApp.`,
-  };
-}
-
 export const meta: Route.MetaFunction = ({ loaderData }) => {
+  // No date or prices in the title/description: Google recrawls rarely and a dated copy looks stale
   const rate = loaderData?.rate;
-  const r = withRate(rate);
-  return metaFor(r, pageJsonLd(r, { dateModified: rate?.date }));
+  return metaFor(route, pageJsonLd(route, { dateModified: rate?.date }));
 };
 
 // LCP image: the hero photo behind the rate card.
