@@ -59,7 +59,7 @@ Google's rule: use the fewest categories that describe the core business. Set:
 - [ ] Replace with the text below (it is under 750 characters, no links, no offers):
 
 ```
-Soni Khimraj Lalji Jewellers is a family jewellery shop on Jivdaya Lane, Ghatkopar West, Mumbai, trusted by local families since 1990. We sell BIS hallmarked 22K (916) and 18K gold jewellery with HUID, diamond jewellery, silver jewellery and articles, bridal Kundan and Polki sets, and mangalsutras. Our karigars make custom and made-to-order jewellery from your design or photo, and we offer old gold exchange with purity tested in front of you. Families visit us from Ghatkopar East and West, Vidyavihar, Asalpha, Kurla, Vikhroli and Chembur. Open every day, 10 AM to 9:30 PM. Message us on WhatsApp for today's gold rate or to see new designs before you visit.
+Soni Khimraj Lalji Jewellers is a family jewellery shop on Jivdaya Lane, Ghatkopar West, Mumbai, trusted by local families since 1990. We sell BIS hallmarked 22K (916) and 18K gold jewellery with HUID, diamond jewellery, silver jewellery and articles, bridal Kundan and Polki sets, and mangalsutras. Our karigars make custom and made-to-order jewellery from your design or photo, repair and resize jewellery, and buy old gold for cash or exchange after testing its purity in front of you. Families visit us from Ghatkopar East and West. Open every day, 10 AM to 9:30 PM. Message us on WhatsApp for today's gold rate or to see new designs before you visit.
 ```
 
 - [ ] If the profile has an **Opening date** field and the owner knows the year, fill it in (ask; do not guess).
