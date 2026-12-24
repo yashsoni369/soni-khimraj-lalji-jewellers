@@ -13,8 +13,8 @@ Paste this whole file into Claude in Chrome. Do the sections in order and tick e
 - Correct, confirmed details (use exactly these everywhere):
   - Name: `Soni Khimraj Lalji Jewellers` (no extra words like "Best Jeweller in Ghatkopar" — that breaks Google's rules)
   - Address: `Shop No 9, Dr. Lakhani Estate, Jivdaya Lane, Ghatkopar West, Mumbai, Maharashtra 400086`
-  - Phone (calls): `+91 91361 75991`
-  - WhatsApp: `+91 93209 59991`
+  - Phone (calls): `+91 93209 59991`
+  - WhatsApp: `+91 91361 75991`
   - Hours: Monday–Sunday, 10:00 AM – 9:30 PM
   - Website: see section 3
 - Never offer discounts, gifts or anything in return for reviews. Never post reviews yourself or ask staff/family to.
@@ -30,7 +30,7 @@ Paste this whole file into Claude in Chrome. Do the sections in order and tick e
 - [ ] Profile shows **Verified**. If not, stop and tell the owner.
 - [ ] Name matches the rule above exactly.
 - [ ] Address matches. Open the map pin and check it sits on Dr. Lakhani Estate, Jivdaya Lane (approx. 19.0883773, 72.9054623). If the pin is off, drag it to the shop and save.
-- [ ] Phone: primary `+91 91361 75991` (calls). WhatsApp is `+91 93209 59991` (set in section 3); it can stay as an additional number.
+- [ ] Phone: primary `+91 93209 59991` (calls). WhatsApp is `+91 91361 75991` (set in section 3); it can stay as an additional number.
 - [ ] Hours: Mon–Sun 10:00–21:30.
 - [ ] Note the current star rating and number of reviews here: `____ ★, ____ reviews` (we use this as the starting point).
 
@@ -50,7 +50,7 @@ Google's rule: use the fewest categories that describe the core business. Set:
 - [ ] **Website** — set to exactly:
   `https://www.sonikhimrajlaljijewellers.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
   (The tags let Google Analytics separate Maps visitors from normal search. Must be the `www` address.)
-- [ ] **Chat** → Edit → choose **WhatsApp** → URL: `https://wa.me/919320959991`
+- [ ] **Chat** → Edit → choose **WhatsApp** → URL: `https://wa.me/919136175991`
   (If both "Text message" and WhatsApp are added, Google shows only text — so add only WhatsApp.)
 - [ ] Social profiles (if the option exists): Instagram `https://www.instagram.com/sonikhimrajlalji/`, Facebook `https://www.facebook.com/102854275017661/`
 
@@ -132,7 +132,7 @@ Thank you so much, [Name] ji! It was a pleasure helping you choose your [piece].
 
 **3★ or lower:**
 ```
-Namaste [Name] ji, thank you for your feedback and we are sorry your visit was not perfect. Please call us on +91 91361 75991 or WhatsApp us on +91 93209 59991 so we can make this right.
+Namaste [Name] ji, thank you for your feedback and we are sorry your visit was not perfect. Please call us on +91 93209 59991 or WhatsApp us on +91 91361 75991 so we can make this right.
 ```
 
 - [ ] WhatsApp message for the shop to send to **every** customer after they get home (owner to save as a Quick Reply in WhatsApp Business, shortcut `/review`). Google's rules: ask everyone, not only happy customers; don't ask for particular words; no gift or discount; don't press people while they are in the shop. Old-customer versions (Hinglish, Gujarati) are in the offsite kit.
