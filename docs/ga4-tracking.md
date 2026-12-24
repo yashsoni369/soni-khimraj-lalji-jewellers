@@ -32,6 +32,8 @@ A fast double tap on the same button counts once (1-second guard in `lib/trackin
 - **Key events:** `whatsapp_click`, `phone_call_click`, `get_directions_click`, `appointment_request`, `save_contact_click`, `review_click`. The default `purchase`, `qualify_lead` and `close_convert_lead` are unused.
 - **Enhanced measurement:** on, including page changes based on browser history.
 - **Data retention:** 14 months.
+- **Dashboard:** Reports → Custom dashboards → "Shop dashboard" (24 Dec 2026): enquiries by channel, action, page and button, visitors by source, city and day, tools used and FAQs opened.
+- **Channel group:** "Shop channels" is the primary group since 24 Dec 2026. It adds "Google profile" (campaign begins with `gbp` and source is `google`) above Organic Search. Earlier dates keep the default grouping; use the source table for those.
 
 ## Adding a new event
 1. Add a `track…` function in `lib/tracking.ts` and call it from the component.
